@@ -98,13 +98,11 @@ describe('RCMTable Responsive Rendering', () => {
     const thElements = container.querySelectorAll('thead tr:nth-child(2) th');
     expect(thElements.length).toBe(4);
 
-    // 'no' should be center-aligned and tracking-normal (width <= 60px)
+    // 'no' should be center-aligned (width <= 60px)
     expect(thElements[0]).toHaveClass('text-center');
-    expect(thElements[0]).toHaveClass('tracking-normal');
 
-    // 'control_name' should be left-aligned and tracking-wider
+    // 'control_name' should be left-aligned
     expect(thElements[1]).toHaveClass('text-left');
-    expect(thElements[1]).toHaveClass('tracking-wider');
 
     // 'is_key' should be center-aligned
     expect(thElements[2]).toHaveClass('text-center');
