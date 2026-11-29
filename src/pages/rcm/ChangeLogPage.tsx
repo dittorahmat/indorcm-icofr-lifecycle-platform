@@ -82,7 +82,7 @@ export function ChangeLogPage() {
             {isExportingExcel ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
             {t('changeLog.exportExcel', { defaultValue: 'Ekspor Excel' })}
           </Button>
-          <Badge variant="secondary" className="px-3 py-1 gap-2 border-primary/20 bg-primary/5 self-start sm:self-auto shrink-0">
+          <Badge variant="outline" className="px-3 py-1 gap-2 border-primary/30 bg-primary/10 text-primary font-semibold self-start sm:self-auto shrink-0">
             <History className="h-3 w-3" /> Audit-Ready
           </Badge>
           </div>

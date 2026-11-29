@@ -37,8 +37,8 @@ export function MainHeader() {
         ? "bg-slate-950 border-b-2 border-b-slate-800 text-slate-50"
         : "bg-outlook-pastel border-b border-slate-200/80 text-slate-900"
     )}>
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between px-2 sm:px-4 gap-2 py-2 sm:py-1 min-w-0 max-w-full flex-wrap">
-        <div className="flex items-center gap-1.5 sm:gap-4 md:gap-6 min-w-0 max-w-full w-full sm:w-auto">
+      <div className="flex flex-row items-center justify-between px-2 sm:px-4 gap-1.5 sm:gap-2 py-1.5 sm:py-1 min-w-0 max-w-full">
+        <div className="flex items-center gap-1.5 sm:gap-4 md:gap-6 min-w-0">
           {/* Mobile Global Sidebar Trigger */}
           <SidebarTrigger 
             aria-label={t('navigation.toggleSidebar', { defaultValue: 'Toggle navigation menu' })}
@@ -96,7 +96,7 @@ export function MainHeader() {
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-1 sm:gap-2 md:gap-3 min-w-0 max-w-full flex-wrap w-full sm:w-auto justify-end shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 md:gap-3 min-w-0 justify-end shrink-0">
           <FiscalYearSelector />
           <div className="hidden sm:flex items-center">
             <LanguageSwitcher />

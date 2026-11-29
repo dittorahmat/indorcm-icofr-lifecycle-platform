@@ -39,7 +39,7 @@ export function RCMPageHeader({
     <div className="p-3 sm:p-3.5 pb-2 space-y-2.5 shrink-0 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 z-10 print:hidden">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 flex-wrap min-w-0 max-w-full">
         <div className="flex items-center gap-2 min-w-[200px] max-w-full flex-1">
-          <SidebarTrigger className="h-10 w-10 sm:h-9 sm:w-9 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 text-slate-700 dark:text-slate-300 shrink-0 rounded-md" />
+          <SidebarTrigger className="hidden md:flex h-10 w-10 sm:h-9 sm:w-9 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 text-slate-700 dark:text-slate-300 shrink-0 rounded-md" />
           <div className="min-w-0">
             <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-none truncate min-w-0">{title}</h1>
             <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wider mt-0.5 truncate min-w-0">{subtitle}</p>
