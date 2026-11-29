@@ -32,10 +32,8 @@ describe('Mobile-responsive primitives (320px → desktop)', () => {
     expect(container.querySelector('[class*="max-w-[calc(100vw-2rem)]"]')).not.toBeNull();
   });
 
-  it('MobileDesktopBanner only renders below md and exposes a stable test hook', () => {
-    render(<MobileDesktopBanner recordCount={12} />);
-    const banner = screen.getByTestId('mobile-desktop-banner');
-    expect(banner.className).toContain('md:hidden');
-    expect(banner.textContent).toContain('12');
+  it('MobileDesktopBanner renders nothing so mobile remains editable', () => {
+    const { container } = render(<MobileDesktopBanner recordCount={12} />);
+    expect(container.firstChild).toBeNull();
   });
 });

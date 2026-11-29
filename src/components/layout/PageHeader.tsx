@@ -22,13 +22,13 @@ export function PageHeader({ title, description, children, className, badge }: P
           {badge}
         </div>
         {description && (
-          <p className="text-muted-foreground text-xs font-medium line-clamp-1 sm:line-clamp-none">
+          <p className="text-muted-foreground text-xs font-medium break-words">
             {description}
           </p>
         )}
       </div>
       {children && (
-        <div className="flex items-center gap-2 w-full sm:w-auto sm:max-w-[58%] min-w-0 max-w-full flex-nowrap sm:flex-wrap sm:justify-end overflow-x-auto sm:overflow-visible touch-pan-x overscroll-x-contain pb-1 sm:pb-0">
+        <div className="flex items-center gap-2 w-full sm:w-auto sm:max-w-[58%] min-w-0 max-w-full flex-wrap sm:justify-end">
           {children}
         </div>
       )}

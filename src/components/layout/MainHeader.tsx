@@ -37,7 +37,7 @@ export function MainHeader() {
         ? "bg-slate-950 border-b-2 border-b-slate-800 text-slate-50"
         : "bg-outlook-pastel border-b border-slate-200/80 text-slate-900"
     )}>
-      <div className="flex flex-row items-center justify-between px-2 sm:px-4 gap-1.5 sm:gap-2 py-1.5 sm:py-1 min-w-0 max-w-full">
+      <div className="flex flex-wrap items-center justify-between px-2 sm:px-4 gap-1.5 sm:gap-2 py-1.5 sm:py-1 min-w-0 max-w-full">
         <div className="flex items-center gap-1.5 sm:gap-4 md:gap-6 min-w-0">
           {/* Mobile Global Sidebar Trigger */}
           <SidebarTrigger 
@@ -116,7 +116,7 @@ export function MainHeader() {
                 </Avatar>
                 <span
                    className={cn(
-                    "absolute -bottom-1 -right-1 text-xs px-1 min-w-[18px] h-[18px] rounded-full flex items-center justify-center border font-bold shadow-sm select-none",
+                    "absolute -bottom-1.5 -right-1.5 pointer-events-none text-xs px-1 min-w-[18px] h-[18px] rounded-full flex items-center justify-center border font-bold shadow-sm select-none",
                     isDark
                       ? "bg-slate-900 border-slate-700 text-slate-200"
                       : "bg-white border-slate-300 text-slate-900"
