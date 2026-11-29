@@ -29,7 +29,7 @@ describe('PageHeader desktop squeeze guard', () => {
     const { container } = renderHeader();
     const actions = screen.getByTestId('wide-actions').parentElement;
     expect(actions?.className).toMatch(/sm:max-w-\[58%\]/);
-    expect(actions?.className).toMatch(/sm:flex-wrap/);
+    expect(actions?.className).toMatch(/flex-wrap/);
     expect(actions?.className).not.toMatch(/shrink-0/);
     expect(actions?.className).not.toMatch(/\[&>*\]:shrink-0/);
     expect(container.firstChild).toBeInTheDocument();

@@ -43,7 +43,7 @@ export function ScopingEditorHeader({
     <div className="space-y-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start text-slate-900 dark:text-white">
         <div className="flex items-center gap-2 sm:gap-3 flex-wrap min-w-0">
-          <SidebarTrigger className="h-11 w-11 min-h-[44px] min-w-[44px] text-slate-700 bg-white border border-slate-200 shadow-sm rounded-md shrink-0" />
+          <SidebarTrigger className="hidden md:flex h-11 w-11 min-h-[44px] min-w-[44px] text-slate-700 bg-white border border-slate-200 shadow-sm rounded-md shrink-0" />
           {onToggleParams && (
             <Button
               variant="outline"
