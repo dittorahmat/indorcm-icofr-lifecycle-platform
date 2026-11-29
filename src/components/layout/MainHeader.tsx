@@ -116,7 +116,7 @@ export function MainHeader() {
                 </Avatar>
                 <span
                    className={cn(
-                    "absolute -bottom-1.5 -right-1.5 pointer-events-none text-xs px-1 min-w-[18px] h-[18px] rounded-full flex items-center justify-center border font-bold shadow-sm select-none",
+                    "absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4 pointer-events-none text-xs px-1 min-w-[18px] h-[18px] rounded-full flex items-center justify-center border font-bold shadow-sm select-none",
                     isDark
                       ? "bg-slate-900 border-slate-700 text-slate-200"
                       : "bg-white border-slate-300 text-slate-900"
