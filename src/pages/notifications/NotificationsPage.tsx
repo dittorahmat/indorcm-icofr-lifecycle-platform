@@ -321,7 +321,7 @@ export function NotificationsPage() {
                         {n.message}
                       </p>
 
-                      <div className="flex items-center gap-3 pt-2">
+                      <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-2">
                         {n.link && (
                           <Button 
                             variant="link" 
