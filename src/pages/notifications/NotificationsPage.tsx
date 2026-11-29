@@ -286,7 +286,7 @@ export function NotificationsPage() {
                   <div 
                     key={n.id} 
                     className={cn(
-                      "p-6 transition-all hover:bg-slate-50/80 flex items-start gap-4 group relative",
+                      "p-4 sm:p-6 transition-all hover:bg-slate-50/80 flex items-start gap-3 sm:gap-4 group relative flex-wrap sm:flex-nowrap min-w-0",
                       !n.readStatus && "bg-indigo-50/30"
                     )}
                   >

@@ -91,8 +91,8 @@ export function CustomizableDashboard({ summaryData, isEffective }: Customizable
         </div>
       </div>
 
-      <div className="flex gap-6 w-full">
-        <div ref={containerRef} className="flex-1 min-w-0">
+      <div className="flex gap-6 w-full min-w-0 max-w-full">
+        <div ref={containerRef} className="flex-1 min-w-0 max-w-full overflow-x-auto touch-pan-x overscroll-x-contain">
           {mounted && (
             <ResponsiveGridLayout
               className="layout"
