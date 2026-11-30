@@ -71,7 +71,7 @@ export function TLCTabContent({
         <Table className="min-w-[960px]">
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              <TableHead stickyLeft className="w-[60px] text-left py-2.5 px-3"></TableHead>
+              <TableHead stickyLeft className="w-[60px] text-left py-2.5 px-3 text-xs">{t('rcm:soc.table.actions', { defaultValue: 'Actions' })}</TableHead>
               <TableHead className="w-[140px] font-semibold text-xs text-slate-700 dark:text-slate-300 px-3 py-2.5">{t('matrix.control_ref')}</TableHead>
               <TableHead className="min-w-[280px] font-semibold text-xs text-slate-700 dark:text-slate-300 py-2.5">{t('matrix.control_name')}</TableHead>
               <TableHead className="w-[130px] font-semibold text-xs text-slate-700 dark:text-slate-300 py-2.5">{t('matrix.nature')}</TableHead>
@@ -91,7 +91,7 @@ export function TLCTabContent({
                     variant="ghost" 
                     size="icon" 
                     aria-label={t('common:actions.edit', { defaultValue: 'Edit control' })}
-                    className="h-8 w-8 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 md:h-7 md:w-7 text-slate-400 opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:!opacity-100 group-hover:text-indigo-600 group-hover:bg-indigo-50 transition-all rounded-md" 
+                    className="h-8 w-8 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 md:h-7 md:w-7 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-all rounded-md" 
                     onClick={() => onEditControl(ctrl)}
                   >
                     <Edit2 className="h-3.5 w-3.5" />
