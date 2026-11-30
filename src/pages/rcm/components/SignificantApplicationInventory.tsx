@@ -71,6 +71,7 @@ export function SignificantApplicationInventory({
           <Table className="min-w-[880px]">
             <TableHeader>
               <TableRow className="hover:bg-transparent">
+                <TableHead stickyLeft className="py-2.5 px-3 text-xs text-left">{t('rcm:soc.table.actions', { defaultValue: 'Actions' })}</TableHead>
                 <TableHead className="py-2.5 px-3 text-xs">{t('rcm:soc.table.application_name', { defaultValue: 'Application Name' })}</TableHead>
                 <TableHead className="py-2.5 px-3 text-xs">{t('rcm:soc.table.icofr_scope', { defaultValue: 'ICOFR Scope (Y/N)' })}</TableHead>
                 <TableHead className="py-2.5 px-3 text-xs">{t('rcm:soc.table.business_owner', { defaultValue: 'Business Owner' })}</TableHead>
@@ -80,7 +81,6 @@ export function SignificantApplicationInventory({
                 <TableHead className="py-2.5 px-3 text-xs">{t('rcm:soc.table.itgc_status', { defaultValue: 'ITGC Status' })}</TableHead>
                 <TableHead className="py-2.5 px-3 text-xs">{t('rcm:soc.table.linked_controls', { defaultValue: 'Linked Controls' })}</TableHead>
                 <TableHead className="py-2.5 px-3 text-xs">{t('rcm:soc.table.itgc_areas', { defaultValue: 'ITGC Areas (Table 1 Mapping)' })}</TableHead>
-                <TableHead className="py-2.5 px-3 text-xs text-right">{t('rcm:soc.table.actions', { defaultValue: 'Actions' })}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
