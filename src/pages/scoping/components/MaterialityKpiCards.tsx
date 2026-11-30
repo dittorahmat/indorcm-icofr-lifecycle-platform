@@ -57,7 +57,7 @@ export function MaterialityKpiCards({
               {t('materialityKpi.omTitle')}
             </span>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="font-display text-xl sm:text-2xl font-bold text-primary tracking-tight break-all">
+              <span className="font-display text-lg sm:text-xl font-bold text-primary tracking-tight break-all">
                 {formatIDR(omValue)}
               </span>
               <span className="text-xs font-bold text-primary px-1.5 py-0.5 rounded bg-primary-container/20">
@@ -94,7 +94,7 @@ export function MaterialityKpiCards({
               {t('materialityKpi.pmTitle')}
             </span>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="font-display text-xl sm:text-2xl font-bold text-secondary tracking-tight break-all">
+              <span className="font-display text-lg sm:text-xl font-bold text-secondary tracking-tight break-all">
                 {formatIDR(pmValue)}
               </span>
               <span className="text-xs font-bold text-secondary px-1.5 py-0.5 rounded bg-secondary-container/50">
@@ -131,7 +131,7 @@ export function MaterialityKpiCards({
               {t('materialityKpi.trivialTitle')}
             </span>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="font-display text-xl sm:text-2xl font-bold text-destructive tracking-tight break-all">
+              <span className="font-display text-lg sm:text-xl font-bold text-destructive tracking-tight break-all">
                 {formatIDR(resolvedClearlyTrivial)}
               </span>
               <span className="text-xs font-bold text-destructive px-1.5 py-0.5 rounded bg-destructive/10">

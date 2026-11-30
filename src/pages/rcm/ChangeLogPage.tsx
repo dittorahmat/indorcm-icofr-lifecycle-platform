@@ -68,7 +68,7 @@ export function ChangeLogPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-3xl font-bold break-words">Change Management Log</h1>
+            <h1 className="text-lg sm:text-xl font-bold break-words">Change Management Log</h1>
             <p className="text-muted-foreground">Appendix 6 - Illustration of Documentation for Business Process and Control Change Log.</p>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 self-start sm:self-auto shrink-0">

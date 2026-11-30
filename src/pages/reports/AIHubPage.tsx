@@ -17,7 +17,7 @@ export function AIHubPage() {
             <BrainCircuit className="h-8 w-8" />
           </div>
           <div className="min-w-0">
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tighter text-slate-900 break-words">{companyName} — AI Analytics Center</h1>
+            <h1 className="text-lg sm:text-xl font-black tracking-tighter text-slate-900 break-words">{companyName} — AI Analytics Center</h1>
             <p className="text-muted-foreground break-words">{t('aiHub.pageSubtitle')}</p>
           </div>
         </div>

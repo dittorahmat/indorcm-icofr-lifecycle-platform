@@ -22,6 +22,7 @@
     "test:e2e:demo": "vitest run src/test/demo-scenario-e2e.test.ts",
     "seed": "npx tsx scripts/run-seed.ts",
     "build": "npm run sync-guide && npm run type-check && vite build",
+    "build:vite": "npm run type-check && vite build",
     "sync-guide": "npx tsx scripts/sync-usage-guide.ts",
     "lint": "eslint --cache -f json --quiet .",
     "knip": "cross-env KNIP_DISABLE_RAW_TRANSFER=1 knip --cache",

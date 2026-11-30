@@ -75,7 +75,7 @@ export const DocumentsPage = () => {
       <div className="space-y-6 pt-2 md:pt-4">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 pl-1">
           <div className="min-w-0">
-            <h1 className="text-3xl font-bold truncate">{t('title')}</h1>
+            <h1 className="text-lg sm:text-xl font-bold truncate">{t('title')}</h1>
             <p className="text-muted-foreground">{t('description')}</p>
           </div>
           {canManage && (

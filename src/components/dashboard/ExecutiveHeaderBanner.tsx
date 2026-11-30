@@ -43,7 +43,7 @@ export function ExecutiveHeaderBanner({
             </span>
           </div>
 
-          <h1 className="font-display text-base sm:text-lg lg:text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-snug">
+          <h1 className="font-display text-base sm:text-lg lg:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-snug">
             {t('executiveBanner.headline')}
           </h1>
           <p className="text-xs text-slate-700 dark:text-slate-300 font-normal leading-relaxed">
@@ -72,7 +72,7 @@ export function ExecutiveHeaderBanner({
               {t('executiveBanner.maturityScoreTitle')}
             </span>
             <div className="flex items-baseline gap-1.5 sm:justify-end">
-              <span className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+              <span className="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                 {maturityScore}%
               </span>
               <span className="text-xs font-bold text-sky-800 dark:text-sky-300 px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-950/80">
