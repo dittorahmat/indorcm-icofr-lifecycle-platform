@@ -32,6 +32,17 @@ function scanDir(dir, violations = []) {
 
 const violations = scanDir(ROOT);
 
+// Also ban root html { font-size: <16px } in src/index.css which silently shrinks rem-based text-xs below 12px
+const indexCssPath = resolve(ROOT, 'index.css');
+const indexCss = readFileSync(indexCssPath, 'utf-8');
+const htmlBlockMatch = indexCss.match(/\bhtml\s*\{([^}]*)\}/);
+if (htmlBlockMatch && /font-size\s*:\s*(?:[0-9]|1[0-5])(?:\.[0-9]+)?px/i.test(htmlBlockMatch[1])) {
+  violations.push({
+    file: 'src/index.css',
+    matches: ['html { font-size: <16px } (shrinks text-xs below 12px)'],
+  });
+}
+
 if (violations.length > 0) {
   console.error('\n❌ check:font-slop FAILED: Sub-12px font utility classes detected:');
   for (const v of violations) {
