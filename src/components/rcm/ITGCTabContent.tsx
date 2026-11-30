@@ -71,7 +71,7 @@ export function ITGCTabContent({
             ) : filteredItgc.map((ctrl, i) => (
               <TableRow key={ctrl.id} className={cn("group hover:bg-indigo-50/30 transition-colors", i % 2 === 1 && "bg-slate-50/40")}>
                 <TableCell stickyLeft className="text-left px-3 py-2">
-                  <Button variant="ghost" size="icon" aria-label="Edit control" className="h-8 w-8 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 md:h-7 md:w-7 text-slate-400 opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:!opacity-100 group-hover:text-indigo-600 group-hover:bg-indigo-50 transition-all rounded-md" onClick={() => onEditControl(ctrl)}>
+                  <Button variant="ghost" size="icon" aria-label={t('common:actions.edit', { defaultValue: 'Edit control' })} className="h-8 w-8 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 md:h-7 md:w-7 text-slate-400 opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:!opacity-100 group-hover:text-indigo-600 group-hover:bg-indigo-50 transition-all rounded-md" onClick={() => onEditControl(ctrl)}>
                     <Edit2 className="h-3.5 w-3.5" />
                   </Button>
                 </TableCell>

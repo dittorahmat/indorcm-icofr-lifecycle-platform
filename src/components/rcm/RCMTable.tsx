@@ -199,7 +199,7 @@ export function RCMTable({
                           <td 
                             key={`cell-${col.id}-${cIdx}`}
                             className={cn(
-                              "px-2.5 sm:px-3 border-r border-slate-100 py-1.5 sm:py-2 text-sm transition-colors duration-200",
+                              "px-3 border-r border-slate-100 py-2 text-sm transition-colors duration-200",
                               col.align === 'center' ? "text-center" : col.align === 'right' ? "text-right" : undefined,
                               "group-hover:bg-indigo-50/30 group-hover:border-indigo-100/50",
                               col.className

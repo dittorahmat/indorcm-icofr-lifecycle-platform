@@ -65,7 +65,7 @@ export function RCMEditDialog({ open, onOpenChange, data, onSave, isSaving }: RC
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-full sm:max-w-4xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col p-4 sm:p-6 overflow-y-auto">
-        <DialogHeader className="pb-4 shrink-0">
+        <DialogHeader className="p-4 sm:p-5 shrink-0">
           <div className="flex items-center gap-2 sm:gap-2.5">
              <div className="bg-indigo-600 p-1.5 rounded-lg text-white shadow-sm shrink-0">
                 <ShieldAlert className="h-4 w-4" />
@@ -376,7 +376,7 @@ export function RCMEditDialog({ open, onOpenChange, data, onSave, isSaving }: RC
               </ScrollArea>
             </Tabs>
 
-            <DialogFooter className="pt-4 shrink-0 flex-col-reverse sm:flex-row gap-2">
+            <DialogFooter className="p-4 sm:p-5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-4 shrink-0 flex-col-reverse sm:flex-row gap-2">
                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 w-full">
                   <div className="flex items-center gap-2">
                     {form.formState.isDirty && (
