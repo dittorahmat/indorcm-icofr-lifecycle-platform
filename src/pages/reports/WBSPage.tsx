@@ -74,7 +74,7 @@ export function WBSPage() {
       <div className="space-y-4 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Whistleblowing Recap</h1>
+            <h1 className="text-lg sm:text-xl font-bold tracking-tight">Whistleblowing Recap</h1>
             <p className="text-muted-foreground text-xs sm:text-sm">Integration of fraud indicators into ICOFR risk assessment (Lampiran 1 Prinsip 8 & 14).</p>
           </div>
           <Button className="gap-2 w-full sm:w-auto h-11 sm:h-10 min-h-[44px] justify-center">
@@ -88,7 +88,7 @@ export function WBSPage() {
               <CardTitle className="text-xs font-bold uppercase text-amber-800">Total Indicators</CardTitle>
             </CardHeader>
             <CardContent className="p-3 sm:p-3.5 pt-0">
-              <div className="text-2xl font-bold text-amber-900">{mockWBS.length}</div>
+              <div className="text-xl font-bold text-amber-900">{mockWBS.length}</div>
             </CardContent>
           </Card>
           <Card className="bg-red-50 border-red-200">
@@ -96,7 +96,7 @@ export function WBSPage() {
               <CardTitle className="text-xs font-bold uppercase text-red-800">Financial Impact</CardTitle>
             </CardHeader>
             <CardContent className="p-3 sm:p-3.5 pt-0">
-              <div className="text-2xl font-bold text-red-900">{mockWBS.filter(w => w.isFinancialImpact).length}</div>
+              <div className="text-xl font-bold text-red-900">{mockWBS.filter(w => w.isFinancialImpact).length}</div>
             </CardContent>
           </Card>
           <Card className="bg-blue-50 border-blue-200">
@@ -104,7 +104,7 @@ export function WBSPage() {
               <CardTitle className="text-xs font-bold uppercase text-blue-800">Investigating</CardTitle>
             </CardHeader>
             <CardContent className="p-3 sm:p-3.5 pt-0">
-              <div className="text-2xl font-bold text-blue-900">{mockWBS.filter(w => w.status === 'Investigating').length}</div>
+              <div className="text-xl font-bold text-blue-900">{mockWBS.filter(w => w.status === 'Investigating').length}</div>
             </CardContent>
           </Card>
           <Card className="bg-green-50 border-green-200">
@@ -112,7 +112,7 @@ export function WBSPage() {
               <CardTitle className="text-xs font-bold uppercase text-green-800">Confirmed</CardTitle>
             </CardHeader>
             <CardContent className="p-3 sm:p-3.5 pt-0">
-              <div className="text-2xl font-bold text-green-900">{mockWBS.filter(w => w.status === 'Confirmed').length}</div>
+              <div className="text-xl font-bold text-green-900">{mockWBS.filter(w => w.status === 'Confirmed').length}</div>
             </CardContent>
           </Card>
         </div>

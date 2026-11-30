@@ -36,7 +36,7 @@ export function ScopingHeaderBanner({
             </span>
           </div>
 
-          <h1 className="font-display text-lg sm:text-xl lg:text-2xl font-bold text-foreground tracking-tight leading-snug">
+          <h1 className="font-display text-base sm:text-lg lg:text-xl font-bold text-foreground tracking-tight leading-snug">
             {t('sovereignBanner.headline')}
           </h1>
           <p className="text-xs text-muted-foreground font-normal leading-relaxed">

@@ -19,7 +19,7 @@ export function ExecutiveKpiCards({ data }: ExecutiveKpiCardsProps) {
             <p className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
               {t('kpi.totalRisk')}
             </p>
-            <h3 className="text-2xl font-extrabold text-slate-800 mt-0.5">
+            <h3 className="text-xl font-extrabold text-slate-800 mt-0.5">
               {data.totalRisks} <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{t('kpi.riskUnit')}</span>
             </h3>
           </div>
@@ -40,7 +40,7 @@ export function ExecutiveKpiCards({ data }: ExecutiveKpiCardsProps) {
             <p className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
               {t('kpi.toePassRate')}
             </p>
-            <h3 className="text-2xl font-extrabold text-emerald-600 mt-0.5">
+            <h3 className="text-xl font-extrabold text-emerald-600 mt-0.5">
               {data.toePassRate}%
             </h3>
           </div>
@@ -65,7 +65,7 @@ export function ExecutiveKpiCards({ data }: ExecutiveKpiCardsProps) {
             <p className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
               {t('kpi.csaHealthScore')}
             </p>
-            <h3 className="text-2xl font-extrabold text-purple-600 mt-0.5">
+            <h3 className="text-xl font-extrabold text-purple-600 mt-0.5">
               {data.csaHealthScore} <span className="text-xs font-medium text-slate-600 dark:text-slate-400">/ 5.0</span>
             </h3>
           </div>
@@ -86,7 +86,7 @@ export function ExecutiveKpiCards({ data }: ExecutiveKpiCardsProps) {
             <p className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
               {t('kpi.openDeficiencies')}
             </p>
-            <h3 className="text-2xl font-extrabold text-slate-800 mt-0.5">
+            <h3 className="text-xl font-extrabold text-slate-800 mt-0.5">
               {data.openDeficiencies}
             </h3>
           </div>

@@ -209,7 +209,7 @@ export function UserManagementPage() {
     <div className="p-4 sm:p-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <div className="min-w-0">
-          <h1 className="text-3xl font-bold tracking-tight truncate">Organization Admin</h1>
+          <h1 className="text-lg sm:text-xl font-bold tracking-tight truncate">Organization Admin</h1>
           <p className="text-muted-foreground">Manage personnel and BUMN department structures.</p>
         </div>
       </div>
@@ -338,7 +338,7 @@ export function UserManagementPage() {
                     </DropdownMenu>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{d.userCount || 0}</div>
+                    <div className="text-xl font-bold">{d.userCount || 0}</div>
                     <p className="text-xs text-muted-foreground">Total Personnel</p>
                   </CardContent>
                 </Card>

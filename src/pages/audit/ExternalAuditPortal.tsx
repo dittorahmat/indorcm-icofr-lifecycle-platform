@@ -32,7 +32,7 @@ export function ExternalAuditPortal() {
       <AppLayout container>
         <div className="flex flex-col items-center justify-center h-[60vh] text-center space-y-4">
           <Lock className="h-16 w-16 text-muted-foreground" />
-          <h1 className="text-2xl font-bold">Restricted Access</h1>
+          <h1 className="text-lg sm:text-xl font-bold">Restricted Access</h1>
           <p className="text-muted-foreground">This portal is specifically for External Practitioners (KAP) in accordance with Chapter VIII of SK-5.</p>
         </div>
       </AppLayout>
@@ -48,7 +48,7 @@ export function ExternalAuditPortal() {
               <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">KAP Portal</Badge>
               <span className="text-xs text-muted-foreground">SK-5 Chapter VIII: External Attestation</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold leading-tight">Independent Assurance Portal</h1>
+            <h1 className="text-lg sm:text-xl font-bold leading-tight">Independent Assurance Portal</h1>
             <p className="text-sm sm:text-base text-muted-foreground">Review of Management Assessment and Internal Audit Working Papers.</p>
           </div>
           <Button onClick={handleSubmitOpinion} className="w-full sm:w-auto gap-2 h-11 sm:h-10 min-h-[44px] sm:min-h-0 shrink-0">
@@ -63,7 +63,7 @@ export function ExternalAuditPortal() {
               <ShieldCheck className="h-4 w-4 text-green-600 shrink-0" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-700">Effective</div>
+              <div className="text-xl font-bold text-green-700">Effective</div>
               <p className="text-xs text-muted-foreground">Per Management Assessment Report</p>
             </CardContent>
           </Card>
@@ -73,7 +73,7 @@ export function ExternalAuditPortal() {
               <AlertTriangle className="h-4 w-4 text-orange-600 shrink-0" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{summaryData?.openDeficiencies || 0}</div>
+              <div className="text-xl font-bold">{summaryData?.openDeficiencies || 0}</div>
               <p className="text-xs text-muted-foreground">Findings pending remediation</p>
             </CardContent>
           </Card>
@@ -83,7 +83,7 @@ export function ExternalAuditPortal() {
               <FileCheck className="h-4 w-4 text-blue-600 shrink-0" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">100%</div>
+              <div className="text-xl font-bold">100%</div>
               <p className="text-xs text-muted-foreground">Of Material Accounts & Processes</p>
             </CardContent>
           </Card>

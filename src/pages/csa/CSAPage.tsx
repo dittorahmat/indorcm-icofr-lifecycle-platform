@@ -87,7 +87,7 @@ export function CSAPage() {
       <div className="space-y-6 pb-6 md:pb-8 pt-4">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 flex-wrap min-w-0 max-w-full">
           <div className="min-w-0 max-w-full">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900 flex items-center gap-3 sm:gap-4">
+            <h1 className="text-lg sm:text-xl font-black tracking-tight text-slate-900 flex items-center gap-3 sm:gap-4">
               <div className="p-2.5 sm:p-3 bg-indigo-600 rounded-lg shadow-lg sm:shadow-xl shadow-indigo-200 ring-2 sm:ring-4 ring-indigo-50 shrink-0">
                  <History className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
               </div>

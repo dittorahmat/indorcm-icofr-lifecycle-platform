@@ -84,7 +84,7 @@ export function SocMonitoringSummary({
               </CardTitle>
             </CardHeader>
             <CardContent className="p-3 sm:p-4 pt-0">
-              <div className={cn('text-xl sm:text-2xl font-bold', item.valueClassName)}>{counts[item.id]}</div>
+              <div className={cn('text-lg sm:text-xl font-bold', item.valueClassName)}>{counts[item.id]}</div>
             </CardContent>
           </Card>
         );

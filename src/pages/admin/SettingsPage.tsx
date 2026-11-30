@@ -31,7 +31,7 @@ export function SettingsPage() {
       <div className="mx-auto w-full min-w-0 max-w-4xl space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 flex-wrap min-w-0 max-w-full">
           <div className="min-w-0 flex-1 sm:min-w-[200px]">
-            <h1 className="text-3xl font-bold tracking-tight truncate">
+            <h1 className="text-lg sm:text-xl font-bold tracking-tight truncate">
               {t('settings.title', { defaultValue: 'System Settings' })}
             </h1>
             <p className="text-muted-foreground">
