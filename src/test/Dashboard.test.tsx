@@ -84,12 +84,13 @@ describe('Dashboard Component', () => {
     );
 
     expect(screen.getByText('title')).toBeInTheDocument();
+    expect(screen.getByText('lifecycle.title')).toBeInTheDocument();
     expect(screen.getByText('actionCenter.title')).toBeInTheDocument();
-    expect(screen.getByText('executiveBanner.headline')).toBeInTheDocument();
-    expect(screen.getByText('statCards.card1.title')).toBeInTheDocument();
-    expect(screen.getByText('riskHeatmap.title')).toBeInTheDocument();
-    expect(screen.getByText('deficiencySummary.title')).toBeInTheDocument();
-    expect(screen.getByText('subsidiaryTable.title')).toBeInTheDocument();
+    expect(screen.queryByText('executiveBanner.headline')).not.toBeInTheDocument();
+    expect(screen.queryByText('statCards.card1.title')).not.toBeInTheDocument();
+    expect(screen.queryByText('riskHeatmap.title')).not.toBeInTheDocument();
+    expect(screen.queryByText('deficiencySummary.title')).not.toBeInTheDocument();
+    expect(screen.queryByText('subsidiaryTable.title')).not.toBeInTheDocument();
   });
 
   // Load-sensitive (retro 2026-10-16): testing-library waitFor defaults to a
