@@ -13,11 +13,6 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { motion, Variants, useReducedMotion } from 'framer-motion';
 
-import { ExecutiveHeaderBanner } from '@/components/dashboard/ExecutiveHeaderBanner';
-import { ExecutiveStatCards } from '@/components/dashboard/ExecutiveStatCards';
-import { RiskHeatmap5x5 } from '@/components/dashboard/RiskHeatmap5x5';
-import { DeficiencySummary } from '@/components/dashboard/DeficiencySummary';
-import { SubsidiaryMonitoringTable } from '@/components/dashboard/SubsidiaryMonitoringTable';
 import { COSOCoverageGrid } from '@/components/dashboard/COSOCoverageGrid';
 import { ActionCenter } from '@/components/dashboard/ActionCenter';
 import { LifecycleProgress } from '@/components/dashboard/LifecycleProgress';
@@ -209,47 +204,7 @@ export function Dashboard() {
           </div>
         </div>
 
-        {/* 1. Sovereign Governance Executive Header Banner */}
-        <motion.div variants={itemVariants}>
-          <ExecutiveHeaderBanner workingYear={workingYear} />
-        </motion.div>
-
-        {/* 2. 4 Stat Cards Utama */}
-        <motion.div variants={itemVariants}>
-          <ExecutiveStatCards
-            totalControls={totalControls}
-            testedControls={effectiveControls}
-            effectivePercentage={effectivePercentage}
-            minorDeviations={108}
-            tlcEffective={1120}
-            tlcTotal={1210}
-            elcCompliance={96}
-            itgcCompliance={94}
-            openDeficienciesCount={openDeficiencies.length || 14}
-            actionPlansCount={actionPlansData?.items.length || 34}
-            overdueDeficienciesCount={7}
-          />
-        </motion.div>
-
-        {/* 3. Row 2: Heatmap 5x5 + Tipologi Defisiensi */}
-        <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 min-w-0 w-full max-w-full">
-          <div className="lg:col-span-7 min-w-0 w-full max-w-full">
-            <RiskHeatmap5x5 />
-          </div>
-          <div className="lg:col-span-5 min-w-0 w-full max-w-full">
-            <DeficiencySummary
-              deficiencies={deficienciesData?.items}
-              totalFindings={openDeficiencies.length > 0 ? openDeficiencies.length : 108}
-            />
-          </div>
-        </motion.div>
-
-        {/* 4. Row 3: Subsidiary Monitoring Table */}
-        <motion.div variants={itemVariants} className="min-w-0 w-full max-w-full">
-          <SubsidiaryMonitoringTable />
-        </motion.div>
-
-        {/* 5. ICOFR Lifecycle Progress */}
+        {/* 1. ICOFR Lifecycle Progress */}
         <motion.div variants={itemVariants}>
           <LifecycleProgress currentStage="evaluasi" workingYear={workingYear} />
         </motion.div>

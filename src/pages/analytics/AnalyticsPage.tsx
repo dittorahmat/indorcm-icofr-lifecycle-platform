@@ -7,7 +7,8 @@ import { useFiscalYearStore } from '@/store/useFiscalYearStore';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Skeleton } from '@/components/ui/skeleton';
-import { LayoutGrid, Flame, CircleDot, Radar, PieChart as PieIcon } from 'lucide-react';
+import { LayoutGrid, Flame, CircleDot, Radar, PieChart as PieIcon, ShieldCheck } from 'lucide-react';
+import { ExecutiveOverviewTab } from './ExecutiveOverviewTab';
 import { ExecutiveKpiCards } from './ExecutiveKpiCards';
 import { ExecutiveCharts } from './ExecutiveCharts';
 import { CSAHeatmapTab } from './CSAHeatmapTab';
@@ -17,6 +18,7 @@ import { RemediationDODTab } from './RemediationDODTab';
 import type { AnalyticsSummary, AnalyticsTab } from './types';
 
 const VALID_TABS: AnalyticsTab[] = [
+  'executive-overview',
   'analytics-overview',
   'csa-heatmap',
   'bubble-analytics',
@@ -29,8 +31,8 @@ export function AnalyticsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { workingYear } = useFiscalYearStore();
 
-  const currentTab = (searchParams.get('tab') as AnalyticsTab) || 'analytics-overview';
-  const activeTab: AnalyticsTab = VALID_TABS.includes(currentTab) ? currentTab : 'analytics-overview';
+  const currentTab = (searchParams.get('tab') as AnalyticsTab) || 'executive-overview';
+  const activeTab: AnalyticsTab = VALID_TABS.includes(currentTab) ? currentTab : 'executive-overview';
 
   const setTab = (tab: AnalyticsTab) => {
     setSearchParams({ tab });
@@ -59,6 +61,18 @@ export function AnalyticsPage() {
         {/* Tab Navigation */}
         <div className="border-b border-slate-200 pb-2 overflow-x-auto max-w-full touch-pan-x">
           <nav className="flex space-x-2 min-w-max">
+            <button
+              onClick={() => setTab('executive-overview')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center ${
+                activeTab === 'executive-overview'
+                  ? 'bg-sky-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5 mr-1.5" />
+              {t('tabs.executiveOverview')}
+            </button>
+
             <button
               onClick={() => setTab('analytics-overview')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center ${
@@ -129,7 +143,9 @@ export function AnalyticsPage() {
           </div>
         ) : summary ? (
           <div>
-            {activeTab === 'analytics-overview' && (
+            {activeTab === 'executive-overview' && <ExecutiveOverviewTab workingYear={workingYear} />}
+
+        {activeTab === 'analytics-overview' && (
               <div className="space-y-6">
                 <ExecutiveKpiCards data={summary} />
                 <ExecutiveCharts data={summary} />
