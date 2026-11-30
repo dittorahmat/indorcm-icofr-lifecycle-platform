@@ -66,8 +66,8 @@ export const NAV_GROUPS: readonly SidebarNavGroup[] = [
     labelKey: 'groups.cluster1_utama',
     items: [
       { kind: 'link', path: '/dashboard', labelKey: 'items.dashboard', icon: LayoutDashboard },
-      { kind: 'link', path: '/todo', labelKey: 'items.todo', icon: ListTodo },
       { kind: 'link', path: '/analytics', labelKey: 'items.analytics', icon: Gauge },
+      { kind: 'link', path: '/todo', labelKey: 'items.todo', icon: ListTodo },
     ],
   },
   {

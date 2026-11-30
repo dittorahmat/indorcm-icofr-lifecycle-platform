@@ -51,7 +51,7 @@ export function AppSidebar(): JSX.Element {
   }, [pathname, isMobile, setOpenMobile]);
 
   const isActive = (path: string) => {
-    if (path === "/reports") return pathname === "/reports";
+    if (path === "/reports" || path === "/rcm") return pathname === path;
     return pathname === path || pathname.startsWith(path);
   };
 
