@@ -4,6 +4,7 @@
   "liveEngine": "Live BI Engine",
   "printPdf": "Print / PDF",
   "tabs": {
+    "executiveOverview": "Executive Overview",
     "overview": "Executive Visual BI",
     "csaHeatmap": "CSA Risk & Control Heatmap",
     "bubble": "Bubble Chart (Risk Exposure)",

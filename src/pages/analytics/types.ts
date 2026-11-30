@@ -66,6 +66,7 @@ export interface RemediationDODResponse {
 }
 
 export type AnalyticsTab =
+  | 'executive-overview'
   | 'analytics-overview'
   | 'csa-heatmap'
   | 'bubble-analytics'

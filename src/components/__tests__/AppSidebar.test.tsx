@@ -76,4 +76,38 @@ describe('AppSidebar Navigation with Appendix 10', () => {
     expect(wbsLink.compareDocumentPosition(app10Link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(app10Link.compareDocumentPosition(app11Link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
+
+  it('orders Visual Analytics before To-do List in main navigation', () => {
+    render(
+      <MemoryRouter initialEntries={['/dashboard']}>
+        <SidebarProvider>
+          <AppSidebar />
+        </SidebarProvider>
+      </MemoryRouter>,
+    );
+
+    const links = screen.getAllByRole('link').map((el) => el.getAttribute('href'));
+    const analyticsIdx = links.findIndex((href) => href?.startsWith('/analytics'));
+    const todoIdx = links.findIndex((href) => href?.startsWith('/todo'));
+    expect(analyticsIdx).toBeGreaterThan(-1);
+    expect(todoIdx).toBeGreaterThan(analyticsIdx);
+  });
+
+  it('highlights only RCM ELC Matrix when on /rcm/elc without highlighting /rcm', () => {
+    render(
+      <MemoryRouter initialEntries={['/rcm/elc']}>
+        <SidebarProvider>
+          <AppSidebar />
+        </SidebarProvider>
+      </MemoryRouter>,
+    );
+
+    const links = screen.getAllByRole('link');
+    const rcmLink = links.find((el) => el.getAttribute('href')?.startsWith('/rcm?'));
+    const rcmElcLink = links.find((el) => el.getAttribute('href')?.startsWith('/rcm/elc'));
+    expect(rcmLink).toBeDefined();
+    expect(rcmElcLink).toBeDefined();
+    expect(rcmLink).toHaveAttribute('data-active', 'false');
+    expect(rcmElcLink).toHaveAttribute('data-active', 'true');
+  });
 });
