@@ -124,7 +124,7 @@ export function RCMTable({
                     key={`group-${gIdx}`}
                     colSpan={group.columns.length}
                     className={cn(
-                      "text-center font-bold text-xs border-r border-slate-200 dark:border-border py-1.5 px-3",
+                      "text-center font-bold text-xs border-r border-b border-slate-200 dark:border-border py-1.5 px-3",
                       group.className
                     )}
                   >
