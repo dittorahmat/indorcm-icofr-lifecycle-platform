@@ -40,5 +40,12 @@ Setiap kali melakukan audit lebar kolom atau refactoring antarmuka tabel, pastik
 ## Standar Visual Header Tabel & Kontras
 
 - Seluruh tabel/grid baru wajib menggunakan komponen standar `Table`, `TableHeader`, `TableHead`, `TableRow`, `TableCell` dari `@/components/ui/table` tanpa override warna latar (`bg-slate-50/*`, `bg-white`, `bg-slate-100`), border ad-hoc, maupun `uppercase tracking-wider` pada `<TableHead>`.
+- **Palet Warna & Kepadatan Baku (`/applications` Standard):**
+  - Header: `bg-slate-50 dark:bg-card` dengan border bawah `border-b-2 border-slate-300`.
+  - Baris data: `border-b-2 border-slate-200` dengan hover `hover:bg-indigo-50/30` (bawaan `TableRow`).
+  - Sel data: kepadatan ringkas `py-2 px-3 text-xs`.
+- **Posisi Kolom Actions (Actions-Left Standard):**
+  - Kolom *Actions* (ikon edit pensil & hapus sampah) WAJIB ditempatkan di **kolom paling kiri** (kolom pertama) pada tabel kepatuhan agar selalu mudah diakses tanpa perlu scroll ke ujung kanan.
+  - Pada tabel dengan scroll horizontal, kolom *Actions* paling kiri wajib menerapkan `stickyLeft` (`TableHead stickyLeft` & `TableCell stickyLeft`) dengan latar opaque (`bg-slate-50 dark:bg-card` untuk header, `bg-white dark:bg-card` untuk body).
 - Untuk header tabel yang menempel (*sticky*), gunakan prop `<TableHeader sticky>` alih-alih menulis ulang utility `sticky top-0 bg-slate-50` secara manual.
 - Saat menghapus latar belakang gelap (`bg-mancity-pattern`, `bg-slate-900`, dll.) dari `<TableHeader>`, wajib audit dan hapus `text-primary-foreground` / `text-white` pada seluruh `<TableHead>` anaknya agar teks header tetap kontras di atas latar terang (`bg-slate-50 dark:bg-card`).

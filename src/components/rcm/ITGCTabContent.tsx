@@ -54,13 +54,13 @@ export function ITGCTabContent({
       <div className="hidden md:block border border-slate-200 rounded-lg bg-white shadow-sm overflow-x-auto max-w-full touch-pan-x overscroll-x-contain">
         <Table className="min-w-[960px]">
           <TableHeader>
-            <TableRow>
+            <TableRow className="hover:bg-transparent">
+              <TableHead stickyLeft className="w-[60px] text-left px-3 py-2.5"></TableHead>
               <TableHead className="w-[140px] font-semibold text-xs text-slate-700 dark:text-slate-300 px-3 py-2.5">Domain</TableHead>
               <TableHead className="w-[130px] font-semibold text-xs text-slate-700 dark:text-slate-300 py-2.5">{t('matrix.control_ref')}</TableHead>
               <TableHead className="min-w-[280px] font-semibold text-xs text-slate-700 dark:text-slate-300 py-2.5">{t('matrix.control_name')}</TableHead>
               <TableHead className="w-[150px] font-semibold text-xs text-slate-700 dark:text-slate-300 text-center py-2.5">{t('matrix.automated_type')}</TableHead>
               <TableHead className="w-[160px] font-semibold text-xs text-slate-700 dark:text-slate-300 py-2.5">{t('matrix.supporting_app')}</TableHead>
-              <TableHead className="w-[60px] text-right px-3 py-2.5"></TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -69,7 +69,12 @@ export function ITGCTabContent({
             ) : filteredItgc.length === 0 ? (
               <TableRow><TableCell colSpan={6} className="h-40 text-center text-slate-400">{t('common:status.noData', { defaultValue: 'Tidak ada rekaman ITGC ditemukan.' })}</TableCell></TableRow>
             ) : filteredItgc.map((ctrl, i) => (
-              <TableRow key={ctrl.id} className={cn("group hover:bg-slate-50 transition-colors", i % 2 === 1 && "bg-slate-50/40")}>
+              <TableRow key={ctrl.id} className={cn("group hover:bg-indigo-50/30 transition-colors", i % 2 === 1 && "bg-slate-50/40")}>
+                <TableCell stickyLeft className="text-left px-3 py-2">
+                  <Button variant="ghost" size="icon" aria-label={t('common:actions.edit', { defaultValue: 'Edit control' })} className="h-8 w-8 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 md:h-7 md:w-7 text-slate-400 opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:!opacity-100 group-hover:text-indigo-600 group-hover:bg-indigo-50 transition-all rounded-md" onClick={() => onEditControl(ctrl)}>
+                    <Edit2 className="h-3.5 w-3.5" />
+                  </Button>
+                </TableCell>
                 <TableCell className="px-3 py-2">
                   <Badge variant="outline" className="text-xs font-medium text-indigo-700 border-indigo-200 bg-indigo-50/50 uppercase tracking-wider px-2 h-5">
                     {ctrl.itgcDomain || 'N/A'}
@@ -92,11 +97,6 @@ export function ITGCTabContent({
                     <Lock className="h-3.5 w-3.5 text-slate-400" />
                     <span className="text-xs font-medium text-slate-700">{ctrl.itApplication || '-'}</span>
                   </div>
-                </TableCell>
-                <TableCell className="text-right px-3 py-2">
-                  <Button variant="ghost" size="icon" aria-label="Edit control" className="h-8 w-8 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 md:h-7 md:w-7 text-slate-400 opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:!opacity-100 group-hover:text-indigo-600 group-hover:bg-indigo-50 transition-all rounded-md" onClick={() => onEditControl(ctrl)}>
-                    <Edit2 className="h-3.5 w-3.5" />
-                  </Button>
                 </TableCell>
               </TableRow>
             ))}

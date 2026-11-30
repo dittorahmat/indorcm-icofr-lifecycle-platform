@@ -37,6 +37,28 @@ export function ApplicationTableRow({
       className="hover:bg-indigo-50/30 transition-colors cursor-pointer group"
       onClick={() => onView(application)}
     >
+      <TableCell stickyLeft className="py-2 px-3 text-left" onClick={(event) => event.stopPropagation()}>
+        <div className="flex flex-nowrap justify-start gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t('common:actions.edit', { defaultValue: 'Edit application' })}
+            className="h-11 w-11 sm:h-7 sm:w-7 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 text-slate-400 hover:text-indigo-600"
+            onClick={() => onEdit(application)}
+          >
+            <Edit className="h-3.5 w-3.5" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t('common:actions.delete', { defaultValue: 'Remove application' })}
+            className="h-11 w-11 sm:h-7 sm:w-7 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 text-slate-400 hover:text-destructive"
+            onClick={() => onDelete(application)}
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </Button>
+        </div>
+      </TableCell>
       <TableCell className="py-2 px-3 font-semibold text-slate-800 whitespace-nowrap text-xs">
         <div className="flex items-center gap-2">
           <span className="group-hover:text-indigo-600 group-hover:underline transition-colors">
@@ -139,28 +161,6 @@ export function ApplicationTableRow({
             )}
           </div>
         </TooltipProvider>
-      </TableCell>
-      <TableCell className="py-2 px-3 text-right" onClick={(event) => event.stopPropagation()}>
-        <div className="flex flex-wrap justify-end gap-1">
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={t('common:actions.edit', { defaultValue: 'Edit application' })}
-            className="h-11 w-11 sm:h-7 sm:w-7 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 text-slate-400 hover:text-indigo-600"
-            onClick={() => onEdit(application)}
-          >
-            <Edit className="h-3.5 w-3.5" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={t('common:actions.delete', { defaultValue: 'Remove application' })}
-            className="h-11 w-11 sm:h-7 sm:w-7 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 text-slate-400 hover:text-destructive"
-            onClick={() => onDelete(application)}
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-          </Button>
-        </div>
       </TableCell>
     </TableRow>
   );
