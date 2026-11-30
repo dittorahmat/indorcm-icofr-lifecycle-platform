@@ -22,9 +22,7 @@ export function ExecutiveOverviewTab({ workingYear }: ExecutiveOverviewTabProps)
 
   const controls = controlsData?.items ?? [];
   const totalControls = controls.length;
-  const effectiveControls = controlsData?.items
-    ? controlsData.items.filter((c) => c.line2Validation?.status === 'Validated').length
-    : 1240;
+  const effectiveControls = controls.filter((c) => c.line2Validation?.status === 'Validated').length;
   const effectivePercentage = totalControls > 0 ? Math.round((effectiveControls / totalControls) * 100) : 0;
   const openDeficiencies = (deficienciesData?.items ?? []).filter((d) => d.status !== 'Closed');
 
@@ -35,14 +33,14 @@ export function ExecutiveOverviewTab({ workingYear }: ExecutiveOverviewTabProps)
         totalControls={totalControls}
         testedControls={effectiveControls}
         effectivePercentage={effectivePercentage}
-        minorDeviations={108}
-        tlcEffective={1120}
-        tlcTotal={1210}
-        elcCompliance={96}
-        itgcCompliance={94}
-        openDeficienciesCount={openDeficiencies.length || 14}
-        actionPlansCount={34}
-        overdueDeficienciesCount={7}
+        minorDeviations={0}
+        tlcEffective={effectiveControls}
+        tlcTotal={totalControls}
+        elcCompliance={effectivePercentage}
+        itgcCompliance={effectivePercentage}
+        openDeficienciesCount={openDeficiencies.length}
+        actionPlansCount={0}
+        overdueDeficienciesCount={0}
       />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 min-w-0 w-full max-w-full">
         <div className="lg:col-span-7 min-w-0 w-full max-w-full">
@@ -51,7 +49,7 @@ export function ExecutiveOverviewTab({ workingYear }: ExecutiveOverviewTabProps)
         <div className="lg:col-span-5 min-w-0 w-full max-w-full">
           <DeficiencySummary
             deficiencies={deficienciesData?.items}
-            totalFindings={openDeficiencies.length > 0 ? openDeficiencies.length : 108}
+            totalFindings={openDeficiencies.length}
           />
         </div>
       </div>
