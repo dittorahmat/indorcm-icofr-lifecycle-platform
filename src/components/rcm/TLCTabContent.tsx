@@ -70,13 +70,13 @@ export function TLCTabContent({
       <div className="hidden md:block border border-slate-200 rounded-lg bg-white shadow-sm overflow-x-auto max-w-full touch-pan-x overscroll-x-contain">
         <Table className="min-w-[960px]">
           <TableHeader>
-            <TableRow>
+            <TableRow className="hover:bg-transparent">
+              <TableHead stickyLeft className="w-[60px] text-left py-2.5 px-3"></TableHead>
               <TableHead className="w-[140px] font-semibold text-xs text-slate-700 dark:text-slate-300 px-3 py-2.5">{t('matrix.control_ref')}</TableHead>
               <TableHead className="min-w-[280px] font-semibold text-xs text-slate-700 dark:text-slate-300 py-2.5">{t('matrix.control_name')}</TableHead>
               <TableHead className="w-[130px] font-semibold text-xs text-slate-700 dark:text-slate-300 py-2.5">{t('matrix.nature')}</TableHead>
               <TableHead className="w-[130px] font-semibold text-xs text-slate-700 dark:text-slate-300 text-center py-2.5">{t('matrix.risk_rating')}</TableHead>
               <TableHead className="w-[160px] text-center font-semibold text-xs text-slate-700 dark:text-slate-300 py-2.5">{t('common:icofr.linkedTo')} ELC</TableHead>
-              <TableHead className="w-[60px] text-right py-2.5 px-3"></TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -85,7 +85,18 @@ export function TLCTabContent({
             ) : filteredTlc.length === 0 ? (
               <TableRow><TableCell colSpan={6} className="h-40 text-center text-slate-400">{t('common:status.noData', { defaultValue: 'Tidak ada rekaman TLC ditemukan.' })}</TableCell></TableRow>
             ) : pagedTlc.map((ctrl, i) => (
-              <TableRow key={ctrl.id} className={cn("group hover:bg-slate-50 transition-colors", i % 2 === 1 && "bg-slate-50/40")}>
+              <TableRow key={ctrl.id} className={cn("group hover:bg-indigo-50/30 transition-colors", i % 2 === 1 && "bg-slate-50/40")}>
+                <TableCell stickyLeft className="text-left py-2 px-3">
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    aria-label="Edit control"
+                    className="h-8 w-8 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 md:h-7 md:w-7 text-slate-400 opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:!opacity-100 group-hover:text-indigo-600 group-hover:bg-indigo-50 transition-all rounded-md" 
+                    onClick={() => onEditControl(ctrl)}
+                  >
+                    <Edit2 className="h-3.5 w-3.5" />
+                  </Button>
+                </TableCell>
                 <TableCell className="font-mono text-xs font-semibold text-slate-700 px-3 py-2">{ctrl.code}</TableCell>
                 <TableCell className="py-2">
                   <div className="flex flex-col space-y-0.5">
@@ -114,17 +125,6 @@ export function TLCTabContent({
                       </Badge>
                     ) : <span className="text-xs text-slate-400 font-normal">No Link</span>}
                   </div>
-                </TableCell>
-                <TableCell className="text-right py-2 px-3">
-                  <Button 
-                    variant="ghost" 
-                    size="icon" 
-                    aria-label="Edit control"
-                    className="h-8 w-8 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 md:h-7 md:w-7 text-slate-400 opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:!opacity-100 group-hover:text-indigo-600 group-hover:bg-indigo-50 transition-all rounded-md" 
-                    onClick={() => onEditControl(ctrl)}
-                  >
-                    <Edit2 className="h-3.5 w-3.5" />
-                  </Button>
                 </TableCell>
               </TableRow>
             ))}

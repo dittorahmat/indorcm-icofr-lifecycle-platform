@@ -108,12 +108,12 @@ describe('RCM Overview Tab Contents Table Layout & Responsiveness', () => {
       expect(tableWrapper).toHaveClass('overflow-x-auto', 'max-w-full', 'touch-pan-x', 'overscroll-x-contain');
 
       const headers = container.querySelectorAll('thead th');
-      expect(headers[0]).toHaveClass('w-[140px]');
-      expect(headers[1]).toHaveClass('min-w-[280px]');
-      expect(headers[2]).toHaveClass('w-[130px]');
-      expect(headers[3]).toHaveClass('w-[130px]', 'text-center');
-      expect(headers[4]).toHaveClass('w-[160px]', 'text-center');
-      expect(headers[5]).toHaveClass('w-[60px]', 'text-right');
+      expect(headers[0]).toHaveClass('w-[60px]', 'sticky', 'left-0');
+      expect(headers[1]).toHaveClass('w-[140px]');
+      expect(headers[2]).toHaveClass('min-w-[280px]');
+      expect(headers[3]).toHaveClass('w-[130px]');
+      expect(headers[4]).toHaveClass('w-[130px]', 'text-center');
+      expect(headers[5]).toHaveClass('w-[160px]', 'text-center');
     });
 
     it('renders mobile card view for small viewports', () => {
@@ -230,12 +230,12 @@ describe('RCM Overview Tab Contents Table Layout & Responsiveness', () => {
       expect(tableWrapper).toHaveClass('overflow-x-auto', 'max-w-full', 'touch-pan-x', 'overscroll-x-contain');
 
       const headers = container.querySelectorAll('thead th');
-      expect(headers[0]).toHaveClass('w-[140px]');
-      expect(headers[1]).toHaveClass('w-[130px]');
-      expect(headers[2]).toHaveClass('min-w-[280px]');
-      expect(headers[3]).toHaveClass('w-[150px]', 'text-center');
-      expect(headers[4]).toHaveClass('w-[160px]');
-      expect(headers[5]).toHaveClass('w-[60px]', 'text-right');
+      expect(headers[0]).toHaveClass('w-[60px]', 'sticky', 'left-0');
+      expect(headers[1]).toHaveClass('w-[140px]');
+      expect(headers[2]).toHaveClass('w-[130px]');
+      expect(headers[3]).toHaveClass('min-w-[280px]');
+      expect(headers[4]).toHaveClass('w-[150px]', 'text-center');
+      expect(headers[5]).toHaveClass('w-[160px]');
     });
 
     it('renders mobile card view for small viewports', () => {
