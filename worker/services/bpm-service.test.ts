@@ -93,4 +93,36 @@ describe('BpmService multi-step cascades are atomic', () => {
     expect(result).toMatchObject({ success: true, count: 2, action: 'demote', targetParentId: 'p' });
     expect(stub.transaction).toHaveBeenCalledTimes(1);
   });
+
+  it('raises BPM_PROCESS_NOT_FOUND (404) on getDeleteImpact when process is missing', async () => {
+    const stub = makeStubDb([[]]);
+    const service = new BpmService(stub.db);
+    await expect(service.getDeleteImpact('org-1', 'missing')).rejects.toMatchObject({
+      code: 'BPM_PROCESS_NOT_FOUND',
+      status: 404,
+    });
+  });
+
+  it('returns capped 5-item delete impact summary for childProcesses, risks, and controls', async () => {
+    const children = Array.from({ length: 6 }, (_, i) => ({ id: `c-${i}`, name: `Child ${i}`, year: 2025 }));
+    const controlsList = Array.from({ length: 7 }, (_, i) => ({ id: `ctrl-${i}`, code: `C-${i}`, name: `Ctrl ${i}` }));
+    const rcmsList = Array.from({ length: 6 }, (_, i) => ({ id: `rcm-${i}`, riskDescription: `Risk ${i}` }));
+
+    const stub = makeStubDb([
+      [{ id: 'p-1', name: 'Proc 1', year: 2025 }],
+      children,
+      [],
+      controlsList,
+      rcmsList,
+    ]);
+    const service = new BpmService(stub.db);
+    const impact = await service.getDeleteImpact('org-1', 'p-1');
+
+    expect(impact.childProcesses.total).toBe(6);
+    expect(impact.childProcesses.items).toHaveLength(5);
+    expect(impact.controls.total).toBe(7);
+    expect(impact.controls.items).toHaveLength(5);
+    expect(impact.risks.total).toBe(6);
+    expect(impact.risks.items).toHaveLength(5);
+  });
 });

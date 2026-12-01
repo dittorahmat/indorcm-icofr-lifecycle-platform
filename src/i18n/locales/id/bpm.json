@@ -58,6 +58,13 @@
   "loading": "Memuat daftar BPM...",
   "noSubProcesses": "Sub proses tidak ditemukan.",
   "deleteConfirm": "Hapus proses \"{{name}}\"?",
+  "deleteImpact": {
+    "warning": "Menghapus proses ini juga akan menghapus permanen:",
+    "childProcesses": "{{count}} sub-proses turunan",
+    "risks": "{{count}} risiko",
+    "controls": "{{count}} kontrol",
+    "andMore": "...dan {{count}} lainnya"
+  },
   "createModalTitle": "Buat Proses BPM Baru",
   "processNameLabel": "Nama Proses",
   "createProcessButton": "Buat Proses",

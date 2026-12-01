@@ -3,6 +3,7 @@ import { motion, Variants } from 'framer-motion';
 import { AlertTriangle, ArrowRight, Search, ShieldCheck } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { api } from '@/lib/api-client';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { CollapsibleFilterCard } from '@/components/layout/CollapsibleFilterCard';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -113,9 +114,59 @@ export function BPMPage() {
   });
 
   const handleDeleteProcess = async (id: string, name: string) => {
+    interface DeleteImpact {
+      childProcesses: { total: number; items: Array<{ id: string; name: string }> };
+      risks: { total: number; items: Array<{ id: string; label: string }> };
+      controls: { total: number; items: Array<{ id: string; label: string }> };
+    }
+
+    let description = t('bpm:deleteConfirm', { name });
+    try {
+      const impact = await api<DeleteImpact>(`/api/bpm-processes/${id}/delete-impact`);
+      const hasImpact =
+        impact.childProcesses.total > 0 || impact.risks.total > 0 || impact.controls.total > 0;
+      if (hasImpact) {
+        const lines: string[] = [t('bpm:deleteConfirm', { name }), '', t('bpm:deleteImpact.warning')];
+        const appendGroup = (
+          label: string,
+          total: number,
+          items: Array<{ id: string; label?: string; name?: string }>
+        ) => {
+          if (total === 0) return;
+          lines.push(`• ${label}`);
+          for (const item of items) {
+            lines.push(`  - ${item.label ?? item.name ?? item.id}`);
+          }
+          const remaining = total - items.length;
+          if (remaining > 0) {
+            lines.push(`  - ${t('bpm:deleteImpact.andMore', { count: remaining })}`);
+          }
+        };
+
+        appendGroup(
+          t('bpm:deleteImpact.childProcesses', { count: impact.childProcesses.total }),
+          impact.childProcesses.total,
+          impact.childProcesses.items
+        );
+        appendGroup(
+          t('bpm:deleteImpact.risks', { count: impact.risks.total }),
+          impact.risks.total,
+          impact.risks.items
+        );
+        appendGroup(
+          t('bpm:deleteImpact.controls', { count: impact.controls.total }),
+          impact.controls.total,
+          impact.controls.items
+        );
+        description = lines.join('\n');
+      }
+    } catch {
+      // Fallback to standard confirmation if impact preview fails
+    }
+
     const ok = await confirm({
       title: t('common:actions.deletePermanently'),
-      description: t('bpm:deleteConfirm', { name }),
+      description,
       variant: 'destructive',
     });
     if (ok) mutations.deleteBPMMutation.mutate(id);
