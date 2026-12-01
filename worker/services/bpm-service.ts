@@ -296,6 +296,88 @@ export class BpmService {
     });
   }
 
+  async getDeleteImpact(orgId: string, id: string) {
+    const targetProcesses = await this.db.select()
+      .from(bpmProcesses)
+      .where(and(eq(bpmProcesses.id, id), eq(bpmProcesses.organizationId, orgId)))
+      .limit(1);
+
+    if (targetProcesses.length === 0) {
+      throw new AppError(BPM_PROCESS_NOT_FOUND, 'BPM process not found', 404);
+    }
+
+    const childProcesses: Array<{ id: string; name: string }> = [];
+    const visitedIds = new Set<string>([id]);
+    let frontier = [id];
+
+    while (frontier.length > 0) {
+      const children = await this.db.select({ id: bpmProcesses.id, name: bpmProcesses.name })
+        .from(bpmProcesses)
+        .where(and(
+          eq(bpmProcesses.organizationId, orgId),
+          inArray(bpmProcesses.parentId, frontier)
+        ));
+      const nextFrontier: string[] = [];
+      for (const child of children) {
+        if (!visitedIds.has(child.id)) {
+          visitedIds.add(child.id);
+          childProcesses.push({ id: child.id, name: child.name });
+          nextFrontier.push(child.id);
+        }
+      }
+      frontier = nextFrontier;
+    }
+
+    const processIds = Array.from(visitedIds);
+
+    const linkedControls = await this.db.select({
+      id: controls.id,
+      code: controls.code,
+      name: controls.name,
+    })
+      .from(controls)
+      .where(and(inArray(controls.bpmProcessId, processIds), eq(controls.organizationId, orgId)));
+
+    const targetNames = [...targetProcesses.map((p) => p.name), ...childProcesses.map((c) => c.name)]
+      .map((n) => n?.trim())
+      .filter((n): n is string => Boolean(n));
+
+    const linkedRcms = targetNames.length > 0
+      ? await this.db.select({
+          id: rcms.id,
+          riskDescription: rcms.riskDescription,
+          subProcess: rcms.subProcess,
+        })
+          .from(rcms)
+          .where(eq(rcms.organizationId, orgId))
+      : [];
+
+    const matchingRcms = linkedRcms.filter((r) =>
+      targetNames.some((n) => n.toLowerCase() === (r.subProcess ?? '').trim().toLowerCase())
+    );
+
+    return {
+      childProcesses: {
+        total: childProcesses.length,
+        items: childProcesses.slice(0, 5),
+      },
+      risks: {
+        total: matchingRcms.length,
+        items: matchingRcms.slice(0, 5).map((r) => ({
+          id: r.id,
+          label: r.riskDescription ?? r.id,
+        })),
+      },
+      controls: {
+        total: linkedControls.length,
+        items: linkedControls.slice(0, 5).map((c) => ({
+          id: c.id,
+          label: c.code ? `${c.code} — ${c.name}` : c.name,
+        })),
+      },
+    };
+  }
+
   async deleteProcess(orgId: string, id: string) {
     return await this.inTransaction(async () => {
       const targetProcesses = await this.db.select()
@@ -303,8 +385,36 @@ export class BpmService {
         .where(and(eq(bpmProcesses.id, id), eq(bpmProcesses.organizationId, orgId)))
         .limit(1);
 
-      if (targetProcesses.length > 0) {
-        const target = targetProcesses[0];
+      if (targetProcesses.length === 0) {
+        return { success: true };
+      }
+
+      // Collect target process + all descendant child sub-processes
+      const allTargets = [...targetProcesses];
+      const visitedIds = new Set<string>([id]);
+      let frontier = [id];
+
+      while (frontier.length > 0) {
+        const children = await this.db.select()
+          .from(bpmProcesses)
+          .where(and(
+            eq(bpmProcesses.organizationId, orgId),
+            inArray(bpmProcesses.parentId, frontier)
+          ));
+        const nextFrontier: string[] = [];
+        for (const child of children) {
+          if (!visitedIds.has(child.id)) {
+            visitedIds.add(child.id);
+            allTargets.push(child);
+            nextFrontier.push(child.id);
+          }
+        }
+        frontier = nextFrontier;
+      }
+
+      const processIdsToDelete = Array.from(visitedIds);
+
+      for (const target of allTargets) {
         const subProcessName = target.name?.trim();
         const processYear = target.year;
 
@@ -313,13 +423,14 @@ export class BpmService {
             .from(bpmProcesses)
             .where(and(
               eq(bpmProcesses.organizationId, orgId),
-              ne(bpmProcesses.id, id),
+              ne(bpmProcesses.id, target.id),
               processYear ? eq(bpmProcesses.year, processYear) : isNull(bpmProcesses.year),
               sameSubProcess(bpmProcesses.name, subProcessName)
             ))
             .limit(1);
 
-          if (otherProcesses.length === 0) {
+          const remainingOther = otherProcesses.filter((p) => !visitedIds.has(p.id));
+          if (remainingOther.length === 0) {
             const associatedDiagrams = await this.db.select({ id: bpmDiagrams.id })
               .from(bpmDiagrams)
               .where(and(
@@ -335,19 +446,24 @@ export class BpmService {
         }
       }
 
-      await this.db.update(controls)
-        .set({ bpmProcessId: null })
-        .where(and(eq(controls.bpmProcessId, id), eq(controls.organizationId, orgId)));
+      try {
+        await this.db.delete(controls)
+          .where(and(inArray(controls.bpmProcessId, processIdsToDelete), eq(controls.organizationId, orgId)));
 
-      await this.db.update(csaRecords)
-        .set({ bpmProcessId: null })
-        .where(and(eq(csaRecords.bpmProcessId, id), eq(csaRecords.organizationId, orgId)));
+        await this.db.update(csaRecords)
+          .set({ bpmProcessId: null })
+          .where(and(inArray(csaRecords.bpmProcessId, processIdsToDelete), eq(csaRecords.organizationId, orgId)));
 
-      await this.db.delete(bpmProcessGlCodes)
-        .where(eq(bpmProcessGlCodes.bpmProcessId, id));
+        await this.db.delete(bpmProcessGlCodes)
+          .where(inArray(bpmProcessGlCodes.bpmProcessId, processIdsToDelete));
 
-      await this.db.delete(bpmProcesses)
-        .where(and(eq(bpmProcesses.id, id), eq(bpmProcesses.organizationId, orgId)));
+        await this.db.delete(bpmProcesses)
+          .where(and(inArray(bpmProcesses.id, processIdsToDelete), eq(bpmProcesses.organizationId, orgId)));
+      } catch (err) {
+        if (err instanceof AppError) throw err;
+        const message = err instanceof Error ? err.message : 'Unable to delete BPM process due to linked records';
+        throw new AppError('BPM_DELETE_CONFLICT', message, 409);
+      }
 
       return { success: true };
     });

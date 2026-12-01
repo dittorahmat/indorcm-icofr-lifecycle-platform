@@ -58,6 +58,13 @@
   "loading": "Loading BPM list...",
   "noSubProcesses": "No sub-processes found.",
   "deleteConfirm": "Delete process \"{{name}}\"?",
+  "deleteImpact": {
+    "warning": "Deleting this process will also permanently delete:",
+    "childProcesses": "{{count}} child sub-process(es)",
+    "risks": "{{count}} risk(s)",
+    "controls": "{{count}} control(s)",
+    "andMore": "...and {{count}} more"
+  },
   "createModalTitle": "Create New BPM Process",
   "processNameLabel": "Process Name",
   "createProcessButton": "Create Process",

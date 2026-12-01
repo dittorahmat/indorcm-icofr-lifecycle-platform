@@ -241,6 +241,18 @@ bpm.post('/bpm-processes/:id/workflow', rbac(['Line 1', 'Line 2', 'Admin']), asy
   return ok(c, result);
 });
 
+bpm.get('/bpm-processes/:id/delete-impact', rbac(['Line 1', 'Admin']), async (c) => {
+  const orgId = c.get('organizationId');
+  const id = c.req.param('id');
+  if (!orgId || !id) {
+    return bad(c, 'BPM_DELETE_IMPACT_INVALID', 'Missing organizationId or process id');
+  }
+  const db = getDb(c.env.DATABASE_URL);
+  const bpmService = new BpmService(db);
+  const result = await bpmService.getDeleteImpact(orgId, id);
+  return ok(c, result);
+});
+
 bpm.delete('/bpm-processes/:id', rbac(['Line 1', 'Admin']), async (c) => {
   const db = getDb(c.env.DATABASE_URL);
   const bpmService = new BpmService(db);
