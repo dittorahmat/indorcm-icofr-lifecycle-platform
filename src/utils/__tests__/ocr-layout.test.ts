@@ -319,7 +319,7 @@ describe('ocr-layout — KUR drawing (image-derived fixture)', () => {
       nodes: [
         { id: 'lane-1', type: 'swimlane', label: 'LANE 1', position: { x: 0, y: 0 }, department: 'LANE 1' },
         { id: 'lane-2', type: 'swimlane', label: 'LANE 2', position: { x: 400, y: 0 }, department: 'LANE 2' },
-        { id: 'n1', type: 'document', label: 'Berkas', position: { x: 100, y: 100 }, parentId: 'lane-1' },
+        { id: 'n1', type: 'activity', label: 'Berkas', position: { x: 100, y: 100 }, parentId: 'lane-1' },
         { id: 'n2', type: 'activity', label: 'Proses', position: { x: 500, y: 120 }, parentId: 'lane-2' },
       ],
       edges: [{ id: 'e1', source: 'n1', target: 'n2' }],

@@ -42,6 +42,8 @@ export interface OcrLayoutResult {
 const GAP_X = DEFAULT_SWIMLANE_DIMENSIONS.gapX;
 const TOP_OFFSET = 60;
 const TOP_LEVEL_GAP = 80;
+const NON_FLOW_LEGEND_RE =
+  /^(decision\s*point|cakupan\s*aset|output\s*utama|kontrol\s*penting|legenda|legend|keterangan)\b/i;
 
 interface ResolvedDiagram {
   lanes: OcrRawNode[];
@@ -146,11 +148,25 @@ export function layoutOcrDiagram(raw: { nodes: OcrRawNode[]; edges: OcrRawEdge[]
   const warnings = validateOcrResponse(raw);
   const idSet = new Set<string>(raw.nodes.map((n) => n.id));
   const edges = raw.edges.filter((e) => idSet.has(e.source) && idSet.has(e.target));
-  const { lanes, childMap, laneChildren, allNodes } = resolveDiagram(raw.nodes);
+  const connectedIds = new Set<string>();
+  for (const e of edges) {
+    connectedIds.add(e.source);
+    connectedIds.add(e.target);
+  }
+  const filteredNodes = raw.nodes.filter(
+    (n) => n.type === 'swimlane' || connectedIds.has(n.id) || !NON_FLOW_LEGEND_RE.test(n.label.trim()),
+  );
+  const { lanes, childMap, laneChildren, allNodes } = resolveDiagram(filteredNodes);
 
-  const engine: EngineResult = hasUsableGeometry(laneChildren)
-    ? layoutCoordinateLanes(laneChildren, lanes.map((lane) => lane.id))
-    : layoutRankLanes(lanes, childMap, edges);
+  const engineName = hasUsableGeometry(laneChildren) ? 'coordinate' : 'rank';
+  const isDev = (import.meta as ImportMeta & { env?: { DEV?: boolean } }).env?.DEV;
+  if (isDev) {
+    console.debug('[OCR Layout]', { engine: engineName, nodes: filteredNodes.length, edges: edges.length });
+  }
+  const engine: EngineResult =
+    engineName === 'coordinate'
+      ? layoutCoordinateLanes(laneChildren, lanes.map((lane) => lane.id))
+      : layoutRankLanes(lanes, childMap, edges);
 
   // Shapes without a swimlane keep the drawing's own arrangement (a flow chart
   // plus a sign-off table is a common single-column BPM sheet). They form one

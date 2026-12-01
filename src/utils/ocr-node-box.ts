@@ -15,33 +15,59 @@ import { nodeDimensionsOf, type NodeDimension } from '@shared/bpm-node-registry'
 const AVG_CHAR_PX = 6.6;
 const HORIZONTAL_PADDING_PX = 32;
 /** Extra height each additional wrapped line adds (registry height covers line 1). */
-const EXTRA_LINE_PX = 20;
+const EXTRA_LINE_PX = 32;
+/** Rendered min-height for activity cards that include a role header (e.g. STAFF). */
+const ACTIVITY_CARD_MIN_HEIGHT_PX = 200;
+/** Extra vertical buffer when a card wraps onto multiple lines. */
+const MULTI_LINE_BUFFER_PX = 32;
+const ACTIVITY_CARD_TYPES: ReadonlySet<string> = new Set([
+  'activity',
+  'external-process',
+  'automated-activity',
+]);
 
 /**
  * Types whose renderer grows vertically with the label. Every other type keeps a
  * fixed box (decision diamond, archive, document, terminators, …), so the
  * registry height is already the rendered height.
  */
-const WRAPPING_TEXT_BOX_TYPES: ReadonlySet<string> = new Set(['activity', 'external-process']);
+const WRAPPING_TEXT_BOX_TYPES: ReadonlySet<string> = new Set([
+  'activity',
+  'external-process',
+  'automated-activity',
+  'alternate-process',
+  'document',
+  'multi-document',
+  'data-media',
+  'data',
+]);
 
 function estimateTextLineCount(label: string, boxWidth: number): number {
   const contentWidth = Math.max(AVG_CHAR_PX, boxWidth - HORIZONTAL_PADDING_PX);
   const maxChars = Math.max(1, Math.floor(contentWidth / AVG_CHAR_PX));
-  const words = label.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return 1;
+  const paragraphs = label.trim().split(/\r?\n/);
+  if (paragraphs.length === 0 || (paragraphs.length === 1 && !paragraphs[0])) return 1;
 
-  let lines = 1;
-  let current = 0;
-  for (const word of words) {
-    const candidate = current === 0 ? word.length : current + 1 + word.length;
-    if (current === 0 || candidate <= maxChars) {
-      current = candidate;
+  let lines = 0;
+  for (const para of paragraphs) {
+    const words = para.trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      lines += 1;
       continue;
     }
     lines += 1;
-    current = word.length;
+    let current = 0;
+    for (const word of words) {
+      const candidate = current === 0 ? word.length : current + 1 + word.length;
+      if (current === 0 || candidate <= maxChars) {
+        current = candidate;
+        continue;
+      }
+      lines += 1;
+      current = word.length;
+    }
   }
-  return lines;
+  return Math.max(1, lines);
 }
 
 /** Rendered box for a node type + label, never smaller than the registry box. */
@@ -50,5 +76,9 @@ export function estimateNodeBox(type: string, label: string): NodeDimension {
   if (!WRAPPING_TEXT_BOX_TYPES.has(type)) return base;
 
   const lines = estimateTextLineCount(label, base.width);
-  return { width: base.width, height: base.height + (lines - 1) * EXTRA_LINE_PX };
+  const minHeight = ACTIVITY_CARD_TYPES.has(type)
+    ? Math.max(base.height, ACTIVITY_CARD_MIN_HEIGHT_PX)
+    : base.height;
+  const multiLineBuffer = lines > 1 ? MULTI_LINE_BUFFER_PX : 0;
+  return { width: base.width, height: minHeight + (lines - 1) * EXTRA_LINE_PX + multiLineBuffer };
 }

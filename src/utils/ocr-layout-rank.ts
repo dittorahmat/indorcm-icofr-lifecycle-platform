@@ -7,6 +7,8 @@
 import { getStandardNodeDimensions, DEFAULT_SWIMLANE_DIMENSIONS } from './bpm-constants';
 import { computeLaneWidths, groupNodesByRank } from './ocr-lane-geometry';
 import { LANE_FOOTER, LANE_MIN_H, LANE_MIN_W } from './ocr-layout-rows';
+import { deoverlapLane } from './ocr-layout-deoverlap';
+import { estimateNodeBox } from './ocr-node-box';
 import type { OcrRawEdge, OcrRawNode } from './ocr-validate';
 import type { EngineResult, PlacedNode } from './ocr-layout-types';
 
@@ -74,9 +76,13 @@ export function layoutRankLanes(
     const children = childMap.get(lane.id) ?? [];
     const childIdSet = new Set(children.map((child) => child.id));
     const intraLaneEdges = edges.filter((edge) => childIdSet.has(edge.source) && childIdSet.has(edge.target));
-    const nodes = placeRankNodes(children, intraLaneEdges, width);
+    const rawNodes = placeRankNodes(children, intraLaneEdges, width).map((node) => {
+      const box = estimateNodeBox(node.type, node.label);
+      return { ...node, height: Math.max(node.height, box.height) };
+    });
+    const { boxes: nodes, maxBottom } = deoverlapLane(rawNodes);
 
-    for (const node of nodes) height = Math.max(height, node.y + node.height + LANE_FOOTER);
+    height = Math.max(height, maxBottom + LANE_FOOTER);
     return { laneId: lane.id, width, nodes };
   });
 

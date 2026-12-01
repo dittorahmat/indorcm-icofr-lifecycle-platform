@@ -316,3 +316,5 @@ Read `docs/agents/architecture.md` before any architecture/deepening work: it ho
 - **Demo Email:** `admin@bumn.go.id`
 - **Demo Password:** `password`
 - **UI & CSS Pattern Guardrails:** Read `docs/standards/ui-pattern-guardrails.md` before modifying shared table containers, table typography, or CSS pattern classes.
+
+- **OCR BPM Layout & Engine Parity:** Gunakan konstanta modul (`ACTIVITY_CARD_MIN_HEIGHT_PX = 200`, `MULTI_LINE_BUFFER_PX = 32`, `MIN_NODE_CLEARANCE_Y = 52`, `MIN_NODE_CLEARANCE_X = 60`), jaga paritas `coordinate` (`ocr-layout-rows.ts`) & `rank` (`ocr-layout-rank.ts`), hapus alias `@deprecated` yang tak terpakai, dan letakkan detail standar baru di `docs/agents/guardrails.md`.

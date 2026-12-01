@@ -7,7 +7,7 @@
 
 import { DEFAULT_SWIMLANE_DIMENSIONS } from './bpm-constants';
 import { estimateNodeBox } from './ocr-node-box';
-import { deoverlapLane, MIN_NODE_CLEARANCE } from './ocr-layout-deoverlap';
+import { deoverlapLane, MIN_NODE_CLEARANCE_X } from './ocr-layout-deoverlap';
 import type { EngineResult, PlacedNode } from './ocr-layout-types';
 import type { OcrRawNode } from './ocr-validate';
 
@@ -79,7 +79,7 @@ export function computeLaneWidthsFromRows(
       const owned = band.nodes.filter((node) => node.parentId === laneId);
       if (owned.length === 0) continue;
       const width = owned.reduce((sum, node) => sum + estimateNodeBox(node.type, node.label).width, 0);
-      const gaps = (owned.length - 1) * MIN_NODE_CLEARANCE;
+      const gaps = (owned.length - 1) * MIN_NODE_CLEARANCE_X;
       widest = Math.max(widest, width + gaps + LANE_PADDING_X * 2);
     }
     out.set(laneId, Math.max(LANE_MIN_W, widest));
@@ -106,13 +106,13 @@ function placeRowInLane(nodes: OcrRawNode[], laneWidth: number, bandY: number): 
 
   const totalWidth = boxes.reduce((sum, box) => sum + box.width, 0);
   const available = laneWidth - LANE_PADDING_X * 2;
-  const required = totalWidth + MIN_NODE_CLEARANCE * (ordered.length - 1);
+  const required = totalWidth + MIN_NODE_CLEARANCE_X * (ordered.length - 1);
 
   const chain = (starts: number[]): number[] => {
     let cursor = LANE_PADDING_X;
     return ordered.map((_, index) => {
       const x = Math.max(starts[index], cursor);
-      cursor = x + boxes[index].width + MIN_NODE_CLEARANCE;
+      cursor = x + boxes[index].width + MIN_NODE_CLEARANCE_X;
       return x;
     });
   };

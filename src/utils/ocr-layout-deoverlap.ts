@@ -13,8 +13,10 @@ export interface PlacedBox {
   height: number;
 }
 
-/** Minimum gap between two node boxes, used both horizontally and vertically. */
-export const MIN_NODE_CLEARANCE = 40;
+/** Minimum horizontal gap between two node boxes. */
+export const MIN_NODE_CLEARANCE_X = 60;
+/** Minimum vertical gap between two node boxes. */
+export const MIN_NODE_CLEARANCE_Y = 52;
 
 const EPSILON = 0.5;
 
@@ -37,7 +39,7 @@ function spreadRow(boxes: PlacedBox[]): PlacedBox[] {
     row.sort((a, b) => a.x - b.x || a.id.localeCompare(b.id));
     let cursor = Number.NEGATIVE_INFINITY;
     for (const box of row) {
-      const x = Math.max(box.x, cursor + MIN_NODE_CLEARANCE);
+      const x = Math.max(box.x, cursor + MIN_NODE_CLEARANCE_X);
       out.set(box.id, x === box.x ? box : { ...box, x });
       cursor = x + box.width;
     }
@@ -60,7 +62,7 @@ function spreadColumn(boxes: PlacedBox[]): PlacedBox[] {
     for (let guard = 0; guard <= placed.length; guard += 1) {
       const collision = placed.find((other) => boxesOverlap(candidate, other));
       if (!collision) break;
-      candidate = { ...candidate, y: collision.y + collision.height + MIN_NODE_CLEARANCE };
+      candidate = { ...candidate, y: collision.y + collision.height + MIN_NODE_CLEARANCE_Y };
     }
     placed.push(candidate);
     moved.set(box.id, candidate.y === box.y ? box : candidate);
@@ -89,8 +91,8 @@ export function deoverlapLane<T extends PlacedBox>(boxes: T[]): { boxes: T[]; ma
 export function boxesOverlap(a: PlacedBox, b: PlacedBox): boolean {
   return (
     horizontallyOverlapping(a, b) &&
-    a.y < b.y + b.height + MIN_NODE_CLEARANCE - EPSILON &&
-    b.y < a.y + a.height + MIN_NODE_CLEARANCE - EPSILON
+    a.y < b.y + b.height + MIN_NODE_CLEARANCE_Y - EPSILON &&
+    b.y < a.y + a.height + MIN_NODE_CLEARANCE_Y - EPSILON
   );
 }
 
