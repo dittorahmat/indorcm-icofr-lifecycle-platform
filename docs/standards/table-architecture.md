@@ -9,6 +9,7 @@ Jika baris pertama adalah group header berkategori (`colSpan > 1`), browser akan
 ### Aturan Wajib:
 1. **Wajib `<colgroup>`:** Setiap tabel dengan header multi-level (`colSpan`) WAJIB menyematkan `<colgroup>` tepat di bawah elemen `<table>`.
 2. **Spesifikasi `<col>`:** Tag `<col>` hanya merespons atribut `width` (serta `visibility`, `background`, `border`). Dilarang keras menyematkan `minWidth` atau kelas `min-w-*` pada `<col>` karena diabaikan oleh HTML/CSS spec. Ditegakkan secara mekanis via `npm run check:table-semantics`.
+3. **Sinkronisasi `minWidth` Tabel:** Saat merampingkan atau mengubah lebar kolom tabel `table-fixed` (`RCMTable` / `MultiLevelComplianceTable`), prop `minWidth` tabel WAJIB dihitung ulang agar selaras dengan jumlah lebar kolom baru (mencegah browser meregangkan ulang kolom).
 3. **Penguncian Sel (`<th>` & `<td>`):** Properti `width` dan `minWidth` WAJIB disematkan pada elemen sel (`<th>` dan `<td>`) dengan fallback aman (bukan `undefined`), misalnya:
    ```ts
    const getColumnWidth = (col: ColumnDef): string => col.width || '120px';

@@ -3,15 +3,15 @@
  * Ensures consistent narrative density across TLC, ITGC, ELC, and Verification tables.
  */
 export const RCM_NARRATIVE_WIDTHS = {
-  processInfo: '280px',
-  subProcess: '250px',
-  riskDesc: '520px',
-  controlName: '380px',
-  controlDesc: '580px',
-  supportingDocs: '250px',
-  elcName: '360px',
-  elcDescription: '560px',
-  elcSupportingDocs: '220px',
+  processInfo: '220px',
+  subProcess: '200px',
+  riskDesc: '420px',
+  controlName: '300px',
+  controlDesc: '460px',
+  supportingDocs: '200px',
+  elcName: '290px',
+  elcDescription: '450px',
+  elcSupportingDocs: '180px',
   verificationControlName: '360px',
   verificationControlDesc: '560px',
 } as const;
