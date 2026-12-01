@@ -262,3 +262,9 @@ match. Runbook: `docs/DEPLOYMENT-MULTI-INSTANCE.md`; schema-sync exception:
   Workers Builds settings (connect-to-git, build command/env, previews) have no
   CLI: a human confirms them in the dashboard, and the next push to `main` is
   the only proof auto-deploy is live.
+
+## SQL Exclusion & Locking Tests
+
+- **SQL Exclusion:** Dilarang menggunakan `.limit(1)` sebelum `.filter(...)` di memori untuk mengecualikan ID tertentu — kecualikan langsung di SQL (`notInArray`).
+- **Locking Tests:** Setiap endpoint baru, mutasi cascade, atau dialog konfirmasi berdampak wajib disertai unit test pengunci sebelum commit.
+- **Pre-commit Quick Check:** Jalankan `npm run check:any-delta` dan `npm run check:worker-strings` sebelum `git commit` saat menyentuh `worker/routes/**` atau `worker/services/**`.
