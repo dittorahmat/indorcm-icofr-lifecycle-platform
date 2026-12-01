@@ -1,7 +1,7 @@
 import {
   bpmProcesses, bpmDiagrams, rcms, controls, csaRecords, bpmProcessGlCodes
 } from '../db/schema';
-import { eq, and, inArray, ne, isNull, like } from 'drizzle-orm';
+import { eq, and, inArray, ne, notInArray, isNull, like, or } from 'drizzle-orm';
 import type { DrizzleDb } from '../db';
 import type { BPMProcess } from "@shared/types";
 import { AppError } from '../lib/utils';
@@ -296,22 +296,17 @@ export class BpmService {
     });
   }
 
-  async getDeleteImpact(orgId: string, id: string) {
-    const targetProcesses = await this.db.select()
-      .from(bpmProcesses)
-      .where(and(eq(bpmProcesses.id, id), eq(bpmProcesses.organizationId, orgId)))
-      .limit(1);
-
-    if (targetProcesses.length === 0) {
-      throw new AppError(BPM_PROCESS_NOT_FOUND, 'BPM process not found', 404);
-    }
-
-    const childProcesses: Array<{ id: string; name: string }> = [];
-    const visitedIds = new Set<string>([id]);
-    let frontier = [id];
+  private async collectDescendantProcesses(orgId: string, rootId: string) {
+    const visitedIds = new Set<string>([rootId]);
+    const descendants: Array<{ id: string; name: string; year: number | null }> = [];
+    let frontier = [rootId];
 
     while (frontier.length > 0) {
-      const children = await this.db.select({ id: bpmProcesses.id, name: bpmProcesses.name })
+      const children = await this.db.select({
+        id: bpmProcesses.id,
+        name: bpmProcesses.name,
+        year: bpmProcesses.year,
+      })
         .from(bpmProcesses)
         .where(and(
           eq(bpmProcesses.organizationId, orgId),
@@ -321,13 +316,31 @@ export class BpmService {
       for (const child of children) {
         if (!visitedIds.has(child.id)) {
           visitedIds.add(child.id);
-          childProcesses.push({ id: child.id, name: child.name });
+          descendants.push(child);
           nextFrontier.push(child.id);
         }
       }
       frontier = nextFrontier;
     }
 
+    return { visitedIds, descendants };
+  }
+
+  async getDeleteImpact(orgId: string, id: string) {
+    const targetProcesses = await this.db.select({
+      id: bpmProcesses.id,
+      name: bpmProcesses.name,
+      year: bpmProcesses.year,
+    })
+      .from(bpmProcesses)
+      .where(and(eq(bpmProcesses.id, id), eq(bpmProcesses.organizationId, orgId)))
+      .limit(1);
+
+    if (targetProcesses.length === 0) {
+      throw new AppError(BPM_PROCESS_NOT_FOUND, 'BPM process not found', 404);
+    }
+
+    const { visitedIds, descendants } = await this.collectDescendantProcesses(orgId, id);
     const processIds = Array.from(visitedIds);
 
     const linkedControls = await this.db.select({
@@ -338,28 +351,31 @@ export class BpmService {
       .from(controls)
       .where(and(inArray(controls.bpmProcessId, processIds), eq(controls.organizationId, orgId)));
 
-    const targetNames = [...targetProcesses.map((p) => p.name), ...childProcesses.map((c) => c.name)]
-      .map((n) => n?.trim())
-      .filter((n): n is string => Boolean(n));
+    const allTargets = [...targetProcesses, ...descendants];
+    const rcmConditions = allTargets
+      .map((t) => {
+        const name = t.name?.trim();
+        if (!name) return null;
+        return and(
+          t.year ? eq(rcms.year, t.year) : isNull(rcms.year),
+          sameSubProcess(rcms.subProcess, name)
+        );
+      })
+      .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
-    const linkedRcms = targetNames.length > 0
+    const matchingRcms = rcmConditions.length > 0
       ? await this.db.select({
           id: rcms.id,
           riskDescription: rcms.riskDescription,
-          subProcess: rcms.subProcess,
         })
           .from(rcms)
-          .where(eq(rcms.organizationId, orgId))
+          .where(and(eq(rcms.organizationId, orgId), or(...rcmConditions)))
       : [];
-
-    const matchingRcms = linkedRcms.filter((r) =>
-      targetNames.some((n) => n.toLowerCase() === (r.subProcess ?? '').trim().toLowerCase())
-    );
 
     return {
       childProcesses: {
-        total: childProcesses.length,
-        items: childProcesses.slice(0, 5),
+        total: descendants.length,
+        items: descendants.slice(0, 5).map((c) => ({ id: c.id, name: c.name })),
       },
       risks: {
         total: matchingRcms.length,
@@ -389,29 +405,8 @@ export class BpmService {
         return { success: true };
       }
 
-      // Collect target process + all descendant child sub-processes
-      const allTargets = [...targetProcesses];
-      const visitedIds = new Set<string>([id]);
-      let frontier = [id];
-
-      while (frontier.length > 0) {
-        const children = await this.db.select()
-          .from(bpmProcesses)
-          .where(and(
-            eq(bpmProcesses.organizationId, orgId),
-            inArray(bpmProcesses.parentId, frontier)
-          ));
-        const nextFrontier: string[] = [];
-        for (const child of children) {
-          if (!visitedIds.has(child.id)) {
-            visitedIds.add(child.id);
-            allTargets.push(child);
-            nextFrontier.push(child.id);
-          }
-        }
-        frontier = nextFrontier;
-      }
-
+      const { visitedIds, descendants } = await this.collectDescendantProcesses(orgId, id);
+      const allTargets = [...targetProcesses, ...descendants];
       const processIdsToDelete = Array.from(visitedIds);
 
       for (const target of allTargets) {
@@ -423,14 +418,13 @@ export class BpmService {
             .from(bpmProcesses)
             .where(and(
               eq(bpmProcesses.organizationId, orgId),
-              ne(bpmProcesses.id, target.id),
+              notInArray(bpmProcesses.id, processIdsToDelete),
               processYear ? eq(bpmProcesses.year, processYear) : isNull(bpmProcesses.year),
               sameSubProcess(bpmProcesses.name, subProcessName)
             ))
             .limit(1);
 
-          const remainingOther = otherProcesses.filter((p) => !visitedIds.has(p.id));
-          if (remainingOther.length === 0) {
+          if (otherProcesses.length === 0) {
             const associatedDiagrams = await this.db.select({ id: bpmDiagrams.id })
               .from(bpmDiagrams)
               .where(and(
