@@ -17,9 +17,9 @@ const HORIZONTAL_PADDING_PX = 32;
 /** Extra height each additional wrapped line adds (registry height covers line 1). */
 const EXTRA_LINE_PX = 32;
 /** Rendered min-height for activity cards that include a role header (e.g. STAFF). */
-const ACTIVITY_CARD_MIN_HEIGHT_PX = 200;
+const ACTIVITY_CARD_MIN_HEIGHT_PX = 176;
 /** Extra vertical buffer when a card wraps onto multiple lines. */
-const MULTI_LINE_BUFFER_PX = 32;
+const MULTI_LINE_BUFFER_PX = 20;
 const ACTIVITY_CARD_TYPES: ReadonlySet<string> = new Set([
   'activity',
   'external-process',

@@ -16,7 +16,7 @@ export interface PlacedBox {
 /** Minimum horizontal gap between two node boxes. */
 export const MIN_NODE_CLEARANCE_X = 60;
 /** Minimum vertical gap between two node boxes. */
-export const MIN_NODE_CLEARANCE_Y = 52;
+export const MIN_NODE_CLEARANCE_Y = 30;
 
 const EPSILON = 0.5;
 

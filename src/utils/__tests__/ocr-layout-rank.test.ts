@@ -62,7 +62,7 @@ describe('layoutRankLanes (fallback engine)', () => {
 
     const docs = ['doc-form', 'doc-ktp', 'doc-kk', 'doc-sku'].map((id) => nodeById.get(id)!);
     for (let i = 0; i < docs.length - 1; i += 1) {
-      expect(docs[i + 1].y - (docs[i].y + docs[i].height)).toBeGreaterThanOrEqual(50);
+      expect(docs[i + 1].y - (docs[i].y + docs[i].height)).toBeGreaterThanOrEqual(30);
     }
   });
 
