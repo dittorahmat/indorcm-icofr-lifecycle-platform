@@ -245,7 +245,7 @@ bpm.get('/bpm-processes/:id/delete-impact', rbac(['Line 1', 'Admin']), async (c)
   const orgId = c.get('organizationId');
   const id = c.req.param('id');
   if (!orgId || !id) {
-    return bad(c, 'BPM_DELETE_IMPACT_INVALID', 'Missing organizationId or process id');
+    return bad(c, 'BPM_DELETE_IMPACT_INVALID', 400);
   }
   const db = getDb(c.env.DATABASE_URL);
   const bpmService = new BpmService(db);
