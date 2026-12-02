@@ -1,6 +1,6 @@
 import {
   bpmProcesses, bpmDiagrams, rcms, controls, csaRecords, bpmProcessGlCodes,
-  deficiencies, rcmControls, testingRecords
+  deficiencies, rcmControls, testRecords
 } from '../db/schema';
 import { eq, and, inArray, ne, notInArray, isNull, like, or } from 'drizzle-orm';
 import type { DrizzleDb } from '../db';
@@ -451,9 +451,9 @@ export class BpmService {
           await this.db.delete(rcmControls)
             .where(inArray(rcmControls.controlId, controlIdsToDelete));
 
-          await this.db.update(testingRecords)
+          await this.db.update(testRecords)
             .set({ controlId: null })
-            .where(and(inArray(testingRecords.controlId, controlIdsToDelete), eq(testingRecords.organizationId, orgId)));
+            .where(and(inArray(testRecords.controlId, controlIdsToDelete), eq(testRecords.organizationId, orgId)));
 
           await this.db.update(csaRecords)
             .set({ controlId: null })
