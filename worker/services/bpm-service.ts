@@ -1,5 +1,6 @@
 import {
-  bpmProcesses, bpmDiagrams, rcms, controls, csaRecords, bpmProcessGlCodes
+  bpmProcesses, bpmDiagrams, rcms, controls, csaRecords, bpmProcessGlCodes,
+  deficiencies, rcmControls, testingRecords
 } from '../db/schema';
 import { eq, and, inArray, ne, notInArray, isNull, like, or } from 'drizzle-orm';
 import type { DrizzleDb } from '../db';
@@ -441,6 +442,32 @@ export class BpmService {
       }
 
       try {
+        const controlsToDelete = await this.db.select({ id: controls.id })
+          .from(controls)
+          .where(and(inArray(controls.bpmProcessId, processIdsToDelete), eq(controls.organizationId, orgId)));
+        const controlIdsToDelete = controlsToDelete.map((c) => c.id);
+
+        if (controlIdsToDelete.length > 0) {
+          await this.db.delete(rcmControls)
+            .where(inArray(rcmControls.controlId, controlIdsToDelete));
+
+          await this.db.update(testingRecords)
+            .set({ controlId: null })
+            .where(and(inArray(testingRecords.controlId, controlIdsToDelete), eq(testingRecords.organizationId, orgId)));
+
+          await this.db.update(csaRecords)
+            .set({ controlId: null })
+            .where(and(inArray(csaRecords.controlId, controlIdsToDelete), eq(csaRecords.organizationId, orgId)));
+
+          await this.db.update(deficiencies)
+            .set({ controlId: null })
+            .where(and(inArray(deficiencies.controlId, controlIdsToDelete), eq(deficiencies.organizationId, orgId)));
+        }
+
+        await this.db.update(deficiencies)
+          .set({ bpmProcessId: null })
+          .where(and(inArray(deficiencies.bpmProcessId, processIdsToDelete), eq(deficiencies.organizationId, orgId)));
+
         await this.db.delete(controls)
           .where(and(inArray(controls.bpmProcessId, processIdsToDelete), eq(controls.organizationId, orgId)));
 
