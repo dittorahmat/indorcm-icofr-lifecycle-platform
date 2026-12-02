@@ -1,4 +1,4 @@
-import { AIUseCaseDrilldown } from './types';
+import { AIUseCaseDrilldown } from '../types';
 
 export interface PeruriProductionTrend {
   name: string;

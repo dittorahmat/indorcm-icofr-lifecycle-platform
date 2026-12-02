@@ -9,12 +9,12 @@ import {
 } from 'recharts';
 import { Activity, Search, ArrowLeft, TrendingUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { AI_PERURI_DRILLDOWN_DATA } from '@shared/ai-peruri-data';
+import { AI_ASDP_DRILLDOWN_DATA } from '@shared/ai-asdp-data';
 import { useTranslation } from 'react-i18next';
-import type { PeruriUseCase } from './types';
+import type { AsdpUseCase } from './types';
 
 interface AIDrilldownViewProps {
-  useCase?: PeruriUseCase;
+  useCase?: AsdpUseCase;
   onBack: () => void;
 }
 
@@ -57,7 +57,7 @@ export function AIDrilldownView({ useCase, onBack }: AIDrilldownViewProps) {
     );
   }
 
-  const data = AI_PERURI_DRILLDOWN_DATA[useCase.id];
+  const data = AI_ASDP_DRILLDOWN_DATA[useCase.id];
   if (!data) {
     return (
       <div className="p-20 text-center">

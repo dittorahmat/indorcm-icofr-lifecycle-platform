@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Clock, TrendingUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { PERURI_CCM_ALERTS } from '@shared/ai-peruri-data';
+import { ASDP_CCM_ALERTS } from '@shared/ai-asdp-data';
 import { useTranslation } from 'react-i18next';
 
 export function CCMTab() {
@@ -23,7 +23,7 @@ export function CCMTab() {
         </CardHeader>
         <CardContent className="p-0">
           <div className="divide-y divide-border">
-            {PERURI_CCM_ALERTS.map((alert, i) => (
+            {ASDP_CCM_ALERTS.map((alert, i) => (
               <div key={i} className="p-4 hover:bg-slate-50 transition-colors flex gap-4 items-start">
                 <div
                   className={cn(

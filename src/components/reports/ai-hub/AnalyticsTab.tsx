@@ -5,7 +5,7 @@ import {
 } from 'recharts';
 import { Activity, ShieldAlert, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { PERURI_PRODUCTION_TRENDS, PERURI_QUALITY_BENCHMARKS } from '@shared/ai-peruri-data';
+import { ASDP_OPERATIONAL_TRENDS, ASDP_QUALITY_BENCHMARKS } from '@shared/ai-asdp-data';
 
 export function AnalyticsTab() {
   const { t } = useTranslation('reports');
@@ -23,7 +23,7 @@ export function AnalyticsTab() {
           <div className="overflow-x-auto max-w-full touch-pan-x overscroll-x-contain min-w-0">
             <div className="min-w-[300px] h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={PERURI_PRODUCTION_TRENDS}>
+                <AreaChart data={ASDP_OPERATIONAL_TRENDS}>
                   <defs>
                     <linearGradient id="colorVolume" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.15} />
@@ -92,7 +92,7 @@ export function AnalyticsTab() {
           <div className="overflow-x-auto max-w-full touch-pan-x overscroll-x-contain min-w-0">
             <div className="min-w-[300px] h-[160px]">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={PERURI_QUALITY_BENCHMARKS}>
+                <BarChart data={ASDP_QUALITY_BENCHMARKS}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
                   <XAxis dataKey="cluster" fontSize={12} axisLine={false} tickLine={false} />
                   <YAxis domain={[95, 100]} fontSize={12} axisLine={false} tickLine={false} />

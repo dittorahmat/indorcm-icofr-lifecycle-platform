@@ -3,76 +3,56 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
-  ScanLine,
-  Wrench,
+  Ship,
+  Fuel,
   Landmark,
-  ShieldCheck,
-  FileSearch,
-  Fingerprint,
+  Wrench,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import { AIDrilldownView } from './AIDrilldownView';
-import type { PeruriUseCase } from './types';
+import type { AsdpUseCase } from './types';
 
 export function AICasesTab() {
   const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
   const { t } = useTranslation('reports');
 
-  const useCases: PeruriUseCase[] = [
+  const useCases: AsdpUseCase[] = [
     {
-      id: 'banknote-vision-defect',
-      title: t('aiHub.caseBanknoteVisionTitle'),
-      icon: <ScanLine className="h-6 w-6" />,
-      desc: t('aiHub.caseBanknoteVisionDesc'),
-      status: 'LIVE',
-      color: 'text-red-700 bg-red-50 border-red-200',
-      precision: '99.8%',
-    },
-    {
-      id: 'raw-material-press-maintenance',
-      title: t('aiHub.caseRawMaterialTitle'),
-      icon: <Wrench className="h-6 w-6" />,
-      desc: t('aiHub.caseRawMaterialDesc'),
-      status: 'LIVE',
-      color: 'text-amber-700 bg-amber-50 border-amber-200',
-      precision: '98.9%',
-    },
-    {
-      id: 'bi-order-delivery-recon',
-      title: t('aiHub.caseBiReconTitle'),
-      icon: <Landmark className="h-6 w-6" />,
-      desc: t('aiHub.caseBiReconDesc'),
+      id: 'ferizy-manifest-recon',
+      title: t('aiHub.caseFerizyReconTitle'),
+      icon: <Ship className="h-6 w-6" />,
+      desc: t('aiHub.caseFerizyReconDesc'),
       status: 'LIVE',
       color: 'text-sky-700 bg-sky-50 border-sky-200',
-      precision: '99.4%',
+      precision: '99.6%',
     },
     {
-      id: 'excise-passport-leakage',
-      title: t('aiHub.caseExcisePassportTitle'),
-      icon: <ShieldCheck className="h-6 w-6" />,
-      desc: t('aiHub.caseExcisePassportDesc'),
+      id: 'vessel-bunker-maintenance',
+      title: t('aiHub.caseVesselBunkerTitle'),
+      icon: <Fuel className="h-6 w-6" />,
+      desc: t('aiHub.caseVesselBunkerDesc'),
       status: 'LIVE',
-      color: 'text-blue-700 bg-blue-50 border-blue-200',
-      precision: '99.9%',
+      color: 'text-amber-700 bg-amber-50 border-amber-200',
+      precision: '98.4%',
     },
     {
-      id: 'raw-material-procurement-nlp',
-      title: t('aiHub.caseProcurementNlpTitle'),
-      icon: <FileSearch className="h-6 w-6" />,
-      desc: t('aiHub.caseProcurementNlpDesc'),
-      status: 'BETA',
-      color: 'text-purple-700 bg-purple-50 border-purple-200',
-      precision: '98.7%',
-    },
-    {
-      id: 'govtech-digital-sla',
-      title: t('aiHub.caseGovtechSlaTitle'),
-      icon: <Fingerprint className="h-6 w-6" />,
-      desc: t('aiHub.caseGovtechSlaDesc'),
+      id: 'pso-subsidy-audit',
+      title: t('aiHub.casePsoSubsidyTitle'),
+      icon: <Landmark className="h-6 w-6" />,
+      desc: t('aiHub.casePsoSubsidyDesc'),
       status: 'LIVE',
       color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
-      precision: '99.8%',
+      precision: '99.1%',
+    },
+    {
+      id: 'sparepart-port-procurement',
+      title: t('aiHub.caseSparepartProcurementTitle'),
+      icon: <Wrench className="h-6 w-6" />,
+      desc: t('aiHub.caseSparepartProcurementDesc'),
+      status: 'BETA',
+      color: 'text-blue-700 bg-blue-50 border-blue-200',
+      precision: '99.2%',
     },
   ];
 
