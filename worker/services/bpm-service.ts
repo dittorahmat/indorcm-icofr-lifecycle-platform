@@ -451,8 +451,7 @@ export class BpmService {
           await this.db.delete(rcmControls)
             .where(inArray(rcmControls.controlId, controlIdsToDelete));
 
-          await this.db.update(testRecords)
-            .set({ controlId: null })
+          await this.db.delete(testRecords)
             .where(and(inArray(testRecords.controlId, controlIdsToDelete), eq(testRecords.organizationId, orgId)));
 
           await this.db.update(csaRecords)
