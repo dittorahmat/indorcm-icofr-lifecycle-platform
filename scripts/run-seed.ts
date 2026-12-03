@@ -118,6 +118,11 @@ export const runSeed = async () => {
       .onConflictDoNothing();
   }
 
+  if (process.argv.includes('--users-only')) {
+    console.log('✨ Seed database (users-only) completed successfully!');
+    process.exit(0);
+  }
+
   console.log('📦 Syncing Master Business Data...');
 
   // RCM
