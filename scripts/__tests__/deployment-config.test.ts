@@ -63,6 +63,14 @@ const INSTANCES: InstanceSpec[] = [
     buildScript: 'build:trial',
     deployScript: 'deploy:trial',
   },
+  {
+    file: 'wrangler.asdp.jsonc',
+    name: 'icofr-asdp',
+    bucket: 'icofr-asdp-documents',
+    authUrl: 'https://icofr-asdp.tech1solusi.workers.dev',
+    buildScript: 'build:asdp',
+    deployScript: 'deploy:asdp',
+  },
 ];
 
 const SHARED_KEYS = [

@@ -64,6 +64,8 @@
     "deploy:test": "bun run build:test && wrangler deploy -c dist/icofr_test/wrangler.json",
     "build:trial": "cross-env WRANGLER_CONFIG=wrangler.trial.jsonc bun run build",
     "deploy:trial": "bun run build:trial && wrangler deploy -c dist/icofr_trial/wrangler.json",
+    "build:asdp": "cross-env WRANGLER_CONFIG=wrangler.asdp.jsonc bun run build",
+    "deploy:asdp": "bun run build:asdp && wrangler deploy -c dist/icofr_asdp/wrangler.json",
     "clone:identity": "npx tsx scripts/clone-identity-to-tenant.ts",
     "cf-typegen": "wrangler types",
     "release:whitelabel": "npx tsx scripts/release-whitelabel.ts",
