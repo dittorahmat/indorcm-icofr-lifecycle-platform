@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Panel } from 'reactflow';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { ChevronLeft, ChevronRight, Columns, GripVertical, Palette, PlayCircle, RefreshCw, StopCircle } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Columns, GripVertical, Layers, Palette, PlayCircle, RefreshCw, StopCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { nodeLabelKeyOf } from '@shared/bpm-node-registry';
@@ -50,6 +50,26 @@ const PALETTE_SHAPES: { type: BpmNodeType; icon: React.ReactNode; accent?: boole
 const DEFAULT_SHAPE_CLASS = 'h-9 w-9 rounded-lg hover:bg-slate-50 border-slate-100 bg-white text-slate-600 hover:text-slate-800';
 const ACCENT_SHAPE_CLASS = 'h-9 w-9 rounded-lg bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700';
 
+export type ShapeCategoryId = 'icofr' | 'general' | 'misc' | 'advanced' | 'flowchart' | 'bpmn' | 'uml' | 'erd';
+
+interface ShapeCategory {
+  id: ShapeCategoryId;
+  labelKey: string;
+  shapes: { type: BpmNodeType; icon: React.ReactNode; accent?: boolean }[];
+  includeSwimlane?: boolean;
+}
+
+const SHAPE_CATEGORIES: ShapeCategory[] = [
+  { id: 'icofr', labelKey: 'editor.palette.categories.icofr', shapes: PALETTE_SHAPES, includeSwimlane: true },
+  { id: 'general', labelKey: 'editor.palette.categories.general', shapes: [] },
+  { id: 'misc', labelKey: 'editor.palette.categories.misc', shapes: [] },
+  { id: 'advanced', labelKey: 'editor.palette.categories.advanced', shapes: [] },
+  { id: 'flowchart', labelKey: 'editor.palette.categories.flowchart', shapes: [] },
+  { id: 'bpmn', labelKey: 'editor.palette.categories.bpmn', shapes: [] },
+  { id: 'uml', labelKey: 'editor.palette.categories.uml', shapes: [] },
+  { id: 'erd', labelKey: 'editor.palette.categories.erd', shapes: [] },
+];
+
 export interface BPMShapePaletteProps {
   subProcess: string;
   isLocked: boolean;
@@ -71,6 +91,35 @@ export const BPMShapePalette: React.FC<BPMShapePaletteProps> = ({
 }) => {
   const { t } = useTranslation(['bpm', 'rcm']);
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [enabledCategories, setEnabledCategories] = useState<Record<ShapeCategoryId, boolean>>({
+    icofr: true,
+    general: false,
+    misc: false,
+    advanced: false,
+    flowchart: false,
+    bpmn: false,
+    uml: false,
+    erd: false,
+  });
+  const [openCategories, setOpenCategories] = useState<Record<ShapeCategoryId, boolean>>({
+    icofr: true,
+    general: true,
+    misc: true,
+    advanced: true,
+    flowchart: true,
+    bpmn: true,
+    uml: true,
+    erd: true,
+  });
+  const [isLibrariesOpen, setIsLibrariesOpen] = useState(false);
+
+  const toggleCategoryOpen = (id: ShapeCategoryId) => {
+    setOpenCategories((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleCategoryEnabled = (id: ShapeCategoryId) => {
+    setEnabledCategories((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   if (isCollapsed) {
     return (
@@ -136,37 +185,113 @@ export const BPMShapePalette: React.FC<BPMShapePaletteProps> = ({
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2">
             <p className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">
               {t('editor.sections.processElements')}
             </p>
-            <ScrollArea className="h-[200px] pr-2 border border-slate-100 rounded-lg p-2 bg-slate-50/50">
-              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-4 gap-2">
-                {PALETTE_SHAPES.map(({ type, icon, accent }) => (
-                  <Button
-                    key={type}
-                    variant="outline"
-                    size="icon"
-                    className={cn(accent ? ACCENT_SHAPE_CLASS : DEFAULT_SHAPE_CLASS)}
-                    title={t(nodeLabelKeyOf(type))}
-                    onClick={() => onCreateActivityNode(type)}
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
-                      {icon}
-                    </svg>
-                  </Button>
-                ))}
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="h-9 w-9 rounded-lg bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-700"
-                  title={t('editor.swimlane.add')}
-                  onClick={onCreateSwimlane}
-                >
-                  <Columns className="h-4 w-4" />
-                </Button>
+            <ScrollArea className="max-h-[240px] pr-2 border border-slate-100 rounded-lg p-2 bg-slate-50/50">
+              <div className="space-y-2">
+                {SHAPE_CATEGORIES.filter((cat) => enabledCategories[cat.id]).map((cat) => {
+                  const isOpen = openCategories[cat.id];
+                  return (
+                    <div key={cat.id} className="rounded-md border border-slate-200/70 bg-white">
+                      <button
+                        type="button"
+                        onClick={() => toggleCategoryOpen(cat.id)}
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 rounded-md transition-colors"
+                      >
+                        <span>{t(cat.labelKey)}</span>
+                        {isOpen ? (
+                          <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                        ) : (
+                          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                        )}
+                      </button>
+                      {isOpen && (
+                        <div className="p-2 pt-1 border-t border-slate-100">
+                          {cat.shapes.length === 0 && !cat.includeSwimlane ? (
+                            <p className="text-xs text-slate-400 py-2 text-center">
+                              {t('editor.palette.emptyCategory')}
+                            </p>
+                          ) : (
+                            <div className="grid grid-cols-4 gap-1.5">
+                              {cat.shapes.map(({ type, icon, accent }) => (
+                                <Button
+                                  key={type}
+                                  variant="outline"
+                                  size="icon"
+                                  className={cn(accent ? ACCENT_SHAPE_CLASS : DEFAULT_SHAPE_CLASS)}
+                                  title={t(nodeLabelKeyOf(type))}
+                                  onClick={() => onCreateActivityNode(type)}
+                                >
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
+                                    {icon}
+                                  </svg>
+                                </Button>
+                              ))}
+                              {cat.includeSwimlane && (
+                                <Button
+                                  variant="outline"
+                                  size="icon"
+                                  className="h-9 w-9 rounded-lg bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-700"
+                                  title={t('editor.swimlane.add')}
+                                  onClick={onCreateSwimlane}
+                                >
+                                  <Columns className="h-4 w-4" />
+                                </Button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </ScrollArea>
+
+            <div className="relative">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setIsLibrariesOpen((prev) => !prev)}
+                className="w-full h-8 text-xs font-medium text-slate-600 justify-start gap-2 border-slate-200 hover:bg-slate-50"
+              >
+                <Layers className="h-3.5 w-3.5 text-indigo-600" />
+                {t('editor.palette.libraries')}
+              </Button>
+              {isLibrariesOpen && (
+                <div className="mt-1.5 p-2.5 rounded-lg border border-slate-200 bg-white shadow-md space-y-2">
+                  <div className="border-b border-slate-100 pb-1.5">
+                    <p className="text-xs font-bold text-slate-700">{t('editor.palette.librariesTitle')}</p>
+                    <p className="text-xs text-slate-400">{t('editor.palette.librariesDesc')}</p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {SHAPE_CATEGORIES.map((cat) => {
+                      const checkboxId = `palette-lib-${cat.id}`;
+                      return (
+                        <label
+                          key={cat.id}
+                          htmlFor={checkboxId}
+                          className="flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer hover:bg-slate-50 px-1.5 py-1 rounded"
+                        >
+                          <input
+                            id={checkboxId}
+                            type="checkbox"
+                            checked={enabledCategories[cat.id]}
+                            onChange={() => toggleCategoryEnabled(cat.id)}
+                            className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                          />
+                          <span className="truncate">{t(cat.labelKey)}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Migration Backlog Section */}

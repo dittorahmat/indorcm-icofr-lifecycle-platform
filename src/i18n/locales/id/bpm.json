@@ -311,6 +311,22 @@
       "flowControls": "Kontrol Alur",
       "processElements": "Elemen Proses"
     },
+    "palette": {
+      "libraries": "Bentuk Lainnya...",
+      "librariesTitle": "Pustaka Bentuk",
+      "librariesDesc": "Pilih kategori bentuk yang ditampilkan di palet.",
+      "emptyCategory": "Belum ada bentuk di kategori ini.",
+      "categories": {
+        "icofr": "ICOFR",
+        "general": "Umum",
+        "misc": "Lain-lain",
+        "advanced": "Lanjutan",
+        "flowchart": "Diagram Alir",
+        "bpmn": "BPMN",
+        "uml": "UML",
+        "erd": "ERD"
+      }
+    },
     "lockPosition": "Kunci Posisi",
     "unlockPosition": "Buka Kunci Posisi",
     "positionLocked": "Posisi Terkunci",

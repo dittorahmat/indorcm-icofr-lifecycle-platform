@@ -311,6 +311,22 @@
       "flowControls": "Flow Controls",
       "processElements": "Process Elements"
     },
+    "palette": {
+      "libraries": "More Shapes...",
+      "librariesTitle": "Shape Libraries",
+      "librariesDesc": "Toggle shape categories visible in the palette.",
+      "emptyCategory": "No shapes in this category yet.",
+      "categories": {
+        "icofr": "ICOFR",
+        "general": "General",
+        "misc": "Misc",
+        "advanced": "Advanced",
+        "flowchart": "Flowchart",
+        "bpmn": "BPMN",
+        "uml": "UML",
+        "erd": "ERD"
+      }
+    },
     "lockPosition": "Lock Position",
     "unlockPosition": "Unlock Position",
     "positionLocked": "Position Locked",
