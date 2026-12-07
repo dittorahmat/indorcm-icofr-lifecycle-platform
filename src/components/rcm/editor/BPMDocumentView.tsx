@@ -1,5 +1,6 @@
 import React from 'react';
-import ReactFlow, { Background } from 'reactflow';
+import ReactFlow from 'reactflow';
+import { BPMCanvasGridBackground } from './BPMCanvasGridBackground';
 import { Button } from '@/components/ui/button';
 import { Workflow, FileText } from 'lucide-react';
 import { bridgeEdgeOptions } from './canvas-hydration';
@@ -86,7 +87,7 @@ export const BPMDocumentView: React.FC<BPMDocumentViewProps> = ({
             zoomOnScroll={false}
             panOnDrag={false}
           >
-            <Background gap={16} size={1} color="hsl(var(--border))" />
+            <BPMCanvasGridBackground />
           </ReactFlow>
         </div>
 

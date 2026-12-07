@@ -1,5 +1,6 @@
 import * as React from 'react';
-import ReactFlow, { addEdge, Background, ConnectionMode, Controls, MiniMap } from 'reactflow';
+import ReactFlow, { addEdge, ConnectionMode, Controls, MiniMap } from 'reactflow';
+import { BPMCanvasGridBackground } from './BPMCanvasGridBackground';
 import type { Connection, Edge, EdgeTypes, Node, NodeTypes } from 'reactflow';
 import { useTranslation } from 'react-i18next';
 import { Eye } from 'lucide-react';
@@ -190,7 +191,7 @@ export function BPMCanvas(props: BPMCanvasProps) {
         >
           {/* Visio-like Smart Alignment Guide Lines */}
           <BPMCanvasAlignmentGuides horizontal={alignmentLines.horizontal} vertical={alignmentLines.vertical} />
-          <Background gap={16} size={1} color="hsl(var(--border))" />
+          <BPMCanvasGridBackground />
           {/* MOBILE POLICY (2026-10-04, audit): BPM canvas view-only di <md — full edit desktop-only.
               Controls disembunyikan di mobile agar tidak menutupi kanvas & target sentuh kecil.
               Jangan aktifkan toolbar/palette/Controls di mobile tanpa RFC audit. */}
