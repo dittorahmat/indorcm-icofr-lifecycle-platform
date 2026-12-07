@@ -13,3 +13,6 @@ export * from './SystemMediaNodes';
 
 // Re-export document, archive & annotation nodes
 export * from './AnnotationNodes';
+
+// Re-export BPMN 2.0 nodes
+export * from './BpmnNodes';

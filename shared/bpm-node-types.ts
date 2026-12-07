@@ -53,6 +53,17 @@ export const BPM_NODE_TYPES = [
   'display',
   'loop-limit',
   'annotation',
+  'terminator',
+  'bpmn-start-event',
+  'bpmn-intermediate-event',
+  'bpmn-end-event',
+  'bpmn-task',
+  'bpmn-exclusive-gateway',
+  'bpmn-parallel-gateway',
+  'bpmn-inclusive-gateway',
+  'bpmn-data-object',
+  'bpmn-data-store',
+  'bpmn-annotation',
 ] as const satisfies readonly BpmNodeType[];
 
 /**

@@ -82,4 +82,59 @@ describe('BPMShapePalette (#260 Collapsible Categorized Shape Palette & Library 
     // GENERAL category header now appears in the palette
     expect(screen.getByRole('button', { name: /editor\.palette\.categories\.general/i })).toBeInTheDocument();
   });
+
+  it('populates FLOWCHART category with all 8 flowchart shapes when enabled', () => {
+    render(<BPMShapePalette {...defaultProps} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /editor\.palette\.libraries/i }));
+    fireEvent.click(screen.getByLabelText('editor.palette.categories.flowchart'));
+
+    const expectedFlowchartTitles = [
+      'bpm:editor.nodes.activity',
+      'bpm:editor.nodes.decision',
+      'bpm:editor.nodes.data',
+      'bpm:editor.nodes.document',
+      'bpm:editor.nodes.predefinedProcess',
+      'bpm:editor.nodes.terminator',
+      'bpm:editor.nodes.delay',
+      'bpm:editor.nodes.reference',
+    ];
+
+    for (const title of expectedFlowchartTitles) {
+      expect(screen.getAllByTitle(title).length).toBeGreaterThanOrEqual(1);
+    }
+
+    fireEvent.click(screen.getByTitle('bpm:editor.nodes.terminator'));
+    expect(defaultProps.onCreateActivityNode).toHaveBeenCalledWith('terminator');
+  });
+
+  it('populates BPMN category with all 10 BPMN 2.0 shapes when enabled', () => {
+    render(<BPMShapePalette {...defaultProps} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /editor\.palette\.libraries/i }));
+    fireEvent.click(screen.getByLabelText('editor.palette.categories.bpmn'));
+
+    const expectedBpmnTitles = [
+      'bpm:editor.nodes.bpmnStartEvent',
+      'bpm:editor.nodes.bpmnIntermediateEvent',
+      'bpm:editor.nodes.bpmnEndEvent',
+      'bpm:editor.nodes.bpmnTask',
+      'bpm:editor.nodes.bpmnExclusiveGateway',
+      'bpm:editor.nodes.bpmnParallelGateway',
+      'bpm:editor.nodes.bpmnInclusiveGateway',
+      'bpm:editor.nodes.bpmnDataObject',
+      'bpm:editor.nodes.bpmnDataStore',
+      'bpm:editor.nodes.bpmnAnnotation',
+    ];
+
+    for (const title of expectedBpmnTitles) {
+      expect(screen.getByTitle(title)).toBeInTheDocument();
+    }
+
+    fireEvent.click(screen.getByTitle('bpm:editor.nodes.bpmnStartEvent'));
+    expect(defaultProps.onCreateActivityNode).toHaveBeenCalledWith('bpmn-start-event');
+
+    fireEvent.click(screen.getByTitle('bpm:editor.nodes.bpmnExclusiveGateway'));
+    expect(defaultProps.onCreateActivityNode).toHaveBeenCalledWith('bpmn-exclusive-gateway');
+  });
 });

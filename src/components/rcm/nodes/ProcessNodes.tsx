@@ -292,3 +292,23 @@ export const LoopLimitNode = ({ data, selected, type }: NodeProps) => {
     </NodeTooltip>
   );
 };
+
+export const TerminatorNode = ({ data, selected, type }: NodeProps) => {
+  const { style, fontClass } = getNodeStyles(data, 120);
+  return (
+    <NodeTooltip data={data} type={type} selected={selected}>
+      <div
+        style={style}
+        className={cn(
+          "relative group px-4 py-2 shadow-md rounded-full bg-white border-2 border-slate-800 text-center transition-all flex items-center justify-center min-h-[44px]",
+          selected && "ring-4 ring-primary/20 border-primary shadow-lg scale-105"
+        )}
+      >
+        <EightConnectionHandles isLocked={data.isLocked} selected={selected} />
+        <span className={cn("font-bold text-slate-800 whitespace-pre-wrap break-words", fontClass)}>
+          {data.label}
+        </span>
+      </div>
+    </NodeTooltip>
+  );
+};

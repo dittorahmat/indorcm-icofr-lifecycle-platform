@@ -59,13 +59,37 @@ interface ShapeCategory {
   includeSwimlane?: boolean;
 }
 
+const FLOWCHART_SHAPES: { type: BpmNodeType; icon: React.ReactNode; accent?: boolean }[] = [
+  { type: 'activity', icon: <rect x="2" y="5" width="20" height="14" /> },
+  { type: 'decision', icon: <path d="M12 2 L22 12 L12 22 L2 12 Z" /> },
+  { type: 'data', icon: <path d="M5 5 L22 5 L19 19 L2 19 Z" /> },
+  { type: 'document', icon: <path d="M2 4 L22 4 L22 16 Q18 20 15 16 T8 16 T2 16 Z" /> },
+  { type: 'predefined-process', icon: <><rect x="2" y="5" width="20" height="14" /><line x1="6" y1="5" x2="6" y2="19" /><line x1="18" y1="5" x2="18" y2="19" /></> },
+  { type: 'terminator', icon: <rect x="2" y="6" width="20" height="12" rx="6" ry="6" /> },
+  { type: 'delay', icon: <path d="M3 5 L13 5 A 7 7 0 0 1 13 19 L3 19 Z" /> },
+  { type: 'reference', icon: <circle cx="12" cy="12" r="8" /> },
+];
+
+const BPMN_SHAPES: { type: BpmNodeType; icon: React.ReactNode; accent?: boolean }[] = [
+  { type: 'bpmn-start-event', icon: <circle cx="12" cy="12" r="8" /> },
+  { type: 'bpmn-intermediate-event', icon: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="5" /></> },
+  { type: 'bpmn-end-event', icon: <circle cx="12" cy="12" r="8" strokeWidth="3" /> },
+  { type: 'bpmn-task', icon: <rect x="2" y="5" width="20" height="14" rx="3" ry="3" /> },
+  { type: 'bpmn-exclusive-gateway', icon: <><path d="M12 2 L22 12 L12 22 L2 12 Z" /><line x1="9" y1="9" x2="15" y2="15" /><line x1="15" y1="9" x2="9" y2="15" /></> },
+  { type: 'bpmn-parallel-gateway', icon: <><path d="M12 2 L22 12 L12 22 L2 12 Z" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" /></> },
+  { type: 'bpmn-inclusive-gateway', icon: <><path d="M12 2 L22 12 L12 22 L2 12 Z" /><circle cx="12" cy="12" r="4" /></> },
+  { type: 'bpmn-data-object', icon: <><path d="M5 3 L15 3 L19 7 L19 21 L5 21 Z" /><path d="M15 3 L15 7 L19 7" /></> },
+  { type: 'bpmn-data-store', icon: <><ellipse cx="12" cy="7" rx="7" ry="3" /><path d="M5 7 L5 17 A 7 3 0 0 0 19 17 L19 7" /></> },
+  { type: 'bpmn-annotation', icon: <path d="M14 4 L6 4 L6 20 L14 20" /> },
+];
+
 const SHAPE_CATEGORIES: ShapeCategory[] = [
   { id: 'icofr', labelKey: 'editor.palette.categories.icofr', shapes: PALETTE_SHAPES, includeSwimlane: true },
   { id: 'general', labelKey: 'editor.palette.categories.general', shapes: [] },
   { id: 'misc', labelKey: 'editor.palette.categories.misc', shapes: [] },
   { id: 'advanced', labelKey: 'editor.palette.categories.advanced', shapes: [] },
-  { id: 'flowchart', labelKey: 'editor.palette.categories.flowchart', shapes: [] },
-  { id: 'bpmn', labelKey: 'editor.palette.categories.bpmn', shapes: [] },
+  { id: 'flowchart', labelKey: 'editor.palette.categories.flowchart', shapes: FLOWCHART_SHAPES },
+  { id: 'bpmn', labelKey: 'editor.palette.categories.bpmn', shapes: BPMN_SHAPES },
   { id: 'uml', labelKey: 'editor.palette.categories.uml', shapes: [] },
   { id: 'erd', labelKey: 'editor.palette.categories.erd', shapes: [] },
 ];

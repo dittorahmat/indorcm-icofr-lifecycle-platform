@@ -54,6 +54,17 @@ const EXPECTED_NODE_TYPES = [
   'display',
   'loop-limit',
   'annotation',
+  'terminator',
+  'bpmn-start-event',
+  'bpmn-intermediate-event',
+  'bpmn-end-event',
+  'bpmn-task',
+  'bpmn-exclusive-gateway',
+  'bpmn-parallel-gateway',
+  'bpmn-inclusive-gateway',
+  'bpmn-data-object',
+  'bpmn-data-store',
+  'bpmn-annotation',
 ] as const satisfies readonly BpmNodeType[];
 
 describe('BPM_NODE_TYPES', () => {
@@ -61,9 +72,9 @@ describe('BPM_NODE_TYPES', () => {
     expect([...BPM_NODE_TYPES]).toEqual([...EXPECTED_NODE_TYPES]);
   });
 
-  it('has 40 unique members', () => {
-    expect(BPM_NODE_TYPES).toHaveLength(40);
-    expect(new Set<string>(BPM_NODE_TYPES).size).toBe(40);
+  it('has 51 unique members', () => {
+    expect(BPM_NODE_TYPES).toHaveLength(51);
+    expect(new Set<string>(BPM_NODE_TYPES).size).toBe(51);
   });
 
   it('reports compile-time exhaustiveness as true', () => {

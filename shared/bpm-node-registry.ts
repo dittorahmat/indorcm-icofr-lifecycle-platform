@@ -70,6 +70,17 @@ export const BPM_NODE_REGISTRY: Record<BpmNodeType, BpmNodeTypeEntry> = {
   display: { dimensions: BOX, labelKey: 'bpm:editor.nodes.display' },
   'loop-limit': { dimensions: BOX, labelKey: 'bpm:editor.nodes.loopLimit' },
   annotation: { dimensions: BOX, labelKey: 'bpm:editor.nodes.annotation' },
+  terminator: { dimensions: { width: 120, height: 44 }, labelKey: 'bpm:editor.nodes.terminator' },
+  'bpmn-start-event': { dimensions: { width: 48, height: 48 }, labelKey: 'bpm:editor.nodes.bpmnStartEvent' },
+  'bpmn-intermediate-event': { dimensions: { width: 48, height: 48 }, labelKey: 'bpm:editor.nodes.bpmnIntermediateEvent' },
+  'bpmn-end-event': { dimensions: { width: 48, height: 48 }, labelKey: 'bpm:editor.nodes.bpmnEndEvent' },
+  'bpmn-task': { dimensions: BOX, labelKey: 'bpm:editor.nodes.bpmnTask' },
+  'bpmn-exclusive-gateway': { dimensions: { width: 64, height: 64 }, labelKey: 'bpm:editor.nodes.bpmnExclusiveGateway' },
+  'bpmn-parallel-gateway': { dimensions: { width: 64, height: 64 }, labelKey: 'bpm:editor.nodes.bpmnParallelGateway' },
+  'bpmn-inclusive-gateway': { dimensions: { width: 64, height: 64 }, labelKey: 'bpm:editor.nodes.bpmnInclusiveGateway' },
+  'bpmn-data-object': { dimensions: { width: 72, height: 88 }, labelKey: 'bpm:editor.nodes.bpmnDataObject' },
+  'bpmn-data-store': { dimensions: { width: 80, height: 72 }, labelKey: 'bpm:editor.nodes.bpmnDataStore' },
+  'bpmn-annotation': { dimensions: BOX, labelKey: 'bpm:editor.nodes.bpmnAnnotation' },
   // Non-flow types: the Linkage badges and the swimlane container. Their size
   // comes from `DEFAULT_SWIMLANE_DIMENSIONS` where they are created, so the
   // registry keeps the historical box fallback rather than inventing one.
