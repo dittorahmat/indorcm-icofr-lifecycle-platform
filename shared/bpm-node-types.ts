@@ -53,6 +53,20 @@ export const BPM_NODE_TYPES = [
   'display',
   'loop-limit',
   'annotation',
+  'rectangle',
+  'rounded-rect',
+  'ellipse',
+  'text',
+  'container',
+  'line-arrow',
+  'callout',
+  'cylinder',
+  'cloud',
+  'star',
+  'banner',
+  'block-arrow',
+  'table-item',
+  'subprocess-container',
 ] as const satisfies readonly BpmNodeType[];
 
 /**

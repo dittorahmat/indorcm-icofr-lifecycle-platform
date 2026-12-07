@@ -59,11 +59,34 @@ interface ShapeCategory {
   includeSwimlane?: boolean;
 }
 
+const GENERAL_SHAPES: { type: BpmNodeType; icon: React.ReactNode; accent?: boolean }[] = [
+  { type: 'rectangle', icon: <rect x="2" y="5" width="20" height="14" /> },
+  { type: 'rounded-rect', icon: <rect x="2" y="5" width="20" height="14" rx="4" ry="4" /> },
+  { type: 'ellipse', icon: <ellipse cx="12" cy="12" rx="9" ry="6" /> },
+  { type: 'text', icon: <><line x1="5" y1="6" x2="19" y2="6" /><line x1="12" y1="6" x2="12" y2="18" /></> },
+  { type: 'container', icon: <><rect x="2" y="4" width="20" height="16" rx="2" /><line x1="2" y1="9" x2="22" y2="9" /></> },
+  { type: 'line-arrow', icon: <><line x1="3" y1="12" x2="18" y2="12" /><polyline points="14,8 19,12 14,16" /></> },
+];
+
+const MISC_SHAPES: { type: BpmNodeType; icon: React.ReactNode; accent?: boolean }[] = [
+  { type: 'callout', icon: <path d="M3 4 H21 V15 H10 L6 20 L7 15 H3 Z" /> },
+  { type: 'cylinder', icon: <><ellipse cx="12" cy="6" rx="7" ry="2.5" /><path d="M5 6 V18 A7 2.5 0 0 0 19 18 V6" /></> },
+  { type: 'cloud', icon: <path d="M7 17 H17 A4 4 0 0 0 18 9 A5 5 0 0 0 8 7 A4 4 0 0 0 7 17 Z" /> },
+  { type: 'star', icon: <polygon points="12,3 14.5,9 21,9 16,13 18,20 12,16 6,20 8,13 3,9 9.5,9" /> },
+  { type: 'banner', icon: <path d="M3 6 H21 L18 12 L21 18 H3 L6 12 Z" /> },
+];
+
+const ADVANCED_SHAPES: { type: BpmNodeType; icon: React.ReactNode; accent?: boolean }[] = [
+  { type: 'block-arrow', icon: <polygon points="3,9 14,9 14,5 21,12 14,19 14,15 3,15" /> },
+  { type: 'table-item', icon: <><rect x="3" y="4" width="18" height="16" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="3" y1="14" x2="21" y2="14" /></> },
+  { type: 'subprocess-container', icon: <><rect x="2" y="4" width="20" height="16" rx="2" strokeDasharray="3 2" /><rect x="9" y="14" width="6" height="4" /></> },
+];
+
 const SHAPE_CATEGORIES: ShapeCategory[] = [
   { id: 'icofr', labelKey: 'editor.palette.categories.icofr', shapes: PALETTE_SHAPES, includeSwimlane: true },
-  { id: 'general', labelKey: 'editor.palette.categories.general', shapes: [] },
-  { id: 'misc', labelKey: 'editor.palette.categories.misc', shapes: [] },
-  { id: 'advanced', labelKey: 'editor.palette.categories.advanced', shapes: [] },
+  { id: 'general', labelKey: 'editor.palette.categories.general', shapes: GENERAL_SHAPES },
+  { id: 'misc', labelKey: 'editor.palette.categories.misc', shapes: MISC_SHAPES },
+  { id: 'advanced', labelKey: 'editor.palette.categories.advanced', shapes: ADVANCED_SHAPES },
   { id: 'flowchart', labelKey: 'editor.palette.categories.flowchart', shapes: [] },
   { id: 'bpmn', labelKey: 'editor.palette.categories.bpmn', shapes: [] },
   { id: 'uml', labelKey: 'editor.palette.categories.uml', shapes: [] },

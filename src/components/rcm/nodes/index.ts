@@ -13,3 +13,6 @@ export * from './SystemMediaNodes';
 
 // Re-export document, archive & annotation nodes
 export * from './AnnotationNodes';
+
+// Re-export general, misc & advanced shapes
+export * from './GeneralMiscAdvancedNodes';
