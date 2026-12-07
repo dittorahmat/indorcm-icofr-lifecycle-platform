@@ -16,3 +16,6 @@ export * from './AnnotationNodes';
 
 // Re-export BPMN 2.0 nodes
 export * from './BpmnNodes';
+
+// Re-export general, misc & advanced shapes
+export * from './GeneralMiscAdvancedNodes';

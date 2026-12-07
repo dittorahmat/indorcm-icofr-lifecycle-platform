@@ -81,6 +81,21 @@ export const BPM_NODE_REGISTRY: Record<BpmNodeType, BpmNodeTypeEntry> = {
   'bpmn-data-object': { dimensions: { width: 72, height: 88 }, labelKey: 'bpm:editor.nodes.bpmnDataObject' },
   'bpmn-data-store': { dimensions: { width: 80, height: 72 }, labelKey: 'bpm:editor.nodes.bpmnDataStore' },
   'bpmn-annotation': { dimensions: BOX, labelKey: 'bpm:editor.nodes.bpmnAnnotation' },
+  // General, Misc & Advanced shapes
+  rectangle: { dimensions: BOX, labelKey: 'bpm:editor.nodes.rectangle' },
+  'rounded-rect': { dimensions: BOX, labelKey: 'bpm:editor.nodes.roundedRect' },
+  ellipse: { dimensions: { width: 120, height: 70 }, labelKey: 'bpm:editor.nodes.ellipse' },
+  text: { dimensions: { width: 120, height: 40 }, labelKey: 'bpm:editor.nodes.text' },
+  container: { dimensions: { width: 220, height: 140 }, labelKey: 'bpm:editor.nodes.container' },
+  'line-arrow': { dimensions: { width: 140, height: 40 }, labelKey: 'bpm:editor.nodes.lineArrow' },
+  callout: { dimensions: { width: 150, height: 70 }, labelKey: 'bpm:editor.nodes.callout' },
+  cylinder: { dimensions: { width: 100, height: 80 }, labelKey: 'bpm:editor.nodes.cylinder' },
+  cloud: { dimensions: { width: 150, height: 80 }, labelKey: 'bpm:editor.nodes.cloud' },
+  star: { dimensions: { width: 80, height: 80 }, labelKey: 'bpm:editor.nodes.star' },
+  banner: { dimensions: { width: 160, height: 60 }, labelKey: 'bpm:editor.nodes.banner' },
+  'block-arrow': { dimensions: { width: 150, height: 60 }, labelKey: 'bpm:editor.nodes.blockArrow' },
+  'table-item': { dimensions: { width: 180, height: 90 }, labelKey: 'bpm:editor.nodes.tableItem' },
+  'subprocess-container': { dimensions: { width: 220, height: 140 }, labelKey: 'bpm:editor.nodes.subprocessContainer' },
   // Non-flow types: the Linkage badges and the swimlane container. Their size
   // comes from `DEFAULT_SWIMLANE_DIMENSIONS` where they are created, so the
   // registry keeps the historical box fallback rather than inventing one.

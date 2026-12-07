@@ -27,6 +27,7 @@ import {
   DocumentNode,
   ExternalProcessNode,
   ExtractNode,
+  GenericShapeNode,
   InternalStorageNode,
   LoopLimitNode,
   ManualInputNode,
@@ -111,6 +112,21 @@ const BPM_NODE_RENDERERS = {
   'docked-risk': RiskControlBadge,
   'docked-control': RiskControlBadge,
   swimlane: SwimlaneNode,
+  // General, Misc & Advanced shapes
+  rectangle: GenericShapeNode,
+  'rounded-rect': GenericShapeNode,
+  ellipse: GenericShapeNode,
+  text: GenericShapeNode,
+  container: GenericShapeNode,
+  'line-arrow': GenericShapeNode,
+  callout: GenericShapeNode,
+  cylinder: GenericShapeNode,
+  cloud: GenericShapeNode,
+  star: GenericShapeNode,
+  banner: GenericShapeNode,
+  'block-arrow': GenericShapeNode,
+  'table-item': GenericShapeNode,
+  'subprocess-container': GenericShapeNode,
 } satisfies Record<BpmNodeType, unknown>;
 
 /**

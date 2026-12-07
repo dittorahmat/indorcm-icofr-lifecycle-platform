@@ -137,4 +137,21 @@ describe('BPMShapePalette (#260 Collapsible Categorized Shape Palette & Library 
     fireEvent.click(screen.getByTitle('bpm:editor.nodes.bpmnExclusiveGateway'));
     expect(defaultProps.onCreateActivityNode).toHaveBeenCalledWith('bpmn-exclusive-gateway');
   });
+
+  it('populates GENERAL, MISC, and ADVANCED categories with shapes when enabled', () => {
+    const onCreateActivityNode = vi.fn();
+    render(<BPMShapePalette {...defaultProps} onCreateActivityNode={onCreateActivityNode} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /editor\.palette\.libraries/i }));
+    fireEvent.click(screen.getByLabelText('editor.palette.categories.general'));
+    fireEvent.click(screen.getByLabelText('editor.palette.categories.misc'));
+    fireEvent.click(screen.getByLabelText('editor.palette.categories.advanced'));
+
+    expect(screen.getByTitle('bpm:editor.nodes.rectangle')).toBeInTheDocument();
+    expect(screen.getByTitle('bpm:editor.nodes.callout')).toBeInTheDocument();
+    expect(screen.getByTitle('bpm:editor.nodes.blockArrow')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTitle('bpm:editor.nodes.rectangle'));
+    expect(onCreateActivityNode).toHaveBeenCalledWith('rectangle');
+  });
 });
