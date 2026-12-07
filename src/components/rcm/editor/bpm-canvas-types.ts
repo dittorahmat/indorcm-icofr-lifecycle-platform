@@ -28,6 +28,7 @@ import {
   ExternalProcessNode,
   ExtractNode,
   GenericShapeNode,
+  UmlErdShapeNode,
   InternalStorageNode,
   LoopLimitNode,
   ManualInputNode,
@@ -127,6 +128,16 @@ const BPM_NODE_RENDERERS = {
   'block-arrow': GenericShapeNode,
   'table-item': GenericShapeNode,
   'subprocess-container': GenericShapeNode,
+  'uml-actor': UmlErdShapeNode,
+  'uml-use-case': UmlErdShapeNode,
+  'uml-class': UmlErdShapeNode,
+  'uml-lifeline': UmlErdShapeNode,
+  'uml-state': UmlErdShapeNode,
+  'erd-entity': UmlErdShapeNode,
+  'erd-weak-entity': UmlErdShapeNode,
+  'erd-attribute': UmlErdShapeNode,
+  'erd-relationship': UmlErdShapeNode,
+  'erd-table': UmlErdShapeNode,
 } satisfies Record<BpmNodeType, unknown>;
 
 /**

@@ -106,6 +106,22 @@ const ADVANCED_SHAPES: { type: BpmNodeType; icon: React.ReactNode; accent?: bool
   { type: 'subprocess-container', icon: <><rect x="2" y="4" width="20" height="16" rx="2" strokeDasharray="3 2" /><rect x="9" y="14" width="6" height="4" /></> },
 ];
 
+const UML_SHAPES: { type: BpmNodeType; icon: React.ReactNode }[] = [
+  { type: 'uml-actor', icon: <><circle cx="12" cy="5" r="3" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="7" y1="11" x2="17" y2="11" /><line x1="12" y1="16" x2="8" y2="22" /><line x1="12" y1="16" x2="16" y2="22" /></> },
+  { type: 'uml-use-case', icon: <ellipse cx="12" cy="12" rx="10" ry="6" /> },
+  { type: 'uml-class', icon: <><rect x="3" y="4" width="18" height="16" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="3" y1="14" x2="21" y2="14" /></> },
+  { type: 'uml-lifeline', icon: <><rect x="6" y="3" width="12" height="6" /><line x1="12" y1="9" x2="12" y2="21" strokeDasharray="3 2" /></> },
+  { type: 'uml-state', icon: <rect x="3" y="6" width="18" height="12" rx="5" ry="5" /> },
+];
+
+const ERD_SHAPES: { type: BpmNodeType; icon: React.ReactNode }[] = [
+  { type: 'erd-entity', icon: <rect x="3" y="6" width="18" height="12" /> },
+  { type: 'erd-weak-entity', icon: <><rect x="2" y="5" width="20" height="14" /><rect x="5" y="8" width="14" height="8" /></> },
+  { type: 'erd-attribute', icon: <ellipse cx="12" cy="12" rx="9" ry="5" /> },
+  { type: 'erd-relationship', icon: <path d="M12 3 L21 12 L12 21 L3 12 Z" /> },
+  { type: 'erd-table', icon: <><rect x="3" y="4" width="18" height="16" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="9" x2="9" y2="20" /></> },
+];
+
 const SHAPE_CATEGORIES: ShapeCategory[] = [
   { id: 'icofr', labelKey: 'editor.palette.categories.icofr', shapes: PALETTE_SHAPES, includeSwimlane: true },
   { id: 'general', labelKey: 'editor.palette.categories.general', shapes: GENERAL_SHAPES },
@@ -113,8 +129,8 @@ const SHAPE_CATEGORIES: ShapeCategory[] = [
   { id: 'advanced', labelKey: 'editor.palette.categories.advanced', shapes: ADVANCED_SHAPES },
   { id: 'flowchart', labelKey: 'editor.palette.categories.flowchart', shapes: FLOWCHART_SHAPES },
   { id: 'bpmn', labelKey: 'editor.palette.categories.bpmn', shapes: BPMN_SHAPES },
-  { id: 'uml', labelKey: 'editor.palette.categories.uml', shapes: [] },
-  { id: 'erd', labelKey: 'editor.palette.categories.erd', shapes: [] },
+  { id: 'uml', labelKey: 'editor.palette.categories.uml', shapes: UML_SHAPES },
+  { id: 'erd', labelKey: 'editor.palette.categories.erd', shapes: ERD_SHAPES },
 ];
 
 export interface BPMShapePaletteProps {

@@ -19,3 +19,4 @@ export * from './BpmnNodes';
 
 // Re-export general, misc & advanced shapes
 export * from './GeneralMiscAdvancedNodes';
+export { UmlErdShapeNode } from './UmlErdNodes';

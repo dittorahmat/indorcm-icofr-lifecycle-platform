@@ -96,6 +96,16 @@ export const BPM_NODE_REGISTRY: Record<BpmNodeType, BpmNodeTypeEntry> = {
   'block-arrow': { dimensions: { width: 150, height: 60 }, labelKey: 'bpm:editor.nodes.blockArrow' },
   'table-item': { dimensions: { width: 180, height: 90 }, labelKey: 'bpm:editor.nodes.tableItem' },
   'subprocess-container': { dimensions: { width: 220, height: 140 }, labelKey: 'bpm:editor.nodes.subprocessContainer' },
+  'uml-actor': { dimensions: { width: 80, height: 110 }, labelKey: 'bpm:editor.nodes.umlActor' },
+  'uml-use-case': { dimensions: { width: 150, height: 80 }, labelKey: 'bpm:editor.nodes.umlUseCase' },
+  'uml-class': { dimensions: { width: 160, height: 110 }, labelKey: 'bpm:editor.nodes.umlClass' },
+  'uml-lifeline': { dimensions: { width: 120, height: 140 }, labelKey: 'bpm:editor.nodes.umlLifeline' },
+  'uml-state': { dimensions: { width: 140, height: 70 }, labelKey: 'bpm:editor.nodes.umlState' },
+  'erd-entity': { dimensions: { width: 140, height: 70 }, labelKey: 'bpm:editor.nodes.erdEntity' },
+  'erd-weak-entity': { dimensions: { width: 140, height: 70 }, labelKey: 'bpm:editor.nodes.erdWeakEntity' },
+  'erd-attribute': { dimensions: { width: 130, height: 65 }, labelKey: 'bpm:editor.nodes.erdAttribute' },
+  'erd-relationship': { dimensions: { width: 130, height: 90 }, labelKey: 'bpm:editor.nodes.erdRelationship' },
+  'erd-table': { dimensions: { width: 170, height: 120 }, labelKey: 'bpm:editor.nodes.erdTable' },
   // Non-flow types: the Linkage badges and the swimlane container. Their size
   // comes from `DEFAULT_SWIMLANE_DIMENSIONS` where they are created, so the
   // registry keeps the historical box fallback rather than inventing one.

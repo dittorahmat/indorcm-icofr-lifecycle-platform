@@ -78,6 +78,16 @@ export const BPM_NODE_TYPES = [
   'block-arrow',
   'table-item',
   'subprocess-container',
+  'uml-actor',
+  'uml-use-case',
+  'uml-class',
+  'uml-lifeline',
+  'uml-state',
+  'erd-entity',
+  'erd-weak-entity',
+  'erd-attribute',
+  'erd-relationship',
+  'erd-table',
 ] as const satisfies readonly BpmNodeType[];
 
 /**
