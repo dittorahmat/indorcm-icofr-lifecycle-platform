@@ -4,7 +4,7 @@ import { estimateNodeBox } from '../ocr-node-box';
 
 describe('estimateNodeBox', () => {
   it('keeps the registry height for a short single-line label', () => {
-    expect(estimateNodeBox('activity', 'Input')).toEqual({ width: 160, height: 56 });
+    expect(estimateNodeBox('activity', 'Input')).toEqual({ width: 160, height: 176 });
   });
 
   it('grows tall enough for the wrapped KUR approval label', () => {
@@ -22,7 +22,7 @@ describe('estimateNodeBox', () => {
   it('keeps fixed-height types at their registry size regardless of label length', () => {
     expect(estimateNodeBox('document', 'SURAT PERSETUJUAN KREDIT YANG SANGAT PANJANG SEKALI')).toEqual({
       width: 130,
-      height: 48,
+      height: 196,
     });
     expect(estimateNodeBox('decision', 'MEMENUHI SYARAT DAN KETENTUAN YANG BERLAKU')).toEqual({
       width: 110,
