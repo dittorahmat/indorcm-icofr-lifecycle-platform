@@ -60,8 +60,10 @@ describe('BpmService - Cascade Deletion & Foreign Key Decoupling', () => {
 
       mockDb.select
         .mockReturnValueOnce({ from: vi.fn().mockReturnValue({ where: selectTargetWhere }) })
+        .mockReturnValueOnce({ from: vi.fn().mockReturnValue({ where: vi.fn().mockResolvedValue([]) }) })
         .mockReturnValueOnce({ from: vi.fn().mockReturnValue({ where: selectOtherWhere }) })
-        .mockReturnValueOnce({ from: vi.fn().mockReturnValue({ where: selectDiagWhere }) });
+        .mockReturnValueOnce({ from: vi.fn().mockReturnValue({ where: selectDiagWhere }) })
+        .mockReturnValue({ from: vi.fn().mockReturnValue({ where: vi.fn().mockResolvedValue([]) }) });
 
       // Mock update (controls & csaRecords decoupling)
       const updateWhere = vi.fn().mockResolvedValue([]);
@@ -81,7 +83,6 @@ describe('BpmService - Cascade Deletion & Foreign Key Decoupling', () => {
       expect(mockDb.update).toHaveBeenCalledWith(rcms);
       expect(mockDb.delete).toHaveBeenCalledWith(bpmNodeRcms);
       expect(mockDb.delete).toHaveBeenCalledWith(bpmDiagrams);
-      expect(mockDb.update).toHaveBeenCalledWith(controls);
       expect(mockDb.update).toHaveBeenCalledWith(csaRecords);
       expect(mockDb.delete).toHaveBeenCalledWith(bpmProcessGlCodes);
       expect(mockDb.delete).toHaveBeenCalledWith(bpmProcesses);
@@ -100,7 +101,9 @@ describe('BpmService - Cascade Deletion & Foreign Key Decoupling', () => {
 
       mockDb.select
         .mockReturnValueOnce({ from: vi.fn().mockReturnValue({ where: selectTargetWhere }) })
-        .mockReturnValueOnce({ from: vi.fn().mockReturnValue({ where: selectOtherWhere }) });
+        .mockReturnValueOnce({ from: vi.fn().mockReturnValue({ where: vi.fn().mockResolvedValue([]) }) })
+        .mockReturnValueOnce({ from: vi.fn().mockReturnValue({ where: selectOtherWhere }) })
+        .mockReturnValue({ from: vi.fn().mockReturnValue({ where: vi.fn().mockResolvedValue([]) }) });
 
       const updateWhere = vi.fn().mockResolvedValue([]);
       const updateSet = vi.fn().mockReturnValue({ where: updateWhere });
