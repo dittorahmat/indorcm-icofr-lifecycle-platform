@@ -456,3 +456,10 @@ precedent that failed in production or shipped green-but-wrong.
   narrowing (round-7 rollover: worker project green, app project red). The real
   fix is a dedicated project for the integration tests (strict settings) or
   narrowing those imports; until then the trap is a `CODING_STANDARDS.md` rule.
+
+
+## Architecture Invariants (Round 13)
+- **Client authority:** `shared/entity-authority.ts` (server di `worker/lib/guard.ts`).
+- **Significance:** `shared/scoping-materiality.ts` + `gl-data-grid-export.ts` (dilarang hitung ulang `|balance| >= PM`).
+- **Cooling-off (Bab II):** `shared/cooling-off.ts` (rolling 12-month, injected `now`).
+- **Worker write seams:** `bpm-sync.ts` → `bpm-sync-cleanup.ts` & `bpm-sync-cascade.ts`; `worker/routes/users.ts` barrel.

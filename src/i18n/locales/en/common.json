@@ -22,7 +22,9 @@
     "logout": "Logout",
     "deletePermanently": "Delete Permanently",
     "switchLanguage": "Switch language",
-    "openAccountMenu": "User account menu"
+    "openAccountMenu": "User account menu",
+    "view": "View",
+    "download": "Download"
   },
   "navigation": {
     "dashboard": "Dashboard",

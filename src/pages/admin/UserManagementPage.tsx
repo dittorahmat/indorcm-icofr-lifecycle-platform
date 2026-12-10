@@ -107,7 +107,14 @@ export function UserManagementPage() {
     queryFn: () => api<{ items: Department[] }>("/api/departments"),
   });
 
-  const users = usersData?.items || [];
+  const rawUsers = usersData?.items || [];
+  const uniqueUsers = Array.from(new Map(rawUsers.map((u) => [u.id, u])).values());
+  const users = searchTerm.trim()
+    ? uniqueUsers.filter((u) =>
+        (u.name || '').toLowerCase().includes(searchTerm.trim().toLowerCase()) ||
+        (u.email || '').toLowerCase().includes(searchTerm.trim().toLowerCase())
+      )
+    : uniqueUsers;
   const departments = deptsData?.items || [];
   const total = usersData?.total || 0;
   const totalPages = Math.ceil(total / limit);

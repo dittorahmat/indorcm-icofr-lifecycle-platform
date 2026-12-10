@@ -26,6 +26,7 @@ export const DocumentsPage = () => {
   const confirm = useConfirm();
   const { t } = useTranslation(['knowledge', 'common']);
   const [activeTab, setActiveTab] = useState('internal');
+  const [searchQuery, setSearchQuery] = useState('');
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const queryClient = useQueryClient();
   const userRole = useCurrentRole();
@@ -63,9 +64,17 @@ export const DocumentsPage = () => {
     }
   });
 
-  const filteredDocs = docs?.items?.filter((d: any) => {
-    const docType = (d.type || d.type_).toLowerCase();
-    return activeTab === 'internal' ? docType === 'internal' : docType === 'external';
+  const filteredDocs = docs?.items?.filter((d: { type?: string; type_?: string; title?: string; description?: string; fileName?: string; status?: string }) => {
+    const docType = (d.type || d.type_ || '').toLowerCase();
+    const matchesTab = activeTab === 'internal' ? docType === 'internal' : docType === 'external';
+    if (!matchesTab) return false;
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      (d.title || '').toLowerCase().includes(q) ||
+      (d.description || '').toLowerCase().includes(q) ||
+      (d.fileName || '').toLowerCase().includes(q)
+    );
   }) || [];
 
   const hasProcessingDocs = filteredDocs.some((d: any) => d.status === 'processing');
@@ -115,7 +124,12 @@ export const DocumentsPage = () => {
                   <CardTitle className="min-w-0 truncate">{activeTab === 'internal' ? t('card.internalTitle') : t('card.externalTitle')}</CardTitle>
                   <div className="relative w-full sm:w-72 shrink-0">
                     <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                    <Input placeholder={t('card.searchPlaceholder')} className="pl-8 h-11 sm:h-10 min-h-[44px] sm:min-h-0 text-base sm:text-sm" />
+                    <Input
+                      placeholder={t('card.searchPlaceholder')}
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="pl-8 h-11 sm:h-10 min-h-[44px] sm:min-h-0 text-base sm:text-sm"
+                    />
                   </div>
                 </div>
                 <CardDescription>

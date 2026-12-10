@@ -24,7 +24,7 @@ vi.mock('@/hooks/use-confirm', () => ({
 }));
 
 vi.mock('@/hooks/use-current-role', () => ({
-  useCurrentRole: () => ({ role: 'Admin', isLoading: false }),
+  useCurrentRole: () => 'Admin',
 }));
 
 vi.mock('@/components/ui/sidebar', () => ({
@@ -179,6 +179,18 @@ describe('MainHeader components contrast calibration (#157)', () => {
       expect(header.className).toContain('border-b-2');
       expect(header.className).toContain('border-b-slate-800');
       expect(header.className).toContain('text-slate-50');
+    });
+  });
+
+  describe('Role badge', () => {
+    it('renders the role badge from useCurrentRole() instead of localStorage mockRole', () => {
+      mockUseTheme.mockReturnValue({ isDark: false });
+      const Wrapper = createWrapper();
+      render(<MainHeader />, { wrapper: Wrapper });
+
+      const badge = screen.getByTitle('Role: Admin');
+      expect(badge).toBeTruthy();
+      expect(badge.textContent?.trim()).toBe('A');
     });
   });
 });

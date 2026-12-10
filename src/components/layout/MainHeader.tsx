@@ -13,10 +13,11 @@ import { NotificationBell } from './NotificationBell';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { FiscalYearSelector } from './FiscalYearSelector';
 import { useTranslation } from 'react-i18next';
+import { useCurrentRole } from '@/hooks/use-current-role';
 
 
 export function MainHeader() {
-  const currentRole = (localStorage.getItem('mockRole') as UserRole) || 'Line 1';
+  const currentRole = useCurrentRole();
   const navigate = useNavigate();
   const { isDark } = useTheme();
 
@@ -111,7 +112,7 @@ export function MainHeader() {
               >
                 <Avatar className="h-8 w-8 sm:h-9 sm:w-9 border-2 border-white/80 shadow-sm ring-1 ring-black/10">
                   <AvatarFallback className="bg-slate-900 text-white font-bold text-xs">
-                    {currentRole.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase() || 'US'}
+                    {currentRole ? currentRole.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase() || 'US' : '...'}
                   </AvatarFallback>
                 </Avatar>
                 <span
@@ -121,9 +122,11 @@ export function MainHeader() {
                       ? "bg-slate-900 border-slate-700 text-slate-200"
                       : "bg-white border-slate-300 text-slate-900"
                   )}
-                  title={`Role: ${currentRole}`}
+                  title={currentRole ? `Role: ${currentRole}` : t('status.loading')}
                 >
-                  {currentRole.toLowerCase().includes('lini 2') || currentRole.toLowerCase().includes('line 2')
+                  {!currentRole
+                    ? '...'
+                    : currentRole.toLowerCase().includes('lini 2') || currentRole.toLowerCase().includes('line 2')
                     ? 'L2'
                     : currentRole.toLowerCase().includes('lini 1') || currentRole.toLowerCase().includes('line 1')
                     ? 'L1'
@@ -140,8 +143,8 @@ export function MainHeader() {
                 <span className="text-xs font-medium text-muted-foreground min-w-0 truncate">{t('settings.language', { defaultValue: 'Bahasa' })}</span>
                 <LanguageSwitcher />
               </div>
-              <DropdownMenuItem className="cursor-pointer font-medium">{t('account.profile')}</DropdownMenuItem>
-              <DropdownMenuItem className="cursor-pointer font-medium">{t('account.settings')}</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigate('/settings')} className="cursor-pointer font-medium">{t('account.profile')}</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigate('/settings')} className="cursor-pointer font-medium">{t('account.settings')}</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={handleLogout} className="text-red-600 focus:text-red-600 cursor-pointer font-bold">
                 <LogOut className="mr-2 h-4 w-4" />
