@@ -1,12 +1,7 @@
 import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { 
-  Users, UserPlus, Shield, Mail, Building2, 
-  Search, MoreVertical, Edit, Trash2, Key,
-  ChevronLeft, ChevronRight, Plus, LayoutGrid
-} from "lucide-react";
+import { Users, Search, MoreVertical, Edit, Trash2, Plus, LayoutGrid } from "lucide-react";
 import { api } from "@/lib/api-client";
-import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { 
@@ -25,7 +20,7 @@ import {
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { 
   DropdownMenu, 
   DropdownMenuContent, 
