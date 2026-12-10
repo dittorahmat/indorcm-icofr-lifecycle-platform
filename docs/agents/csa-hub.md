@@ -9,3 +9,9 @@ Belum-Dinilai derives from existence, never from `controls.csa_status`.
 - Orchestration: `src/hooks/csa/csa-view-transition.ts` (`shouldEnterForm`, `resolvePostSaveView`, `shouldFetchList`).
 
 Start here before touching worklist, row, or `useCSA` effects.
+
+
+## CSA View State & Sample Initialization
+- **Reducer:** `src/hooks/csa/csa-session.ts`
+- **Sample Init:** `createDefaultSampleControlResults` (`src/hooks/csa/csa-sample-init.ts`, `implemented: true`)
+- **Zero Tolerance:** Hanya memicu saat `isDirty` & `implemented === false`.

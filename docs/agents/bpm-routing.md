@@ -30,3 +30,11 @@ When routing edges laterally (e.g., exiting from `right` or `left` of Decision d
 For diagrams parsed or imported via OCR:
 * Sequential nodes placed vertically in the same swimlane must enforce `sourceHandle: 'bottom'` -> `targetHandle: 'top'` whenever $dy > \text{SAME\_LANE\_SEQUENTIAL\_FLOW\_THRESHOLD\_DY}$.
 * Cross-lane jumps must maintain clean orthogonal lateral exit (`right`/`left`) into the target `top` handle.
+
+
+## OCR BPM Layout Constants
+- `ACTIVITY_CARD_MIN_HEIGHT_PX = 200`
+- `MULTI_LINE_BUFFER_PX = 32`
+- `MIN_NODE_CLEARANCE_Y = 52`
+- `MIN_NODE_CLEARANCE_X = 60`
+- Defined/used in `ocr-layout-rows.ts` and `ocr-layout-rank.ts`.

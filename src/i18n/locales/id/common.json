@@ -22,7 +22,9 @@
     "logout": "Keluar",
     "deletePermanently": "Hapus Permanen",
     "switchLanguage": "Ganti bahasa",
-    "openAccountMenu": "Menu akun pengguna"
+    "openAccountMenu": "Menu akun pengguna",
+    "view": "Lihat",
+    "download": "Unduh"
   },
   "navigation": {
     "dashboard": "Beranda",
