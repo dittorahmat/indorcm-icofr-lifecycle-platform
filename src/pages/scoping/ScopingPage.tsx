@@ -172,13 +172,13 @@ export function ScopingPage() {
         </motion.div>
 
         {/* 2. Materiality Benchmarks & KPIs Ribbon */}
-        {(() => {
+        {simulations[0] && (() => {
           const latestSim = simulations[0];
-          const om = latestSim?.omValue ?? 125000000000;
-          const pm = latestSim?.pmValue ?? 87500000000;
-          const omPct = latestSim?.omPercentage ?? 1.0;
-          const hcPct = latestSim?.haircutPercentage ?? 25;
-          const basis = latestSim?.basis ?? (activeSnapshot?.benchmarkFsliNames?.[0] || 'Total Assets');
+          const om = latestSim.omValue;
+          const pm = latestSim.pmValue;
+          const omPct = latestSim.omPercentage;
+          const hcPct = latestSim.haircutPercentage;
+          const basis = latestSim.basis ?? (activeSnapshot?.benchmarkFsliNames?.[0] || 'Total Assets');
           return (
             <motion.div variants={itemVariants}>
               <MaterialityKpiCards
