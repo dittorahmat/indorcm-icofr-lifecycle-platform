@@ -18,7 +18,6 @@ const MONEY_CALL_SITES = [
   'src/components/deficiencies/DoDHeaderSummary.tsx',
   'src/components/deficiencies/DoDEvidenceContextCard.tsx',
   'src/pages/scoping/ApprovalPage.tsx',
-  'src/pages/scoping/components/ScopingEditorHeader.tsx',
   'src/pages/scoping/components/MaterialityParamsCard.tsx',
   'src/components/scoping/GLDataGridColumns.tsx',
   'src/components/scoping/GLDataGrid.tsx',
