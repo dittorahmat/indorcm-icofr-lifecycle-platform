@@ -33,7 +33,6 @@ import { useScopingPage } from './hooks/useScopingPage';
 import { ScopingSimulationForm } from './components/ScopingSimulationForm';
 import { ScopingEditor } from './components/ScopingEditorShell';
 import { ScopingHeaderBanner } from './components/ScopingHeaderBanner';
-import { MaterialityKpiCards } from './components/MaterialityKpiCards';
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -170,27 +169,6 @@ export function ScopingPage() {
             hasBenchmark={hasBenchmark}
           />
         </motion.div>
-
-        {/* 2. Materiality Benchmarks & KPIs Ribbon */}
-        {simulations[0] && (() => {
-          const latestSim = simulations[0];
-          const om = latestSim.omValue;
-          const pm = latestSim.pmValue;
-          const omPct = latestSim.omPercentage;
-          const hcPct = latestSim.haircutPercentage;
-          const basis = latestSim.basis ?? (activeSnapshot?.benchmarkFsliNames?.[0] || 'Total Assets');
-          return (
-            <motion.div variants={itemVariants}>
-              <MaterialityKpiCards
-                omValue={om}
-                pmValue={pm}
-                omPercentage={omPct}
-                haircutPercentage={hcPct}
-                basisName={basis}
-              />
-            </motion.div>
-          );
-        })()}
 
         {simulations.length === 0 && snapshots.length === 0 && !isLoading && (
           <motion.div variants={itemVariants}>
