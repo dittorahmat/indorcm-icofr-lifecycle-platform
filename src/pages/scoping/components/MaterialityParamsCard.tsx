@@ -138,39 +138,27 @@ export function MaterialityParamsCard({
         <div className="flex flex-col gap-2.5 w-full">
           {/* Compact Materiality Summary Cards */}
           <div className="flex flex-col gap-2">
-            <div className="relative group overflow-hidden bg-mancity-pattern rounded-lg p-2.5 text-primary-foreground shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-widest text-primary-foreground/75 mb-0.5 flex items-center gap-1">
-                <Target className="h-3 w-3 text-primary-foreground/70 shrink-0" /> {t('params.omValue')} (OM)
-              </p>
-              <div className="flex items-baseline gap-1.5 flex-wrap">
-                <span className="text-base font-display font-bold tracking-tight break-all">{formatIDR(omValue)}</span>
-                <Badge variant="outline" className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground text-xs font-mono py-0 px-1">
-                  {simState.omPercentage}%
-                </Badge>
-              </div>
-            </div>
-
-            <div className="bg-slate-50/80 border border-slate-200 rounded-lg p-2.5">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-0.5 flex items-center gap-1">
-                <TrendingUp className="h-3 w-3 text-blue-500 shrink-0" /> {t('params.pmValue')} (PM)
-              </p>
-              <div className="flex items-baseline gap-1.5 flex-wrap">
-                <span className="text-base font-display font-bold tracking-tight text-slate-900 break-all">{formatIDR(pmValue)}</span>
-                <Badge variant="outline" className="bg-blue-50 border-blue-100 text-blue-700 text-xs font-mono py-0 px-1">
-                  -{simState.haircutPercentage}% HC
-                </Badge>
-              </div>
-            </div>
-
-            <div className="bg-slate-50/80 border border-slate-200 rounded-lg p-2.5">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-0.5 flex items-center gap-1">
-                <ShieldAlert className="h-3 w-3 text-rose-500 shrink-0" /> {t('params.locations')}
-              </p>
-              <div className="flex items-baseline gap-1.5 flex-wrap">
-                <span className="text-base font-display font-bold tracking-tight text-slate-900">{simState.locationCount || 1} {t('editor.unitSuffix')}</span>
-                <span className="text-xs font-bold text-rose-600 uppercase tracking-tighter">{t('editor.multiplierApplied')}</span>
-              </div>
-            </div>
+            <SummaryMetricItem
+              icon={<Target className="h-3 w-3 text-primary shrink-0" />}
+              label={`${t('params.omValue')} (OM)`}
+              value={formatIDR(omValue)}
+              badgeText={`${simState.omPercentage}%`}
+              badgeClassName="bg-primary/10 border-primary/20 text-primary"
+            />
+            <SummaryMetricItem
+              icon={<TrendingUp className="h-3 w-3 text-primary shrink-0" />}
+              label={`${t('params.pmValue')} (PM)`}
+              value={formatIDR(pmValue)}
+              badgeText={`-${simState.haircutPercentage}% HC`}
+              badgeClassName="bg-muted border-border text-foreground"
+            />
+            <SummaryMetricItem
+              icon={<ShieldAlert className="h-3 w-3 text-destructive shrink-0" />}
+              label={t('params.locations')}
+              value={`${simState.locationCount || 1} ${t('editor.unitSuffix')}`}
+              badgeText={t('editor.multiplierApplied')}
+              badgeClassName="bg-destructive/10 border-destructive/20 text-destructive uppercase tracking-tighter"
+            />
           </div>
 
           {/* Significant Locations */}
@@ -340,5 +328,40 @@ export function MaterialityParamsCard({
         }}
       />
     </Card>
+  );
+}
+
+interface SummaryMetricItemProps {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  badgeText: string;
+  badgeClassName?: string;
+}
+
+function SummaryMetricItem({
+  icon,
+  label,
+  value,
+  badgeText,
+  badgeClassName,
+}: SummaryMetricItemProps) {
+  return (
+    <div className="bg-muted/40 border border-border rounded-lg p-2.5">
+      <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-0.5 flex items-center gap-1">
+        {icon} {label}
+      </p>
+      <div className="flex items-baseline gap-1.5 flex-wrap">
+        <span className="text-base font-display font-bold tracking-tight text-foreground break-all">
+          {value}
+        </span>
+        <Badge
+          variant="outline"
+          className={cn('text-xs font-mono py-0 px-1', badgeClassName)}
+        >
+          {badgeText}
+        </Badge>
+      </div>
+    </div>
   );
 }

@@ -78,8 +78,12 @@ export function DeficiencyBoard() {
                 size="icon"
                 onClick={() => setIsMatrixOpen((prev) => !prev)}
                 aria-expanded={isMatrixOpen}
-                aria-label={t('deficiency:banner.totalFindings')}
-                className="h-9 w-9 shrink-0 bg-white border-slate-200 text-slate-600 hover:text-slate-900"
+                aria-label={
+                  isMatrixOpen
+                    ? t('deficiency:matrixCards.hideSummary', { defaultValue: 'Hide Severity Summary' })
+                    : t('deficiency:matrixCards.showSummary', { defaultValue: 'Show Severity Summary' })
+                }
+                className="h-9 w-9 shrink-0 bg-card border-border text-muted-foreground hover:text-foreground"
               >
                 {isMatrixOpen ? <PanelLeftClose className="h-4 w-4" /> : <PanelLeftOpen className="h-4 w-4" />}
               </Button>

@@ -356,4 +356,16 @@ describe('DeficiencyCard source badge', () => {
     const mainContainer = container.querySelector('.space-y-4');
     expect(mainContainer).toBeInTheDocument();
   });
+
+  it('toggles the severity matrix sidebar when clicking the sidebar toggle button', () => {
+    const { getByRole, getByText, queryByText } = renderBoard();
+
+    const toggleBtn = getByRole('button', { name: /Hide Severity Summary/i });
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(getByText(/^Material Weakness$/i)).toBeInTheDocument();
+
+    fireEvent.click(toggleBtn);
+    expect(getByRole('button', { name: /Show Severity Summary/i })).toHaveAttribute('aria-expanded', 'false');
+    expect(queryByText(/^Material Weakness$/i)).not.toBeInTheDocument();
+  });
 });

@@ -263,6 +263,8 @@
     "protocolCAP": "Mandatory 30-Day Remediation CAP"
   },
   "matrixCards": {
+    "hideSummary": "Hide Severity Summary",
+    "showSummary": "Show Severity Summary",
     "materialWeakness": "Material Weakness",
     "mwImpact": "Impacts Audit Opinion",
     "significantDeficiency": "Significant Deficiency",

@@ -263,6 +263,8 @@
     "protocolCAP": "CAP Remediasi Mandatori 30 Hari"
   },
   "matrixCards": {
+    "hideSummary": "Sembunyikan Ringkasan Severity",
+    "showSummary": "Tampilkan Ringkasan Severity",
     "materialWeakness": "Material Weakness",
     "mwImpact": "Berdampak Opini LK",
     "significantDeficiency": "Significant Deficiency",
