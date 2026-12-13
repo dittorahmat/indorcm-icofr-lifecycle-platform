@@ -7,7 +7,8 @@ import { Badge } from '@/components/ui/badge';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { 
   Calculator, Settings2, Info, AlertTriangle, 
-  Layers, Percent, X, CheckCircle2, AlertCircle, FileText, ShieldAlert
+  Layers, Percent, X, CheckCircle2, AlertCircle, FileText, ShieldAlert,
+  Target, TrendingUp
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { formatIDR } from '@/components/reports/dod/dod-format';
@@ -19,6 +20,8 @@ import { cn } from '@/lib/utils';
 interface MaterialityParamsCardProps {
   simState: MaterialitySimulation;
   setSimState: React.Dispatch<React.SetStateAction<MaterialitySimulation>>;
+  omValue?: number;
+  pmValue?: number;
   multiplier: number;
   benchmarkValue: number;
   isLocked: boolean;
@@ -37,6 +40,8 @@ interface MaterialityParamsCardProps {
 export function MaterialityParamsCard({
   simState,
   setSimState,
+  omValue = 0,
+  pmValue = 0,
   multiplier,
   benchmarkValue,
   isLocked,
@@ -131,6 +136,31 @@ export function MaterialityParamsCard({
 
       <CardContent className="p-3.5 flex flex-col gap-3 flex-grow min-h-0 justify-between">
         <div className="flex flex-col gap-2.5 w-full">
+          {/* Compact Materiality Summary Cards */}
+          <div className="flex flex-col gap-2">
+            <SummaryMetricItem
+              icon={<Target className="h-3 w-3 text-primary shrink-0" />}
+              label={`${t('params.omValue')} (OM)`}
+              value={formatIDR(omValue)}
+              badgeText={`${simState.omPercentage}%`}
+              badgeClassName="bg-primary/10 border-primary/20 text-primary"
+            />
+            <SummaryMetricItem
+              icon={<TrendingUp className="h-3 w-3 text-primary shrink-0" />}
+              label={`${t('params.pmValue')} (PM)`}
+              value={formatIDR(pmValue)}
+              badgeText={`-${simState.haircutPercentage}% HC`}
+              badgeClassName="bg-muted border-border text-foreground"
+            />
+            <SummaryMetricItem
+              icon={<ShieldAlert className="h-3 w-3 text-destructive shrink-0" />}
+              label={t('params.locations')}
+              value={`${simState.locationCount || 1} ${t('editor.unitSuffix')}`}
+              badgeText={t('editor.multiplierApplied')}
+              badgeClassName="bg-destructive/10 border-destructive/20 text-destructive uppercase tracking-tighter"
+            />
+          </div>
+
           {/* Significant Locations */}
           <div className="space-y-1">
             <div className="flex items-center justify-between gap-2">
@@ -298,5 +328,40 @@ export function MaterialityParamsCard({
         }}
       />
     </Card>
+  );
+}
+
+interface SummaryMetricItemProps {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  badgeText: string;
+  badgeClassName?: string;
+}
+
+function SummaryMetricItem({
+  icon,
+  label,
+  value,
+  badgeText,
+  badgeClassName,
+}: SummaryMetricItemProps) {
+  return (
+    <div className="bg-muted/40 border border-border rounded-lg p-2.5">
+      <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-0.5 flex items-center gap-1">
+        {icon} {label}
+      </p>
+      <div className="flex items-baseline gap-1.5 flex-wrap">
+        <span className="text-base font-display font-bold tracking-tight text-foreground break-all">
+          {value}
+        </span>
+        <Badge
+          variant="outline"
+          className={cn('text-xs font-mono py-0 px-1', badgeClassName)}
+        >
+          {badgeText}
+        </Badge>
+      </div>
+    </div>
   );
 }

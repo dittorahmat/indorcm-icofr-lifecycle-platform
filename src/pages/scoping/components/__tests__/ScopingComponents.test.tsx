@@ -4,7 +4,6 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '@/i18n/config';
 import { ScopingHeaderBanner } from '../ScopingHeaderBanner';
-import { MaterialityKpiCards } from '../MaterialityKpiCards';
 import { MaterialityJustificationPanel } from '../MaterialityJustificationPanel';
 import { SubsidiaryAllocationGrid } from '../SubsidiaryAllocationGrid';
 import type { MaterialityJustification } from '@shared/types';
@@ -61,35 +60,6 @@ describe('ScopingComponents', () => {
 
       expect(screen.getByText(/Mapping Incomplete/i)).toBeInTheDocument();
       expect(screen.getByText(/No Active Snapshot/i)).toBeInTheDocument();
-    });
-  });
-
-  describe('MaterialityKpiCards', () => {
-    it('renders OM, PM, and Threshold values with BPKP benchmark formatting', () => {
-      render(
-        <I18nextProvider i18n={i18n}>
-          <MaterialityKpiCards
-            omValue={100_000_000_000}
-            omPercentage={1.0}
-            pmValue={75_000_000_000}
-            haircutPercentage={25}
-            clearlyTrivialThreshold={5_000_000_000}
-            basisName="Total Aset BUMN"
-            benchmarkValue={10_000_000_000_000}
-          />
-        </I18nextProvider>
-      );
-
-      // Verify OM card content
-      expect(screen.getByText(/Overall Materiality \(OM\)/i)).toBeInTheDocument();
-      // Verify PM card content
-      expect(screen.getByText(/Performance Materiality \(PM\)/i)).toBeInTheDocument();
-      // Verify Threshold / Clearly Trivial card content (Posting Threshold (SUD))
-      expect(screen.getByText(/Posting Threshold \(SUD\)/i)).toBeInTheDocument();
-      expect(screen.getByText('5% OM')).toBeInTheDocument();
-      // Verify PM ratio interpolation (75% of OM without raw {{ratio}} placeholder)
-      expect(screen.getByText(/75% of OM/i)).toBeInTheDocument();
-      expect(screen.queryByText(/\{\{ratio\}\}/i)).toBeNull();
     });
   });
 

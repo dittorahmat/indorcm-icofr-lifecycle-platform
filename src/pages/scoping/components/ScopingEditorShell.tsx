@@ -82,8 +82,6 @@ export function ScopingEditor({ simulation, onBack }: ScopingEditorProps) {
             onBack={onBack}
             onSave={() => mutations.save.mutate(simState)}
             isSaving={mutations.save.isPending}
-            omValue={omValue}
-            pmValue={pmValue}
             isParamsOpen={isParamsOpen}
             onToggleParams={handleToggleParams}
           />
@@ -96,6 +94,8 @@ export function ScopingEditor({ simulation, onBack }: ScopingEditorProps) {
               <MaterialityParamsCard
                 simState={simState}
                 setSimState={setSimState}
+                omValue={omValue}
+                pmValue={pmValue}
                 multiplier={multiplier}
                 benchmarkValue={benchmarkValue}
                 isLocked={isLocked}

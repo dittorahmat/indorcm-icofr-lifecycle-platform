@@ -112,4 +112,36 @@ describe('MaterialityParamsCard Component', () => {
     expect(textarea).not.toBeDisabled();
     expect(screen.getByRole('button', { name: /justification\.saveButton/i })).toBeInTheDocument();
   });
+
+  it('renders OM, PM, and Significant Locations summary cards in the sidebar', () => {
+    const sim = createMockMaterialitySimulation({
+      id: 'sim-summary',
+      omPercentage: 5,
+      haircutPercentage: 25,
+      locationCount: 2,
+    });
+
+    render(
+      <MaterialityParamsCard
+        simState={sim}
+        setSimState={vi.fn()}
+        omValue={21250}
+        pmValue={15938}
+        multiplier={1}
+        benchmarkValue={425000}
+        isLocked={false}
+        draftOmPercentage={5}
+        setDraftOmPercentage={vi.fn()}
+        draftHaircutPercentage={25}
+        setDraftHaircutPercentage={vi.fn()}
+        isRecalculating={false}
+        handleRecalculate={vi.fn()}
+      />
+    );
+
+    expect(screen.getByText(/params\.omValue \(OM\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/params\.pmValue \(PM\)/i)).toBeInTheDocument();
+    expect(screen.getByText('5%')).toBeInTheDocument();
+    expect(screen.getByText('-25% HC')).toBeInTheDocument();
+  });
 });

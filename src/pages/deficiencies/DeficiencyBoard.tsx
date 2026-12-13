@@ -1,7 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
+import { Button } from '@/components/ui/button';
 import { DoDWorksheetDialog } from '@/components/deficiencies/DoDWorksheetDialog';
 import { RemediationForm } from '@/components/deficiencies/RemediationForm';
 import { BoardKanban } from './board/BoardKanban';
@@ -17,6 +19,7 @@ export function DeficiencyBoard() {
   const board = useDeficiencyBoard(t);
   const [viewMode, setViewMode] = React.useState<'kanban' | 'table'>('kanban');
   const [severityFilter, setSeverityFilter] = React.useState<string | undefined>(undefined);
+  const [isMatrixOpen, setIsMatrixOpen] = React.useState(true);
 
   // Compute severity counts from filteredDeficiencies or full dataset
   const mwCount = board.filteredDeficiencies.filter((d) => d.severity === 'Material Weakness').length;
@@ -49,68 +52,92 @@ export function DeficiencyBoard() {
           />
         </motion.div>
 
-        {/* 2. Severity Matrix Cards (Lampiran 10 DoD: MW, SD, CD, CAP) */}
-        <motion.div variants={itemVariants}>
-          <SeverityMatrixCards
-            totalDeficiencies={board.filteredDeficiencies.length}
-            materialWeaknessCount={mwCount}
-            significantDeficiencyCount={sdCount}
-            controlDeficiencyCount={cdCount}
-            remediationInProgressCount={remediationInProgress}
-            activeSeverityFilter={severityFilter}
-            onSelectSeverity={handleToggleSeverityFilter}
-          />
-        </motion.div>
+        {/* 2. Main Split: Collapsible Severity Matrix Sidebar + Toolbar & Kanban/Table */}
+        <div className="flex flex-col md:flex-row gap-4 items-start min-w-0">
+          {isMatrixOpen && (
+            <motion.aside variants={itemVariants} className="w-full md:w-[260px] shrink-0">
+              <SeverityMatrixCards
+                layout="sidebar"
+                totalDeficiencies={board.filteredDeficiencies.length}
+                materialWeaknessCount={mwCount}
+                significantDeficiencyCount={sdCount}
+                controlDeficiencyCount={cdCount}
+                remediationInProgressCount={remediationInProgress}
+                activeSeverityFilter={severityFilter}
+                onSelectSeverity={handleToggleSeverityFilter}
+              />
+            </motion.aside>
+          )}
 
-        {/* 3. Toolbar: Source Filter, View Mode, Export, Aggregate Mode */}
-        <motion.div variants={itemVariants}>
-          <BoardToolbar
-            sourceFilter={board.sourceFilter}
-            isAggregateMode={board.isAggregateMode}
-            selectedCount={board.selectedDeficiencies.length}
-            isExportingExcel={board.isExportingExcel}
-            canExport={board.filteredDeficiencies.length > 0}
-            viewMode={viewMode}
-            onViewModeChange={setViewMode}
-            onSourceFilter={board.setSourceFilter}
-            onExport={() => void board.handleExportExcel()}
-            onEnterAggregateMode={() => board.setAggregateMode(true)}
-            onCancelAggregateMode={board.cancelAggregateMode}
-            onEvaluateGroup={board.handleStartAggregate}
-          />
-        </motion.div>
+          <div className="flex-1 min-w-0 w-full space-y-4">
+            {/* 3. Toolbar: Sidebar Toggle + Source Filter, View Mode, Export, Aggregate Mode */}
+            <motion.div variants={itemVariants} className="flex items-start gap-2 min-w-0">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={() => setIsMatrixOpen((prev) => !prev)}
+                aria-expanded={isMatrixOpen}
+                aria-label={
+                  isMatrixOpen
+                    ? t('deficiency:matrixCards.hideSummary', { defaultValue: 'Hide Severity Summary' })
+                    : t('deficiency:matrixCards.showSummary', { defaultValue: 'Show Severity Summary' })
+                }
+                className="h-9 w-9 shrink-0 bg-card border-border text-muted-foreground hover:text-foreground"
+              >
+                {isMatrixOpen ? <PanelLeftClose className="h-4 w-4" /> : <PanelLeftOpen className="h-4 w-4" />}
+              </Button>
+              <div className="flex-1 min-w-0">
+                <BoardToolbar
+                  sourceFilter={board.sourceFilter}
+                  isAggregateMode={board.isAggregateMode}
+                  selectedCount={board.selectedDeficiencies.length}
+                  isExportingExcel={board.isExportingExcel}
+                  canExport={board.filteredDeficiencies.length > 0}
+                  viewMode={viewMode}
+                  onViewModeChange={setViewMode}
+                  onSourceFilter={board.setSourceFilter}
+                  onExport={() => void board.handleExportExcel()}
+                  onEnterAggregateMode={() => board.setAggregateMode(true)}
+                  onCancelAggregateMode={board.cancelAggregateMode}
+                  onEvaluateGroup={board.handleStartAggregate}
+                />
+              </div>
+            </motion.div>
 
-        {/* 4. Main Content: Kanban Board or CAP Tracking Table */}
-        {viewMode === 'kanban' ? (
-          <BoardKanban
-            sensors={board.sensors}
-            isLoading={board.isLoading}
-            filteredDeficiencies={displayedDeficiencies}
-            actionPlans={board.actionPlans}
-            userRole={board.userRole}
-            isAggregateMode={board.isAggregateMode}
-            selectedIds={board.selectedDeficiencies}
-            mobileStatus={board.mobileStatus}
-            dragPlan={board.dragPlan}
-            dragDeficiency={board.dragDeficiency}
-            onDragStart={board.handleDragStart}
-            onDragEnd={board.handleDragEnd}
-            onAssess={board.handleAssess}
-            onEditPlan={board.handleEditPlan}
-            onStatusChange={board.handleStatusChange}
-            onToggleSelect={board.handleToggleSelect}
-            onMobileStatus={board.setMobileStatus}
-          />
-        ) : (
-          <CAPTrackingTable
-            deficiencies={displayedDeficiencies}
-            actionPlans={board.actionPlans}
-            onAssess={board.handleAssess}
-            onEditPlan={board.handleEditPlan}
-            onStatusChange={board.handleStatusChange}
-            role={board.userRole}
-          />
-        )}
+            {/* 4. Main Content: Kanban Board or CAP Tracking Table */}
+            {viewMode === 'kanban' ? (
+              <BoardKanban
+                sensors={board.sensors}
+                isLoading={board.isLoading}
+                filteredDeficiencies={displayedDeficiencies}
+                actionPlans={board.actionPlans}
+                userRole={board.userRole}
+                isAggregateMode={board.isAggregateMode}
+                selectedIds={board.selectedDeficiencies}
+                mobileStatus={board.mobileStatus}
+                dragPlan={board.dragPlan}
+                dragDeficiency={board.dragDeficiency}
+                onDragStart={board.handleDragStart}
+                onDragEnd={board.handleDragEnd}
+                onAssess={board.handleAssess}
+                onEditPlan={board.handleEditPlan}
+                onStatusChange={board.handleStatusChange}
+                onToggleSelect={board.handleToggleSelect}
+                onMobileStatus={board.setMobileStatus}
+              />
+            ) : (
+              <CAPTrackingTable
+                deficiencies={displayedDeficiencies}
+                actionPlans={board.actionPlans}
+                onAssess={board.handleAssess}
+                onEditPlan={board.handleEditPlan}
+                onStatusChange={board.handleStatusChange}
+                role={board.userRole}
+              />
+            )}
+          </div>
+        </div>
       </motion.div>
 
       <DoDWorksheetDialog
