@@ -7,7 +7,8 @@ import { Badge } from '@/components/ui/badge';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { 
   Calculator, Settings2, Info, AlertTriangle, 
-  Layers, Percent, X, CheckCircle2, AlertCircle, FileText, ShieldAlert
+  Layers, Percent, X, CheckCircle2, AlertCircle, FileText, ShieldAlert,
+  Target, TrendingUp
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { formatIDR } from '@/components/reports/dod/dod-format';
@@ -19,6 +20,8 @@ import { cn } from '@/lib/utils';
 interface MaterialityParamsCardProps {
   simState: MaterialitySimulation;
   setSimState: React.Dispatch<React.SetStateAction<MaterialitySimulation>>;
+  omValue?: number;
+  pmValue?: number;
   multiplier: number;
   benchmarkValue: number;
   isLocked: boolean;
@@ -37,6 +40,8 @@ interface MaterialityParamsCardProps {
 export function MaterialityParamsCard({
   simState,
   setSimState,
+  omValue = 0,
+  pmValue = 0,
   multiplier,
   benchmarkValue,
   isLocked,
@@ -131,6 +136,43 @@ export function MaterialityParamsCard({
 
       <CardContent className="p-3.5 flex flex-col gap-3 flex-grow min-h-0 justify-between">
         <div className="flex flex-col gap-2.5 w-full">
+          {/* Compact Materiality Summary Cards */}
+          <div className="flex flex-col gap-2">
+            <div className="relative group overflow-hidden bg-mancity-pattern rounded-lg p-2.5 text-primary-foreground shadow-sm">
+              <p className="text-xs font-bold uppercase tracking-widest text-primary-foreground/75 mb-0.5 flex items-center gap-1">
+                <Target className="h-3 w-3 text-primary-foreground/70 shrink-0" /> {t('params.omValue')} (OM)
+              </p>
+              <div className="flex items-baseline gap-1.5 flex-wrap">
+                <span className="text-base font-display font-bold tracking-tight break-all">{formatIDR(omValue)}</span>
+                <Badge variant="outline" className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground text-xs font-mono py-0 px-1">
+                  {simState.omPercentage}%
+                </Badge>
+              </div>
+            </div>
+
+            <div className="bg-slate-50/80 border border-slate-200 rounded-lg p-2.5">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-0.5 flex items-center gap-1">
+                <TrendingUp className="h-3 w-3 text-blue-500 shrink-0" /> {t('params.pmValue')} (PM)
+              </p>
+              <div className="flex items-baseline gap-1.5 flex-wrap">
+                <span className="text-base font-display font-bold tracking-tight text-slate-900 break-all">{formatIDR(pmValue)}</span>
+                <Badge variant="outline" className="bg-blue-50 border-blue-100 text-blue-700 text-xs font-mono py-0 px-1">
+                  -{simState.haircutPercentage}% HC
+                </Badge>
+              </div>
+            </div>
+
+            <div className="bg-slate-50/80 border border-slate-200 rounded-lg p-2.5">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-0.5 flex items-center gap-1">
+                <ShieldAlert className="h-3 w-3 text-rose-500 shrink-0" /> {t('params.locations')}
+              </p>
+              <div className="flex items-baseline gap-1.5 flex-wrap">
+                <span className="text-base font-display font-bold tracking-tight text-slate-900">{simState.locationCount || 1} {t('editor.unitSuffix')}</span>
+                <span className="text-xs font-bold text-rose-600 uppercase tracking-tighter">{t('editor.multiplierApplied')}</span>
+              </div>
+            </div>
+          </div>
+
           {/* Significant Locations */}
           <div className="space-y-1">
             <div className="flex items-center justify-between gap-2">
