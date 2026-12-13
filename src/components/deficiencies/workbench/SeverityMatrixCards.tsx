@@ -11,6 +11,7 @@ interface SeverityMatrixCardsProps {
   remediationInProgressCount: number;
   activeSeverityFilter?: string;
   onSelectSeverity?: (severity: string) => void;
+  layout?: 'grid' | 'sidebar';
 }
 
 export function SeverityMatrixCards({
@@ -21,11 +22,18 @@ export function SeverityMatrixCards({
   remediationInProgressCount,
   activeSeverityFilter,
   onSelectSeverity,
+  layout = 'grid',
 }: SeverityMatrixCardsProps) {
   const { t } = useTranslation('deficiency');
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
+    <div
+      className={
+        layout === 'sidebar'
+          ? 'flex flex-col gap-2.5'
+          : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5'
+      }
+    >
       {/* 1. Material Weakness (MW) */}
       <div 
         onClick={() => onSelectSeverity?.('Material Weakness')}

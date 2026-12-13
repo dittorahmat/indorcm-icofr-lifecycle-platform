@@ -21,10 +21,10 @@ export function DeficiencyHeaderBanner({
 
   return (
     <div className={SOVEREIGN_CARD_CONTAINER}>
-      <div className="relative z-10 flex flex-col gap-4">
+      <div className="relative z-10 flex flex-col gap-3">
         {/* Top meta tags */}
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-          <div className="flex flex-col gap-2 max-w-3xl min-w-0">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div className="flex flex-col gap-1.5 max-w-3xl min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-bold uppercase bg-destructive text-destructive-foreground tracking-wide">
                 <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -42,7 +42,7 @@ export function DeficiencyHeaderBanner({
               </span>
             </div>
 
-            <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-foreground tracking-tight leading-snug">
+            <h1 className="font-display text-lg sm:text-xl font-bold text-foreground tracking-tight leading-snug">
               {t('banner.title', { defaultValue: 'Manajemen Temuan & Remediasi Defisiensi Pengendalian' })}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground font-normal leading-relaxed">
