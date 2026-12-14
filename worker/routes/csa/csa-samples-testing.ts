@@ -98,7 +98,7 @@ csaSamplesTestingRoute.get('/tod-evaluations', async (c) => {
   return ok(c, { items });
 });
 
-csaSamplesTestingRoute.post('/tod-evaluations', rbac(['Line 2', 'Admin']), async (c) => {
+csaSamplesTestingRoute.post('/tod-evaluations', rbac(['Line 2', 'Line 3', 'Admin']), async (c) => {
   const db = getDb(c.env.DATABASE_URL);
   const orgId = c.get('organizationId');
   const userId = c.get('userId');
@@ -182,7 +182,7 @@ csaSamplesTestingRoute.get('/tests', async (c) => {
   return ok(c, { items });
 });
 
-csaSamplesTestingRoute.post('/tests', rbac(['Line 1', 'Admin']), async (c) => {
+csaSamplesTestingRoute.post('/tests', rbac(['Line 1', 'Line 3', 'Admin']), async (c) => {
   const db = getDb(c.env.DATABASE_URL);
   const orgId = c.get('organizationId');
   const userId = c.get('userId');
@@ -228,7 +228,7 @@ csaSamplesTestingRoute.get('/csa/testing-records', async (c) => {
   return ok(c, { items });
 });
 
-csaSamplesTestingRoute.post('/csa/testing-records', rbac(['Line 1', 'Admin']), async (c) => {
+csaSamplesTestingRoute.post('/csa/testing-records', rbac(['Line 1', 'Line 3', 'Admin']), async (c) => {
   const db = getDb(c.env.DATABASE_URL);
   const orgId = c.get('organizationId');
   const userId = c.get('userId');

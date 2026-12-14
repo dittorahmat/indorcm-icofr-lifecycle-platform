@@ -2,6 +2,7 @@
   "users": {
     "roles": {
       "cfo": "CFO",
+      "ceo": "CEO",
       "commissioner": "Komisaris",
       "admin": "Admin",
       "externalAuditor": "Auditor Eksternal"

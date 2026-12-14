@@ -239,7 +239,7 @@ remediation.get('/aggregatedeficiencies', async (c) => {
   return ok(c, { items });
 });
 
-remediation.post('/aggregatedeficiencies', rbac(['Line 1', 'Line 2', 'Admin']), async (c) => {
+remediation.post('/aggregatedeficiencies', rbac(['Line 1', 'Line 2', 'Line 3', 'Admin']), async (c) => {
   const db = getDb(c.env.DATABASE_URL);
   const orgId = c.get('organizationId');
   const userId = c.get('userId');
@@ -266,7 +266,7 @@ remediation.post('/aggregatedeficiencies', rbac(['Line 1', 'Line 2', 'Admin']), 
   return ok(c, newAgg);
 });
 
-remediation.put('/deficiencies/:id', rbac(['Line 1', 'Line 2', 'Admin']), async (c) => {
+remediation.put('/deficiencies/:id', rbac(['Line 1', 'Line 2', 'Line 3', 'Admin']), async (c) => {
   const db = getDb(c.env.DATABASE_URL);
   const id = c.req.param('id');
   const orgId = c.get('organizationId');
