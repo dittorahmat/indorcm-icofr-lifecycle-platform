@@ -172,8 +172,11 @@ describe('csa mutating routes carry an rbac guard (#97)', () => {
   });
 
   it('refuses oversight roles on every mutating route', async () => {
+    const line3Allowed = new Set(['POST /tod-evaluations', 'POST /tests', 'POST /csa/testing-records']);
     for (const role of OVERSIGHT_ROLES) {
-      expect(await reachableBy(csa, role), role).toEqual([]);
+      const reached = await reachableBy(csa, role);
+      const unexpected = role === 'Line 3' ? reached.filter((r) => !line3Allowed.has(r.route)) : reached;
+      expect(unexpected, role).toEqual([]);
     }
   });
 });

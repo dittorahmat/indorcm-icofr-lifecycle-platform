@@ -9,7 +9,7 @@ import { strictT, validateI18nKey } from '@/test/mock-i18n';
  * Vetted literal tables (never recomputed from the option module). `expectTypeOf`
  * pins them to the canonical unions, so a union change fails `tsc` here.
  */
-const ALL_ROLES = ['Line 1', 'Line 2', 'Line 3', 'Admin', 'External Auditor', 'Commissioner', 'CFO'] as const;
+const ALL_ROLES = ['Line 1', 'Line 2', 'Line 3', 'Admin', 'External Auditor', 'Commissioner', 'CFO', 'CEO'] as const;
 const ALL_LEVELS = ['Staff', 'Manager', 'Head', 'Director'] as const;
 
 const readSource = (relative: string): string =>

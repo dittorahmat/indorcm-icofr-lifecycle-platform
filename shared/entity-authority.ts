@@ -30,6 +30,9 @@ export type Capability =
   | 'workflow:bypass-sod'
   | 'deficiency:edit-any-plan'
   | 'deficiency:create-plan'
+  | 'deficiency:manage-dod'
+  | 'testing:evaluate'
+  | 'reports:sign-off'
   | 'admin:manage-users';
 
 /**
@@ -49,7 +52,7 @@ export const CAPABILITY_ROLES: Record<Capability, readonly UserRole[]> = {
   /** Department scoping does not apply to these roles. */
   'scoping:accept-ownership-any-department': ['Admin'],
   /** Line 1 is scoped to its own department; every other role sees the consolidated view. */
-  'scoping:view-all-departments': ['Line 2', 'Line 3', 'Admin', 'External Auditor', 'Commissioner', 'CFO'],
+  'scoping:view-all-departments': ['Line 2', 'Line 3', 'Admin', 'External Auditor', 'Commissioner', 'CFO', 'CEO'],
   /** CSA execution is operational work; Line 2 validates rather than executes. */
   'csa:execute-assessment': ['Line 1', 'Admin'],
   'knowledge:manage-documents': ['Line 2', 'Admin'],
@@ -59,6 +62,9 @@ export const CAPABILITY_ROLES: Record<Capability, readonly UserRole[]> = {
   'workflow:bypass-sod': ['Admin'],
   'deficiency:edit-any-plan': ['Admin'],
   'deficiency:create-plan': ['Line 1', 'Admin'],
+  'deficiency:manage-dod': ['Line 1', 'Line 2', 'Line 3', 'Admin'],
+  'testing:evaluate': ['Line 1', 'Line 2', 'Line 3', 'Admin'],
+  'reports:sign-off': ['CFO', 'CEO', 'Commissioner', 'Admin'],
   'admin:manage-users': ['Admin'],
 };
 

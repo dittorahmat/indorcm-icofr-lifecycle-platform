@@ -18,6 +18,7 @@ const EXPECTED: Record<Capability, readonly UserRole[]> = {
   'scoping:accept-ownership-any-department': ['Admin'],
   'scoping:view-all-departments': [
     'Admin',
+    'CEO',
     'CFO',
     'Commissioner',
     'External Auditor',
@@ -31,6 +32,9 @@ const EXPECTED: Record<Capability, readonly UserRole[]> = {
   'workflow:bypass-sod': ['Admin'],
   'deficiency:edit-any-plan': ['Admin'],
   'deficiency:create-plan': ['Admin', 'Line 1'],
+  'deficiency:manage-dod': ['Admin', 'Line 1', 'Line 2', 'Line 3'],
+  'testing:evaluate': ['Admin', 'Line 1', 'Line 2', 'Line 3'],
+  'reports:sign-off': ['Admin', 'CEO', 'CFO', 'Commissioner'],
   'admin:manage-users': ['Admin'],
 };
 
@@ -70,8 +74,10 @@ describe('entity-authority', () => {
     const writeCapabilities = (Object.keys(EXPECTED) as Capability[]).filter(
       (capability) => capability !== 'scoping:view-all-departments',
     );
+    const line3Sk5Allowed = new Set<Capability>(['deficiency:manage-dod', 'testing:evaluate']);
     for (const oversight of ['Line 3', 'External Auditor'] as const) {
       for (const capability of writeCapabilities) {
+        if (oversight === 'Line 3' && line3Sk5Allowed.has(capability)) continue;
         expect(can(oversight, capability), `${oversight} must not hold ${capability}`).toBe(false);
       }
     }

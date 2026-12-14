@@ -22,6 +22,7 @@ export type UserLabelKey =
   | 'auth:lines.l2.title'
   | 'auth:lines.l3.title'
   | 'admin:users.roles.cfo'
+  | 'admin:users.roles.ceo'
   | 'admin:users.roles.commissioner'
   | 'admin:users.roles.admin'
   | 'admin:users.roles.externalAuditor'
@@ -48,6 +49,7 @@ export const USER_ROLE_LABELS = {
   'Line 2': { labelKey: 'auth:lines.l2.title', fallback: 'Line 2' },
   'Line 3': { labelKey: 'auth:lines.l3.title', fallback: 'Line 3' },
   CFO: { labelKey: 'admin:users.roles.cfo', fallback: 'CFO' },
+  CEO: { labelKey: 'admin:users.roles.ceo', fallback: 'CEO' },
   Commissioner: { labelKey: 'admin:users.roles.commissioner', fallback: 'Commissioner' },
   Admin: { labelKey: 'admin:users.roles.admin', fallback: 'Admin' },
   'External Auditor': { labelKey: 'admin:users.roles.externalAuditor', fallback: 'External Auditor' },

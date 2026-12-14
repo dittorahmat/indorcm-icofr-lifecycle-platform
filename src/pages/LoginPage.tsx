@@ -167,6 +167,7 @@ export function LoginPage() {
                   <p className="font-bold text-slate-500 mb-0.5 border-t pt-1">{t('demo.coreAccess')}</p>
                   <p>line2@bumn.go.id {t('demo.roles.l2')}</p>
                   <p>cfo@bumn.go.id {t('demo.roles.cfo')}</p>
+                  <p>ceo@bumn.go.id {t('demo.roles.ceo')}</p>
                   <p>komisaris@bumn.go.id {t('demo.roles.commissioner')}</p>
                   <p>admin@bumn.go.id {t('demo.roles.admin')}</p>
                 </div>

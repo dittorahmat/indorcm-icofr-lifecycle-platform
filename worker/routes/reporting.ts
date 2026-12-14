@@ -42,7 +42,7 @@ reporting.get('/reports/summary', async (c) => {
 
 // The digital sign-off locks the Asesmen Manajemen, so it carries the same
 // authority the SCOPING approve/reject gates do.
-reporting.post('/reports/sign-off', rbac(['CFO', 'Commissioner', 'Admin']), async (c) => {
+reporting.post('/reports/sign-off', rbac(['CFO', 'CEO', 'Commissioner', 'Admin']), async (c) => {
   const db = getDb(c.env.DATABASE_URL);
   const orgId = c.get('organizationId');
   const userId = c.get('userId');
