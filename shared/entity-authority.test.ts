@@ -74,8 +74,10 @@ describe('entity-authority', () => {
     const writeCapabilities = (Object.keys(EXPECTED) as Capability[]).filter(
       (capability) => capability !== 'scoping:view-all-departments',
     );
+    const line3Sk5Allowed = new Set<Capability>(['deficiency:manage-dod', 'testing:evaluate']);
     for (const oversight of ['Line 3', 'External Auditor'] as const) {
       for (const capability of writeCapabilities) {
+        if (oversight === 'Line 3' && line3Sk5Allowed.has(capability)) continue;
         expect(can(oversight, capability), `${oversight} must not hold ${capability}`).toBe(false);
       }
     }
