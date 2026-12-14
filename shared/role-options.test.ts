@@ -12,7 +12,7 @@ import type { UserLevel, UserRole } from './types/common';
  * `expectTypeOf` pins them to `UserRole` / `UserLevel`, so a union change
  * fails `tsc` here before the runtime assertions can pass vacuously.
  */
-const ALL_ROLES = ['Line 1', 'Line 2', 'Line 3', 'Admin', 'External Auditor', 'Commissioner', 'CFO'] as const;
+const ALL_ROLES = ['Line 1', 'Line 2', 'Line 3', 'Admin', 'External Auditor', 'Commissioner', 'CFO', 'CEO'] as const;
 const ALL_LEVELS = ['Staff', 'Manager', 'Head', 'Director'] as const;
 
 describe('role-options — the single runtime source for role/level options', () => {
