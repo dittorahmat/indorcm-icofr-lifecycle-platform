@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import { registerBackendExtensions } from './extensions';
+import { createAuthRateLimiter } from './middleware/auth-rate-limit';
 import { userRoutes } from './user-routes';
 import notifications from './routes/notifications';
 import license from './routes/license';
@@ -126,26 +127,8 @@ export const createApp = () => {
     credentials: true
   }));
 
-  // Rate limiting for auth endpoints (brute force protection)
-  const authAttempts = new Map<string, { count: number; resetTime: number }>();
-  app.use('/api/auth/sign-in/*', async (c, next) => {
-    // In production or test, rely on cf-connecting-ip or fallback to remote address; do not trust arbitrary client headers
-    const ip = c.req.header('cf-connecting-ip') || 'unknown';
-    const now = Date.now();
-    const windowMs = 15 * 60 * 1000;
-    const maxAttempts = 5;
-
-    const record = authAttempts.get(ip);
-    if (record && now < record.resetTime) {
-      if (record.count >= maxAttempts) {
-        return c.json({ success: false, error: 'TOO_MANY_ATTEMPTS', message: 'Terlalu banyak percobaan login. Silakan coba lagi setelah 15 menit.' }, 429);
-      }
-      record.count++;
-    } else {
-      authAttempts.set(ip, { count: 1, resetTime: now + windowMs });
-    }
-    await next();
-  });
+  // Rate limiting for auth endpoints (brute force protection, keyed by IP + email, failed attempts only)
+  app.use('/api/auth/sign-in/*', createAuthRateLimiter());
 
   // License Guard Middleware
   app.use('/api/*', async (c, next) => {

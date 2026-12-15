@@ -17,7 +17,7 @@ Setiap penambahan komponen, modifikasi UI, fitur, atau perbaikan bug **WAJIB** m
 2. **Sinkronisasi Skema Database (`worker/db/schema.ts`):** Satu-satunya sumber DDL adalah `drizzle/*.sql` versioned (`docs/adr/0009-schema-sync-push-and-fresh-db-bootstrap.md`). `drizzle-kit push` hanya untuk bootstrap DB kosong. Jalankan `npm run db:extensions` lalu `npm run db:check`.
 3. **Lokalisasi Penuh (i18n):** Dilarang teks hardcoded; gunakan `useTranslation` & `src/i18n/locales/**`. Jalankan `npm run check:i18n -- <file-tersentuh...>`. Kunci dinamis wajib dikunci unit test (`en` & `id`).
 4. **Batas LOC (`scripts/check-loc.mjs`):** Soft limit **400 LOC**, hard limit **600 LOC** (beku total sampai dipecah `<400 LOC`), file baru maks **350 LOC**. Jalankan `npm run check:loc -- <file-tersentuh...>` sebelum `type-check`.
-5. **Integritas Tipe:** Jalankan `npm run type-check` (dan `npm run type-check:scripts` jika menyentuh `scripts/**`).
+5. **Integritas Tipe:** Jalankan `npm run type-check:worker` saat iterasi `worker/`-only, dan `npm run type-check` penuh sebelum commit (plus `npm run type-check:scripts` jika menyentuh `scripts/**`).
 6. **Standar Kode (Lint):** `npx eslint <file-tersentuh...>` saat iterasi; `npm run lint` penuh sebelum commit.
 7. **Kompilasi (Build):** `npm run build` (atau `npm run build:app` di sandbox tanpa akses DB).
 8. **Pengujian Otomatis (Test):** `npx vitest run <path>` saat iterasi; `npm test` penuh sebelum commit. Wajib locking test untuk setiap fitur/spec/komponen baru.
@@ -33,7 +33,7 @@ Setiap penambahan komponen, modifikasi UI, fitur, atau perbaikan bug **WAJIB** m
 - **Workflow & Data Loss:** `WorkflowPanel` tidak boleh memblokir aksi dengan "Unsaved Changes" jika `beforeAction` sudah menangani persistensi/validasi. Gunakan `useUnsavedChanges` pada form/editor.
 - **Dependency Lockfiles:** Sinkronkan `package-lock.json` dan `bun.lock` setiap perubahan dependency (`bun install --frozen-lockfile` di Cloudflare).
 - **Regulatory Exports:** Dilarang `window.print()` (`check:no-window-print`); PDF via `src/lib/pdf/regulatory-pdf-builder.ts` (`docs/agents/regulatory-pdf.md`); Excel via `src/lib/rcm-excel-export.ts` (`docs/agents/regulatory-excel.md`).
-- **Testing Discipline:** Gunakan fixture terpusat `src/test/fixtures/*` (dilarang `as unknown as Type`). Dilarang tautological assertion; dual-render mobile/desktop di jsdom wajib pakai `getAllByText` & `closest()`.
+- **Testing Discipline:** Gunakan fixture terpusat `src/test/fixtures/*` (dilarang `as unknown as Type`). Dilarang tautological assertion; dual-render mobile/desktop di jsdom wajib pakai `getAllByText` & `closest()`. Perubahan `worker/app.ts` atau `worker/middleware/*` wajib disertai locking test (`npx vitest run worker/`).
 - **BPM Traceability:** Routing & edge options tunggal di `bridgeEdgeOptions` & `src/utils/bpm-constants.ts` (`docs/agents/bpm-routing.md`); komponen node `EightConnectionHandles` wajib kelas `group` dan menerima `isLocked={data.isLocked} selected={selected}`. Setiap `BpmNodeType` baru wajib ditambahkan ke `shared/bpm-node-types.test.ts`, membaca dimensi dari `BPM_NODE_REGISTRY`, dan memiliki component test. Ketertelusuran BPM↔RCM pakai FK `bpm_node_rcms` & `step-ref-utils.ts` (dilarang `LIKE '%...'`).
 
 ## Agent Skills & Pointers
