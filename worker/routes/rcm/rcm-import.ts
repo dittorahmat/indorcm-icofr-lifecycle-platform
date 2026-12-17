@@ -43,6 +43,7 @@ interface ImportRowPayload {
   cosoPrinciples?: number[];
   itgcDomain?: string;
   targetBpmNodeId?: string;
+  targetDiagramId?: string;
 }
 
 interface ImportRequestBody {
@@ -331,14 +332,15 @@ rcmImportRoute.post('/rcm/import', rbac(['Line 1', 'Line 2', 'Admin']), async (c
             }
 
             // If a target diagram and node ID are provided, link to BPM if not already linked
-            if (diagramId && row.targetBpmNodeId) {
+            const effectiveDiagramId = row.targetDiagramId || diagramId;
+            if (effectiveDiagramId && row.targetBpmNodeId) {
               const existingNodeLink = await tx
                 .select({ id: schema.bpmNodeRcms.id })
                 .from(schema.bpmNodeRcms)
                 .where(
                   and(
                     eq(schema.bpmNodeRcms.organizationId, orgId),
-                    eq(schema.bpmNodeRcms.diagramId, diagramId),
+                    eq(schema.bpmNodeRcms.diagramId, effectiveDiagramId),
                     eq(schema.bpmNodeRcms.nodeId, row.targetBpmNodeId),
                     eq(schema.bpmNodeRcms.rcmId, riskId)
                   )
@@ -349,7 +351,7 @@ rcmImportRoute.post('/rcm/import', rbac(['Line 1', 'Line 2', 'Admin']), async (c
                 await tx.insert(schema.bpmNodeRcms).values({
                   id: generateId(),
                   organizationId: orgId,
-                  diagramId: diagramId,
+                  diagramId: effectiveDiagramId,
                   nodeId: row.targetBpmNodeId,
                   rcmId: riskId,
                 });

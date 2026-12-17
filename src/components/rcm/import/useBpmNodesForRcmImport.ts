@@ -42,6 +42,7 @@ export function useBpmNodesForRcmImport(workingYear: string, enabled: boolean): 
           fsliName: diag.fsliName,
           noGL: diag.noGL,
           processName: diag.name,
+          diagramId: diag.id,
         });
       }
     }

@@ -35,6 +35,7 @@ export interface RCMImportParsedRow {
   cosoPrinciples?: number[];
   itgcDomain?: string;
   targetBpmNodeId?: string;
+  targetDiagramId?: string;
   matchStatus?: 'matched' | 'suggested' | 'unmatched';
   isValid?: boolean;
   validationErrors?: string[];
@@ -48,6 +49,7 @@ export interface BPMNodeOption {
   fsliName?: string;
   noGL?: string;
   processName?: string;
+  diagramId?: string;
 }
 
 export interface RCMImportWizardModalProps {

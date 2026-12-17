@@ -90,6 +90,7 @@ export function reconcileRcmWithBpmNodes(
               ...row,
               matchStatus: 'suggested',
               targetBpmNodeId: exactMatch.id,
+              targetDiagramId: exactMatch.diagramId,
             };
           }
         }
@@ -98,6 +99,7 @@ export function reconcileRcmWithBpmNodes(
           ...row,
           matchStatus: 'matched',
           targetBpmNodeId: exactMatch.id,
+          targetDiagramId: exactMatch.diagramId,
         };
       }
     }
@@ -112,6 +114,7 @@ export function reconcileRcmWithBpmNodes(
 
     let bestScore = 0;
     let candidateNodeId: string | undefined;
+    let candidateDiagramId: string | undefined;
 
     for (const node of candidateNodes) {
       const nodeTokens = node.label
@@ -132,6 +135,7 @@ export function reconcileRcmWithBpmNodes(
       if (score > bestScore) {
         bestScore = score;
         candidateNodeId = node.id;
+        candidateDiagramId = node.diagramId;
       }
     }
 
@@ -140,6 +144,7 @@ export function reconcileRcmWithBpmNodes(
         ...row,
         matchStatus: bestScore >= RCM_MATCH_AUTO_THRESHOLD ? 'matched' : 'suggested',
         targetBpmNodeId: candidateNodeId,
+        targetDiagramId: candidateDiagramId,
       };
     }
 
