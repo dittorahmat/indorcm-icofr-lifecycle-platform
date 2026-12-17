@@ -6,6 +6,7 @@ import {
   NodeTooltip 
 } from './BaseNodeComponents';
 import { getNodeStyles } from './node-style-utils';
+import { NodeRiskControlBadge } from './NodeRiskControlBadge';
 
 export const ManualInputNode = ({ data, selected, type }: NodeProps) => {
   const { style, fontClass } = getNodeStyles(data, 160);
@@ -47,6 +48,7 @@ export const AutomatedActivityNode = ({ data, selected, type }: NodeProps) => {
           <Database className="h-2.5 w-2.5" /> SYSTEM
         </div>
         <div className={cn("font-semibold text-blue-900 leading-tight mb-2 whitespace-pre-wrap break-words", fontClass)}>{data.label}</div>
+        <NodeRiskControlBadge data={data} />
         <div className="absolute bottom-1 left-2 right-1 h-0.5 bg-blue-800/30 rounded-full" />
         {data.isLocked && (
           <div className="absolute -top-2.5 -right-2.5 bg-amber-50 border border-amber-200 text-amber-600 rounded-full p-0.5 shadow-sm z-20">
