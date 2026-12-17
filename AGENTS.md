@@ -34,6 +34,8 @@ Setiap penambahan komponen, modifikasi UI, fitur, atau perbaikan bug **WAJIB** m
 - **Dependency Lockfiles:** Sinkronkan `package-lock.json` dan `bun.lock` setiap perubahan dependency (`bun install --frozen-lockfile` di Cloudflare).
 - **Regulatory Exports:** Dilarang `window.print()` (`check:no-window-print`); PDF via `src/lib/pdf/regulatory-pdf-builder.ts` (`docs/agents/regulatory-pdf.md`); Excel via `src/lib/rcm-excel-export.ts` (`docs/agents/regulatory-excel.md`).
 - **Testing Discipline:** Gunakan fixture terpusat `src/test/fixtures/*` (dilarang `as unknown as Type`). Dilarang tautological assertion; dual-render mobile/desktop di jsdom wajib pakai `getAllByText` & `closest()`. Perubahan `worker/app.ts` atau `worker/middleware/*` wajib disertai locking test (`npx vitest run worker/`).
+- **Edit & Spec Verification:** Setelah `edit_file` gagal atau sebelum menyatakan selesai, wajib verifikasi `git status` / `git diff` agar tidak ada bagian spec yang tertinggal tidak teraplikasi.
+- **Scoping Snapshot Query:** Saat mengecek FSLI/GL dari DB (`icofr.gl_rows`), selalu filter ke `gl_snapshots` aktif/terbaru untuk tahun target agar tidak mengambil data dari snapshot lama.
 - **BPM Traceability:** Routing & edge options tunggal di `bridgeEdgeOptions` & `src/utils/bpm-constants.ts` (`docs/agents/bpm-routing.md`); komponen node `EightConnectionHandles` wajib kelas `group` dan menerima `isLocked={data.isLocked} selected={selected}`. Setiap `BpmNodeType` baru wajib ditambahkan ke `shared/bpm-node-types.test.ts`, membaca dimensi dari `BPM_NODE_REGISTRY`, dan memiliki component test. Ketertelusuran BPM↔RCM pakai FK `bpm_node_rcms` & `step-ref-utils.ts` (dilarang `LIKE '%...'`).
 
 ## Agent Skills & Pointers

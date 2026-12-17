@@ -45,6 +45,9 @@ export interface BPMNodeOption {
   label: string;
   type: string;
   stepRef?: string;
+  fsliName?: string;
+  noGL?: string;
+  processName?: string;
 }
 
 export interface RCMImportWizardModalProps {

@@ -10,6 +10,32 @@ import type { BPMNodeOption, RCMImportParsedRow } from './rcm-import-types';
 export const RCM_MATCH_SUGGEST_THRESHOLD = 0.25;
 export const RCM_MATCH_AUTO_THRESHOLD = 0.6;
 
+function normalizeText(value?: string): string {
+  return (value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function filterNodesByRowContext(row: RCMImportParsedRow, bpmNodes: BPMNodeOption[]): BPMNodeOption[] {
+  const hasContext = bpmNodes.some((n) => n.fsliName || n.noGL || n.processName);
+  if (!hasContext) return bpmNodes;
+
+  const rowFsli = normalizeText(row.affectedFsliItem);
+  const rowProcess = normalizeText(row.processName);
+
+  const matched = bpmNodes.filter((node) => {
+    const nodeFsli = normalizeText(node.fsliName);
+    const nodeGl = normalizeText(node.noGL);
+    const nodeProcess = normalizeText(node.processName);
+
+    const fsliOk = !nodeFsli || !rowFsli || rowFsli.includes(nodeFsli);
+    const glOk = !nodeGl || !rowFsli || rowFsli.includes(nodeGl);
+    const processOk = !nodeProcess || !rowProcess || nodeProcess === rowProcess || nodeProcess.includes(rowProcess) || rowProcess.includes(nodeProcess);
+
+    return fsliOk && glOk && processOk;
+  });
+
+  return matched.length > 0 ? matched : [];
+}
+
 export function reconcileRcmWithBpmNodes(
   rows: RCMImportParsedRow[],
   bpmNodes: BPMNodeOption[]
@@ -23,10 +49,19 @@ export function reconcileRcmWithBpmNodes(
   }
 
   return rows.map((row) => {
+    const candidateNodes = filterNodesByRowContext(row, bpmNodes);
+    if (candidateNodes.length === 0) {
+      return {
+        ...row,
+        matchStatus: 'unmatched',
+        targetBpmNodeId: undefined,
+      };
+    }
+
     // 1. Direct Ref match (e.g., bpmNodeRef = '1.2' matches node with stepRef '1.2', label '1.2', or id '1.2')
     if (row.bpmNodeRef) {
       const cleanRef = row.bpmNodeRef.trim();
-      const exactMatch = bpmNodes.find(
+      const exactMatch = candidateNodes.find(
         (n) => matchesStepRef(n.stepRef, n.label, cleanRef) || n.id.toLowerCase() === cleanRef.toLowerCase()
       );
 
@@ -78,7 +113,7 @@ export function reconcileRcmWithBpmNodes(
     let bestScore = 0;
     let candidateNodeId: string | undefined;
 
-    for (const node of bpmNodes) {
+    for (const node of candidateNodes) {
       const nodeTokens = node.label
         .toLowerCase()
         .replace(/[^a-z0-9\s]/g, ' ')

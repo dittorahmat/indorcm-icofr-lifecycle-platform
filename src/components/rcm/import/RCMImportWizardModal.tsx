@@ -99,6 +99,7 @@ export function RCMImportWizardModal({
               bpmNodes={bpmNodes}
               onUpdateRowNodeLink={handleUpdateRowNodeLink}
               onAutoCreateNode={handleAutoCreateNode}
+              canCreateNode={Boolean(onAddBpmNode)}
             />
           )}
         </div>

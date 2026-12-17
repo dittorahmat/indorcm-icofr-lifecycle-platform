@@ -140,4 +140,43 @@ describe('reconcileRcmWithBpmNodes', () => {
     expect(result[0].matchStatus).toBe('suggested');
     expect(result[0].targetBpmNodeId).toBe('node-2');
   });
+
+  it('filters candidate BPM nodes by FSLI, GL, and processName when context metadata is present', () => {
+    const multiBpmNodes = [
+      {
+        id: 'n-bi-12',
+        label: 'Otorisasi & Settlement BI-RTGS',
+        type: 'activity',
+        stepRef: '1.2',
+        fsliName: 'Penempatan pada Bank Indonesia',
+        noGL: '10008-000324',
+        processName: 'Pengelolaan Giro & Penempatan Bank Indonesia',
+      },
+      {
+        id: 'n-at-12',
+        label: 'Penerimaan Aset & BAST',
+        type: 'activity',
+        stepRef: '1.2',
+        fsliName: 'Aset Tetap dan Inventaris',
+        noGL: '10020-000102',
+        processName: 'Pengadaan & Kapitalisasi Aset Tetap',
+      },
+    ];
+    const rows = [
+      {
+        id: 'row-at-1',
+        processName: 'Pengadaan & Kapitalisasi Aset Tetap',
+        subProcessName: 'Penerimaan Aset & BAST',
+        affectedFsliItem: 'Aset Tetap dan Inventaris (10020-000102)',
+        bpmNodeRef: '1.2',
+        bpmNodeName: 'Penerimaan Aset & BAST',
+        riskDescription: 'Penerimaan aset tetap dicatat tanpa BAST',
+        controlName: 'Verifikasi Fisik & Otorisasi BAST Aset Tetap',
+      },
+    ];
+
+    const result = reconcileRcmWithBpmNodes(rows, multiBpmNodes);
+    expect(result[0].matchStatus).toBe('matched');
+    expect(result[0].targetBpmNodeId).toBe('n-at-12');
+  });
 });

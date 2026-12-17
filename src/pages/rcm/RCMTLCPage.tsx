@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { RCMPageHeader } from '@/components/rcm/RCMPageHeader';
 import { RCMTable, RCMColumnGroup } from '@/components/rcm/RCMTable';
 import { RCMEditDialog } from '@/components/rcm/RCMEditDialog';
+import { useBpmNodesForRcmImport } from '@/components/rcm/import/useBpmNodesForRcmImport';
 import { RCMImportWizardModal } from '@/components/rcm/import/RCMImportWizardModal';
 import { RCM_NARRATIVE_WIDTHS } from '@/components/rcm/rcm-column-widths';
 import { buildBpmDeepLinkUrl, formatBpmStepLabel } from '@/utils/bpm-link';
@@ -81,6 +82,8 @@ export function RCMTLCPage({ embedded = false, filterBpmId, workingYearOverride,
     noGLFilter,
   });
 
+  const bpmNodesForYear = useBpmNodesForRcmImport(workingYear, isImportModalOpen);
+
   const items = matrixData?.items || [];
   const filteredItems = items.filter(item => 
     item.processName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -116,7 +119,8 @@ export function RCMTLCPage({ embedded = false, filterBpmId, workingYearOverride,
           render: (row) => {
             const displayName = row.parentProcessName || row.processName;
             const code = row.parentBpmCode || row.bpmCode;
-            return (
+          
+  return (
               <div className="flex flex-col gap-0.5 leading-snug">
                 <span className="font-semibold text-xs text-slate-900 line-clamp-2">
                   {displayName}
@@ -153,7 +157,8 @@ export function RCMTLCPage({ embedded = false, filterBpmId, workingYearOverride,
             }
             const displayLabel = formatBpmStepLabel(row.nodeId, 'BPM', 15);
             const targetUrl = buildBpmDeepLinkUrl(row.diagramId, row.nodeId);
-            return (
+          
+  return (
               <Link
                 to={targetUrl}
                 target="_blank"
@@ -336,6 +341,7 @@ export function RCMTLCPage({ embedded = false, filterBpmId, workingYearOverride,
         isOpen={isImportModalOpen}
         onClose={() => setIsImportModalOpen(false)}
         workingYear={workingYear}
+        bpmNodes={bpmNodesForYear}
         onSuccess={() => {
           refresh();
         }}
@@ -344,6 +350,7 @@ export function RCMTLCPage({ embedded = false, filterBpmId, workingYearOverride,
   );
 
   if (embedded) return content;
+
 
   return (
     <AppLayout container={false} noScroll className="bg-slate-100/30">

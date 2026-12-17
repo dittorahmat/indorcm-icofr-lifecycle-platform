@@ -12,6 +12,7 @@ interface RCMReconciliationStepProps {
   bpmNodes: BPMNodeOption[];
   onUpdateRowNodeLink: (rowId: string, targetNodeId?: string) => void;
   onAutoCreateNode: (rowId: string) => void;
+  canCreateNode?: boolean;
 }
 
 export function RCMReconciliationStep({
@@ -19,6 +20,7 @@ export function RCMReconciliationStep({
   bpmNodes,
   onUpdateRowNodeLink,
   onAutoCreateNode,
+  canCreateNode = true,
 }: RCMReconciliationStepProps) {
   const { t } = useTranslation(['rcm', 'common', 'bpm']);
 
@@ -105,9 +107,10 @@ export function RCMReconciliationStep({
                     <Button
                       variant="ghost"
                       size="sm"
+                      disabled={!canCreateNode}
                       onClick={() => onAutoCreateNode(row.id)}
-                      className="h-8 text-xs font-medium text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50"
-                      title="Buat Simpul Baru di Canvas"
+                      className="h-8 text-xs font-medium text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 disabled:opacity-40"
+                      title={canCreateNode ? 'Buat Simpul Baru di Canvas' : 'Buka BPM Canvas untuk membuat simpul baru'}
                     >
                       <PlusCircle className="h-3.5 w-3.5 mr-1" /> Buat Node
                     </Button>
