@@ -47,6 +47,8 @@
     --header-mancity: 208 85% 40%; /* Outlook Blue #0f6cbd */
     --header-mancity-foreground: 0 0% 100%; /* White */
     --header-mancity-border: 208 85% 32%; /* Deeper Outlook Blue Border */
+    --metric-surface: 199 39.8% 79.8%; /* Soft Sky Blue #b7d3e0 */
+    --metric-border: 199 32% 70%; /* Soft Sky Blue Border */
     --radius: 0.375rem;
 
     /* Layout Theme */
@@ -142,6 +144,8 @@
     --destructive: 0 75% 42%;
     --destructive-foreground: 0 0% 100%;
     --input: 211 45% 20%;
+    --metric-surface: 204 42% 20%; /* Dark Soft Blue */
+    --metric-border: 202 35% 32%; /* Dark Soft Blue Border */
     --sidebar-background: 210 100% 8%;
     --sidebar-foreground: 221 100% 97%;
     --sidebar-primary: 172 81% 74%;

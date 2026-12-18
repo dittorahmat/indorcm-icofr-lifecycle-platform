@@ -14,7 +14,7 @@
   - Dilarang gradien multi-stop ad-hoc pada markup komponen dan aksen border tebal sepihak (`border-l-4 border-l-*`, ditegakkan ESLint `ANTISLOP`).
   - Tombol aksi/navigasi penting wajib memakai `bg-primary text-primary-foreground` (dilarang `bg-primary` + `text-on-primary` pada tema terang).
 - **No Decorative Italic:** Dilarang `italic` pada data tabel audit, label regulasi, keterangan status, atau watermark audit.
-- **Design System Tokens:** Gunakan token Shadcn/Tailwind semantik (`--primary`, `--muted`, `--border`), dilarang hardcoded warna neon/gradien ungu-pink acak.
+- **Design System Tokens:** Gunakan token Shadcn/Tailwind semantik (`--primary`, `--muted`, `--border`), dilarang hardcoded warna neon/gradien ungu-pink acak. Saat menambah custom property baru di `src/index.css` dari kode hex (light `:root` & `.dark`), hitung HSL presisi (1 desimal agar tidak melenceng), pastikan tidak ada duplikasi nama token dalam blok yang sama, dan kunci kelas tokennya di component test terkait.
 - **Densitas UI (`npm run check:density`):** Patuhi [`docs/standards/ui-density.md`](./ui-density.md) dan selaraskan seluruh sub-komponen anak dalam satu paket perubahan.
 
 ## 2. Mobile-Responsive Checklist (320px → Desktop)

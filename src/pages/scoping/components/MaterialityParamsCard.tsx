@@ -347,7 +347,7 @@ function SummaryMetricItem({
   badgeClassName,
 }: SummaryMetricItemProps) {
   return (
-    <div className="bg-muted/40 border border-border rounded-lg p-2.5">
+    <div className="bg-[hsl(var(--metric-surface))] border border-[hsl(var(--metric-border))] rounded-lg p-2.5">
       <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-0.5 flex items-center gap-1">
         {icon} {label}
       </p>

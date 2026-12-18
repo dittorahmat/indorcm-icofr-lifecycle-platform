@@ -139,8 +139,12 @@ describe('MaterialityParamsCard Component', () => {
       />
     );
 
-    expect(screen.getByText(/params\.omValue \(OM\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/params\.pmValue \(PM\)/i)).toBeInTheDocument();
+    const omCard = screen.getByText(/params\.omValue \(OM\)/i).closest('div');
+    const pmCard = screen.getByText(/params\.pmValue \(PM\)/i).closest('div');
+    const locCard = screen.getByText(/editor\.multiplierApplied/i).closest('div')?.parentElement?.parentElement;
+    expect(omCard).toHaveClass('bg-[hsl(var(--metric-surface))]', 'border-[hsl(var(--metric-border))]');
+    expect(pmCard).toHaveClass('bg-[hsl(var(--metric-surface))]', 'border-[hsl(var(--metric-border))]');
+    expect(locCard).toHaveClass('bg-[hsl(var(--metric-surface))]', 'border-[hsl(var(--metric-border))]');
     expect(screen.getByText('5%')).toBeInTheDocument();
     expect(screen.getByText('-25% HC')).toBeInTheDocument();
   });
