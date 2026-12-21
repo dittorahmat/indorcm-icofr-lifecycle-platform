@@ -31,17 +31,17 @@ export function BpmEditorDialog({
       <DialogContent className="w-full sm:max-w-[98vw] h-[92dvh] sm:h-[95dvh] flex flex-col p-0 overflow-hidden border-none shadow-2xl rounded-lg">
         <DialogTitle className="sr-only">{t('editor.dialogTitle', { name: subProcess })}</DialogTitle>
         <DialogDescription className="sr-only">{t('editor.dialogDescription')}</DialogDescription>
-        <div className="bg-mancity-pattern p-4 sm:p-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 text-primary-foreground">
+        <div className="bg-mancity-pattern border-b border-[hsl(var(--header-mancity-border))] p-4 sm:p-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 text-[hsl(var(--header-mancity-foreground))]">
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-3 min-w-0 flex-wrap">
-              <div className="h-9 w-9 rounded-md bg-white/20 flex items-center justify-center text-primary-foreground border border-white/30 shrink-0">
+              <div className="h-9 w-9 rounded-md bg-white/30 flex items-center justify-center text-[hsl(var(--header-mancity-foreground))] border border-white/40 shrink-0">
                 <WorkflowIcon className="h-5 w-5" />
               </div>
-              <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-primary-foreground truncate">
+              <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[hsl(var(--header-mancity-foreground))] truncate">
                 {t('editor.dialogTitle', { name: subProcess })}
               </h2>
             </div>
-            <p className="text-primary-foreground/80 text-xs font-medium uppercase tracking-wider ml-0 sm:ml-[48px]">
+            <p className="text-[hsl(var(--header-mancity-foreground))]/80 text-xs font-medium uppercase tracking-wider ml-0 sm:ml-[48px]">
               {t('editor.dialogSubtitle')}
             </p>
           </div>
@@ -50,7 +50,7 @@ export function BpmEditorDialog({
             size="icon"
             onClick={onClose}
             aria-label={t('common:actions.close')}
-            className="text-primary-foreground/60 hover:text-primary-foreground hover:bg-white/10 rounded-md h-11 w-11 min-h-[44px] min-w-[44px] self-end sm:self-auto shrink-0"
+            className="text-[hsl(var(--header-mancity-foreground))]/70 hover:text-[hsl(var(--header-mancity-foreground))] hover:bg-white/20 rounded-md h-11 w-11 min-h-[44px] min-w-[44px] self-end sm:self-auto shrink-0"
           >
             <XIcon className="h-5 w-5" />
           </Button>
