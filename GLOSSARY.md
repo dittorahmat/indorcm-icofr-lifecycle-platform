@@ -124,6 +124,10 @@ _Avoid_: memilih field baris per-renderer di dalam cell/kartu
 `src/components/rcm/editor/hooks/bpm-diagram-projection.ts`: proyeksi murni sesi editor — `projectSignatures` (rantai fallback tanda tangan: tersimpan → riwayat workflow → penulis), `comparableDiagramNodes/Edges` (himpunan pembanding `isDirty`), dan `projectDiagramSavePayload` (body `PUT /bpm-diagrams/:id`). Himpunan pembanding `isDirty` adalah keputusan produk dan dikunci test, bukan efek samping refactor.
 _Avoid_: merakit ulang blok tanda tangan di dalam hook state
 
+### RCM Matrix Page (Modul Halaman Matriks RCM)
+`src/pages/rcm/RcmMatrixPage.tsx`: modul dalam satu pemilik shell halaman matriks RCM — lifecycle (`useRcmMatrixLifecycle`), pencarian berbasis field yang dideklarasikan descriptor tier, Client Paging Slice (reset saat search berubah), ekspor Excel, rollover, impor, dialog edit, dan branching embedded/`AppLayout`. Halaman tier hanya memasok **descriptor** (`src/pages/rcm/tlc-matrix-descriptor.tsx` untuk TLC): column groups, row adapter implisit item server, search fields, filename/signoff ekspor. `RCMTable` tidak lagi paginating internal bila `disablePagination` (pemilik pagination tunggal di modul ini).
+_Avoid_: shell halaman per-tier yang menyalin lifecycle/search/export; search kosong diam-diam (`searchTerm=""`) sebagai cara menonaktifkan pencarian
+
 ### Dashboard Draft (Cache-as-Truth)
 Draft layout dashboard yang **adalah** entry cache React Query `['user-preferences']` itu sendiri: setiap edit ditulis lewat `setQueryData`, dan PUT membaca ulang cache saat tembakan, sehingga body yang dikirim selalu layout yang sedang dilihat user. Kontras dengan mirror server-state (`useQuery` → `useState` + `useEffect`), di mana refetch bisa meninggalkan salinan basi yang menimpa nilai server yang lebih baru saat save berikutnya.
 _Avoid_: local state layout, mirror prefs

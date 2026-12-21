@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { DrizzleDb } from '../db';
 import { BPM_CODE_TAKEN, BPM_PROCESS_NOT_FOUND, BpmService } from './bpm-service';
+import * as diagramStore from './bpm/bpm-diagrams';
 
 /**
  * Typed drizzle stub with no `any` (mirrors worker/routes/__tests__/reporting.test.ts).
@@ -54,10 +55,14 @@ describe('BpmService stable error codes', () => {
 });
 
 describe('BpmService multi-step cascades are atomic', () => {
-  it('runs deleteDiagram inside exactly one transaction', async () => {
+  it('runs diagram cascade delete inside exactly one transaction', async () => {
     const stub = makeStubDb();
-    const service = new BpmService(stub.db);
-    await expect(service.deleteDiagram('org-1', 'diag-1')).resolves.toEqual({ success: true });
+    await expect(
+      diagramStore.withDiagramTx(stub.db, async (ctx) => {
+        await diagramStore.cascadeDeleteDiagram(ctx, 'org-1', 'diag-1');
+        return { success: true };
+      }),
+    ).resolves.toEqual({ success: true });
     expect(stub.transaction).toHaveBeenCalledTimes(1);
     expect(stub.remove).toHaveBeenCalledTimes(2);
   });

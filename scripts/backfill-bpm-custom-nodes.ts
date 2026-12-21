@@ -1,6 +1,6 @@
 import { getDb } from '../worker/db/index';
 import * as schema from '../worker/db/schema';
-import { BpmService } from '../worker/services/bpm-service';
+import * as diagramStore from '../worker/services/bpm/bpm-diagrams';
 import { eq } from 'drizzle-orm';
 
 async function backfillBpmNodes() {
@@ -13,7 +13,6 @@ async function backfillBpmNodes() {
     }
 
     const db = getDb(dbUrl);
-    const bpmService = new BpmService(db);
 
     try {
         // Ambil user pertama sebagai fallback untuk audit log (agar tidak melanggar foreign key constraint)
@@ -59,7 +58,7 @@ async function backfillBpmNodes() {
                 }
 
                 // Jalankan updateDiagram untuk mentrigger sinkronisasi ulang
-                await bpmService.updateDiagram(orgId, userId, diagram.id, body);
+                await diagramStore.withDiagramTx(db, (ctx) => diagramStore.updateDiagram(ctx, orgId, userId, diagram.id, body));
                 console.log(`✅ Berhasil sinkronisasi RCM untuk diagram: "${diagram.name}"`);
                 successCount++;
             } catch (err) {

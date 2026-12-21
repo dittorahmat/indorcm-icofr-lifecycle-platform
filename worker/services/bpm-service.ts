@@ -17,7 +17,7 @@ import {
   type ReorganizeAction,
 } from './bpm/bpm-process-hierarchy';
 import * as diagramStore from './bpm/bpm-diagrams';
-import type { DiagramContext, DiagramWriteBody } from './bpm/bpm-diagrams';
+import type { DiagramContext } from './bpm/bpm-diagrams';
 
 export { extractBaseId, makeGlSpecificId };
 
@@ -58,52 +58,9 @@ export class BpmService {
     });
   }
 
-  /**
-   * The diagram seam's live handles: `db` is the transaction handle while a
-   * cascade runs inside `inTransaction`, so the mutating delegates below keep
-   * the class as the single transactional owner.
-   */
+  /** Internal seam for the process cascade's diagram cleanup (tx-bound handles). */
   private diagramContext(): DiagramContext {
     return { db: this.db, audit: this.auditService, hydrator: this.hydrator, sync: this.syncManager };
-  }
-
-  // --- Diagram cluster: delegates to ./bpm/bpm-diagrams ---
-
-  async getAllDiagrams(orgId: string, year?: number) {
-    return await diagramStore.getAllDiagrams(this.db, orgId, year);
-  }
-
-  async getDiagramById(orgId: string, id: string, noGL?: string) {
-    return await diagramStore.getDiagramById(this.diagramContext(), orgId, id, noGL);
-  }
-
-  async createDiagram(orgId: string, userId: string, body: DiagramWriteBody) {
-    return await diagramStore.createDiagram(this.diagramContext(), orgId, userId, body);
-  }
-
-  async updateDiagram(orgId: string, userId: string, id: string, body: DiagramWriteBody) {
-    return await this.inTransaction(
-      () => diagramStore.updateDiagram(this.diagramContext(), orgId, userId, id, body)
-    );
-  }
-
-  async deleteDiagram(orgId: string, id: string) {
-    return await this.inTransaction(async () => {
-      await diagramStore.cascadeDeleteDiagram(this.diagramContext(), orgId, id);
-      return { success: true };
-    });
-  }
-
-  async getDiagramByControlId(orgId: string, controlId: string) {
-    return await diagramStore.getDiagramByControlId(this.db, orgId, controlId);
-  }
-
-  async getDiagramByGL(orgId: string, noGL: string, subProcessName?: string) {
-    return await diagramStore.getDiagramByGL(this.diagramContext(), orgId, noGL, subProcessName);
-  }
-
-  async cleanupFlowPrefixes(orgId: string) {
-    return await diagramStore.cleanupFlowPrefixes(this.db, orgId);
   }
 
   // --- Process cluster ---

@@ -3,9 +3,9 @@ import {
   bpmDiagrams, bpmProcesses, bpmNodeRcms, rcms, controls, bpmProcessGlCodes,
 } from '../../db/schema';
 import type { DrizzleDb } from '../../db';
-import type { AuditService } from '../audit-service';
-import type { BpmHydrator } from './bpm-hydrator';
-import type { BpmSyncManager, SyncEdgeLike } from './bpm-sync';
+import { AuditService } from '../audit-service';
+import { BpmHydrator } from './bpm-hydrator';
+import { BpmSyncManager, type SyncEdgeLike } from './bpm-sync';
 import type { SyncNodeLike } from '@shared/control-linkage';
 import { sameSubProcess } from './bpm-match';
 
@@ -52,6 +52,16 @@ export interface DiagramContext {
     | 'cleanupStaleData'
     | 'updateProcessSummaryCounts'
   >;
+}
+
+/** Production adapter for DiagramContext (routes/tests supply fakes directly). */
+export function makeDiagramContext(db: DrizzleDb): DiagramContext {
+  return { db, audit: new AuditService(db), hydrator: new BpmHydrator(db), sync: new BpmSyncManager(db) };
+}
+
+/** Runs diagram work as one transaction with a context bound to the tx handle. */
+export async function withDiagramTx<T>(db: DrizzleDb, work: (ctx: DiagramContext) => Promise<T>): Promise<T> {
+  return db.transaction(async (tx) => work(makeDiagramContext(tx)));
 }
 
 /** The one sub-process lookup used by the diagram read/update paths. */

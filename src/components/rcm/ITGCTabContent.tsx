@@ -9,6 +9,8 @@ import { cn } from '@/lib/utils';
 import { Control } from '@shared/types';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { DataTablePagination } from '@/components/common/DataTablePagination';
+import { useTabularList } from '@/hooks/useTabularList';
 
 interface ITGCTabContentProps {
   filteredItgc: Control[];
@@ -27,6 +29,7 @@ export function ITGCTabContent({
 }: ITGCTabContentProps) {
   const navigate = useNavigate();
   const { t } = useTranslation(['rcm', 'common']);
+  const pagination = useTabularList(filteredItgc, { searchTerm, initialPageSize: 10 });
 
   return (
     <motion.div 
@@ -68,7 +71,7 @@ export function ITGCTabContent({
               <TableRow><TableCell colSpan={6} className="h-40 text-center text-slate-400 font-medium">{t('common:status.loading')}</TableCell></TableRow>
             ) : filteredItgc.length === 0 ? (
               <TableRow><TableCell colSpan={6} className="h-40 text-center text-slate-400">{t('common:status.noData', { defaultValue: 'Tidak ada rekaman ITGC ditemukan.' })}</TableCell></TableRow>
-            ) : filteredItgc.map((ctrl, i) => (
+            ) : pagination.pagedItems.map((ctrl, i) => (
               <TableRow key={ctrl.id} className={cn("group hover:bg-indigo-50/30 transition-colors", i % 2 === 1 && "bg-slate-50/40")}>
                 <TableCell stickyLeft className="text-left px-3 py-2">
                   <Button variant="ghost" size="icon" aria-label={t('common:actions.edit', { defaultValue: 'Edit control' })} className="h-8 w-8 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 md:h-7 md:w-7 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-all rounded-md" onClick={() => onEditControl(ctrl)}>
@@ -115,7 +118,7 @@ export function ITGCTabContent({
             {t('common:status.noData', { defaultValue: 'Tidak ada rekaman ITGC ditemukan.' })}
           </div>
         ) : (
-          filteredItgc.map((ctrl) => (
+          pagination.pagedItems.map((ctrl) => (
             <div key={ctrl.id} className="bg-white rounded-lg border border-slate-200 shadow-sm p-4 space-y-3">
               <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2 flex-wrap">
                 <div className="space-y-1">
@@ -159,6 +162,12 @@ export function ITGCTabContent({
           ))
         )}
       </div>
+      {pagination.totalItems > 0 && (
+        <div data-testid="itgc-tab-pagination" className="border-t border-border">
+          <DataTablePagination page={pagination.page} pageSize={pagination.pageSize}
+            totalItems={pagination.totalItems} onPageChange={pagination.setPage} onPageSizeChange={pagination.setPageSize} />
+        </div>
+      )}
     </motion.div>
   );
 }

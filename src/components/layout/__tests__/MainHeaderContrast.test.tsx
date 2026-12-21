@@ -8,12 +8,7 @@ import { FiscalYearSelector } from '../FiscalYearSelector';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { NotificationBell } from '../NotificationBell';
 
-const mockUseTheme = vi.fn();
 let mockWorkingYear: string | undefined = '2026';
-
-vi.mock('@/hooks/use-theme', () => ({
-  useTheme: () => mockUseTheme(),
-}));
 
 vi.mock('@/context/UnsavedChangesContext', () => ({
   useUnsavedChangesContext: () => ({ isDirty: false }),
@@ -53,11 +48,7 @@ vi.mock('@/lib/api-client', () => ({
 
 function createWrapper() {
   const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        retry: false,
-      },
-    },
+    defaultOptions: { queries: { retry: false } },
   });
   return function Wrapper({ children }: { children: React.ReactNode }) {
     return (
@@ -76,19 +67,17 @@ describe('MainHeader components contrast calibration (#157)', () => {
 
   describe('FiscalYearSelector', () => {
     it('applies calibrated institutional contrast classes on light theme', () => {
-      mockUseTheme.mockReturnValue({ isDark: false });
       const Wrapper = createWrapper();
       render(<FiscalYearSelector />, { wrapper: Wrapper });
 
       const trigger = screen.getByRole('combobox');
-      expect(trigger.className).toContain('bg-white/80');
-      expect(trigger.className).toContain('text-slate-950');
-      expect(trigger.className).toContain('hover:bg-white');
-      expect(trigger.className).toContain('border-white/90');
+      expect(trigger.className).toContain('bg-background/80');
+      expect(trigger.className).toContain('text-foreground');
+      expect(trigger.className).toContain('hover:bg-background');
+      expect(trigger.className).toContain('border-border');
     });
 
     it('applies dark theme styling when dark mode is enabled', () => {
-      mockUseTheme.mockReturnValue({ isDark: true });
       const Wrapper = createWrapper();
       render(<FiscalYearSelector />, { wrapper: Wrapper });
 
@@ -99,7 +88,6 @@ describe('MainHeader components contrast calibration (#157)', () => {
     });
 
     it('safely renders mobile FY badge when workingYear is present vs fallback', () => {
-      mockUseTheme.mockReturnValue({ isDark: false });
       const Wrapper = createWrapper();
       const { unmount } = render(<FiscalYearSelector />, { wrapper: Wrapper });
 
@@ -117,32 +105,26 @@ describe('MainHeader components contrast calibration (#157)', () => {
 
   describe('LanguageSwitcher', () => {
     it('uses high contrast slate text and translucent hover on light theme', () => {
-      mockUseTheme.mockReturnValue({ isDark: false });
       const Wrapper = createWrapper();
       render(<LanguageSwitcher />, { wrapper: Wrapper });
 
       const button = screen.getByRole('button');
-      expect(button.className).toContain('text-slate-900');
-      expect(button.className).toContain('hover:text-slate-950');
-      expect(button.className).toContain('hover:bg-white/20');
-      expect(button.className).not.toContain('text-white/70');
+      expect(button.className).toContain('text-foreground');
+      expect(button.className).toContain('hover:bg-accent');
     });
 
     it('uses slate contrast on dark theme', () => {
-      mockUseTheme.mockReturnValue({ isDark: true });
       const Wrapper = createWrapper();
       render(<LanguageSwitcher />, { wrapper: Wrapper });
 
       const button = screen.getByRole('button');
-      expect(button.className).toContain('text-slate-300');
-      expect(button.className).toContain('hover:text-white');
-      expect(button.className).toContain('hover:bg-slate-800');
+      expect(button.className).toContain('text-foreground');
+      expect(button.className).toContain('hover:bg-accent');
     });
   });
 
   describe('NotificationBell', () => {
     it('applies calibrated text-slate-900 and translucent white hover on light theme', () => {
-      mockUseTheme.mockReturnValue({ isDark: false });
       const Wrapper = createWrapper();
       render(<NotificationBell />, { wrapper: Wrapper });
 
@@ -158,33 +140,29 @@ describe('MainHeader components contrast calibration (#157)', () => {
 
   describe('MainHeader Container & Accent Border', () => {
     it('locks authentic Manchester City blue patterned background on light theme', () => {
-      mockUseTheme.mockReturnValue({ isDark: false });
       const Wrapper = createWrapper();
       render(<MainHeader />, { wrapper: Wrapper });
 
       const header = screen.getByRole('banner');
-      expect(header.className).toContain('bg-outlook-pastel');
+      expect(header.className).toContain('bg-background');
       expect(header.className).toContain('border-b');
-      expect(header.className).toContain('border-slate-200/80');
-      expect(header.className).toContain('text-slate-900');
+      expect(header.className).toContain('border-border');
+      expect(header.className).toContain('text-foreground');
     });
 
     it('locks symmetric 2px border and dark styling on dark theme', () => {
-      mockUseTheme.mockReturnValue({ isDark: true });
       const Wrapper = createWrapper();
       render(<MainHeader />, { wrapper: Wrapper });
 
       const header = screen.getByRole('banner');
-      expect(header.className).toContain('bg-slate-950');
-      expect(header.className).toContain('border-b-2');
-      expect(header.className).toContain('border-b-slate-800');
-      expect(header.className).toContain('text-slate-50');
+      expect(header.className).toContain('dark:bg-slate-950');
+      expect(header.className).toContain('dark:border-slate-800');
+      expect(header.className).toContain('dark:text-slate-50');
     });
   });
 
   describe('Role badge', () => {
     it('renders the role badge from useCurrentRole() instead of localStorage mockRole', () => {
-      mockUseTheme.mockReturnValue({ isDark: false });
       const Wrapper = createWrapper();
       render(<MainHeader />, { wrapper: Wrapper });
 

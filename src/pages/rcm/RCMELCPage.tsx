@@ -1,24 +1,9 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { api } from '@/lib/api-client';
-import { Control, Organization } from '@shared/types';
-import { Edit3, FileUp } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import { RCMPageHeader } from '@/components/rcm/RCMPageHeader';
-import { RCMTable, RCMColumnGroup } from '@/components/rcm/RCMTable';
-import { RCMEditDialog } from '@/components/rcm/RCMEditDialog';
-import { RCMImportWizardModal } from '@/components/rcm/import/RCMImportWizardModal';
-import { RCM_NARRATIVE_WIDTHS } from '@/components/rcm/rcm-column-widths';
-import { Button } from '@/components/ui/button';
-import { useFiscalYearStore } from '@/store/useFiscalYearStore';
-import { RolloverPrompt } from '@/components/layout/RolloverPrompt';
-import { RolloverCard } from '@/components/layout/RolloverCard';
-import { exportRCMToExcel, getDefaultRcmSignoffs } from '@/lib/rcm-excel-export';
-import { BooleanIndicator } from '@/components/rcm/BooleanIndicator';
-import { useRcmMatrixLifecycle } from './hooks/useRcmMatrixLifecycle';
-
-const COSO_PRINCIPLES = Array.from({ length: 17 }, (_, i) => i + 1);
+import { Organization } from '@shared/types';
+import { RcmMatrixPage } from './RcmMatrixPage';
+import { elcMatrixDescriptor, ELCItem } from './elc-matrix-descriptor';
 
 interface RCMELCPageProps {
   embedded?: boolean;
@@ -26,201 +11,33 @@ interface RCMELCPageProps {
   relevantFsli?: string;
 }
 
-export function RCMELCPage({ embedded = false, workingYearOverride, relevantFsli }: RCMELCPageProps) {
-  const { t } = useTranslation(['rcm', 'common']);
-  const { workingYear: globalYear } = useFiscalYearStore();
-  const workingYear = workingYearOverride || globalYear;
-  const [selectedOrgId, setSelectedOrgId] = React.useState<string>('all');
-
-  const {
-    searchTerm,
-    setSearchTerm,
-    editingItem,
-    setEditingItem,
-    isRolloverOpen,
-    setIsRolloverOpen,
-    isImportModalOpen,
-    setIsImportModalOpen,
-    data: controlsData,
-    isLoading: isLoadingControls,
-    refresh,
-    saveMutation,
-    rolloverMutation,
-  } = useRcmMatrixLifecycle<Control>({
-    tier: 'ELC',
-    workingYear,
-  });
-
+export function RCMELCPage({ embedded, workingYearOverride }: RCMELCPageProps) {
+  const [selectedOrgId] = React.useState<string>('all');
   const { data: orgsData } = useQuery({
     queryKey: ['organizations-list'],
     queryFn: () => api<{ organizations: Organization[] }>('/api/auth/organization/list'),
     staleTime: 300000,
   });
 
-  const elcItems = React.useMemo(() => {
-    const items = controlsData?.items || [];
+  const transformItems = React.useCallback((items: ELCItem[]) => {
     const orgs = orgsData?.organizations || [];
-    const mapped = items.map((item, idx) => ({ 
-      ...item, 
+    const mapped = items.map((item, idx) => ({
+      ...item,
       no: idx + 1,
-      mappingId: item.id, // For RCMTable key
+      mappingId: item.id,
       companyName: orgs.find(o => o.id === item.organizationId)?.name || 'N/A',
       mappedControlName: item.name,
-      mappedControlDescription: item.description
+      mappedControlDescription: item.description,
     }));
     return selectedOrgId === 'all' ? mapped : mapped.filter(item => item.organizationId === selectedOrgId);
-  }, [controlsData?.items, orgsData?.organizations, selectedOrgId]);
-
-  const columnGroups: RCMColumnGroup[] = [
-    {
-      title: t('matrix.groups.process'),
-      columns: [
-        {
-          id: 'action',
-          header: 'Action',
-          width: '60px',
-          render: (row) => (
-            <Button 
-              variant="ghost" 
-              size="xs" 
-              className="h-7 w-7 p-0 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50"
-              onClick={() => setEditingItem(row)}
-            >
-              <Edit3 className="h-3.5 w-3.5" />
-            </Button>
-          )
-        },
-        { id: 'no', header: 'No', accessorKey: 'no', width: '50px', className: 'text-center font-mono text-xs text-slate-500 font-medium' },
-        { id: 'code', header: t('matrix.control_ref'), accessorKey: 'code', width: '110px', className: 'font-mono text-xs font-semibold text-slate-700' },
-        { id: 'name', header: t('matrix.control_name'), accessorKey: 'name', width: RCM_NARRATIVE_WIDTHS.elcName, className: 'text-xs text-slate-900 font-medium leading-snug' },
-        { id: 'description', header: t('matrix.control_description'), accessorKey: 'description', width: RCM_NARRATIVE_WIDTHS.elcDescription, className: 'text-slate-700 text-xs font-normal leading-relaxed line-clamp-2' },
-      ]
-    },
-    {
-      title: t('matrix.groups.control'),
-      columns: [
-        { id: 'frequency', header: t('matrix.frequency'), accessorKey: 'frequency', width: '120px', className: 'text-center text-xs text-slate-800 font-medium' },
-        { id: 'supportingDocs', header: t('matrix.supporting_docs'), accessorKey: 'supportingDocs', width: RCM_NARRATIVE_WIDTHS.elcSupportingDocs, className: 'text-xs text-slate-700 font-normal' },
-        { id: 'companyName', header: t('matrix.executing_function'), accessorKey: 'companyName', width: '160px', className: 'text-xs text-slate-800 font-normal' },
-        { id: 'executorRole', header: t('matrix.executor_role'), accessorKey: 'executorRole', width: '160px', className: 'text-xs text-slate-800 font-normal' },
-        { 
-          id: 'effectivePeriod', 
-          header: t('matrix.effective_period'), 
-          width: '100px', 
-          className: 'text-center text-xs font-semibold text-indigo-700',
-          render: (row) => row.effectiveDate ? new Date(row.effectiveDate).getFullYear() : '-'
-        },
-      ]
-    },
-    {
-      title: t('matrix.groups.compliance'),
-      columns: COSO_PRINCIPLES.map(p => ({
-        id: `coso-${p}`,
-        header: `${p}`,
-        width: '45px',
-        className: 'p-0 text-center',
-        headerClassName: 'text-center',
-        align: 'center',
-        tooltip: `Prinsip ${p}: ${t(`matrix.coso_tooltips.p${p}`)}`,
-        render: (row) => {
-          const isMapped = row.cosoPrinciples?.includes(p);
-          return (
-            <div className="flex items-center justify-center h-full">
-              <BooleanIndicator value={isMapped} className={isMapped ? "text-emerald-700 font-semibold" : undefined} />
-            </div>
-          );
-        }
-      }))
-    }
-  ];
-
-  const content = (
-    <div className="flex flex-col min-w-0 max-w-full w-full flex-1 min-h-0 overflow-hidden">
-      {!embedded && (
-        <RCMPageHeader 
-          title={t('rcm:matrix.title_elc')}
-          subtitle={t('rcm:matrix.subtitle_elc')}
-          searchTerm=""
-          onSearchChange={() => {}}
-          onRefresh={refresh}
-          onExport={() => exportRCMToExcel(elcItems, {
-            matrixType: 'ELC',
-            filename: `RCM_ELC_Matrix_${workingYear}_${new Date().toISOString().split('T')[0]}.xlsx`,
-            identityLines: [
-              'BUMN Holding / Entitas Pelapor',
-              `Tahun Fiskal: ${workingYear}`,
-              `Tanggal Ekspor: ${new Date().toISOString().split('T')[0]}`,
-            ],
-            signoffs: getDefaultRcmSignoffs('ELC'),
-          })}
-          exportLabel={t('rcm:actions.export_excel', 'Export Excel')}
-        >
-          <Button
-            variant="outline"
-            size="xs"
-            onClick={() => setIsImportModalOpen(true)}
-            className="bg-indigo-50 hover:bg-indigo-100/80 text-indigo-800 border-indigo-300 h-9 sm:h-7 min-h-[44px] sm:min-h-0 text-xs font-bold shadow-sm"
-          >
-            <FileUp className="h-3.5 w-3.5 sm:h-3 sm:w-3 mr-1.5 text-indigo-600" />
-            {t('rcm:actions.import_rcm', { defaultValue: 'Import RCM' })}
-          </Button>
-        </RCMPageHeader>
-      )}
-      {elcItems.length === 0 && !isLoadingControls && (
-        <RolloverCard
-          workingYear={workingYear}
-          onOpen={() => setIsRolloverOpen(true)}
-          className="mx-6 mt-6"
-        />
-      )}
-
-      <RCMTable 
-        groups={columnGroups}
-        data={elcItems}
-        isLoading={isLoadingControls}
-        minWidth="2445px"
-      />
-      
-      <RCMEditDialog 
-        open={!!editingItem}
-        onOpenChange={(open) => !open && setEditingItem(null)}
-        data={editingItem}
-        onSave={(values) => saveMutation.mutate(values)}
-        isSaving={saveMutation.isPending}
-      />
-
-      <RolloverPrompt 
-        isOpen={isRolloverOpen}
-        onClose={() => setIsRolloverOpen(false)}
-        onConfirm={() => {
-          rolloverMutation.mutate({
-            sourceYear: (parseInt(workingYear) - 1).toString(),
-            targetYear: workingYear
-          });
-        }}
-        year={workingYear}
-        prevYear={(parseInt(workingYear) - 1).toString()}
-        isLoading={rolloverMutation.isPending}
-      />
-
-      <RCMImportWizardModal
-        isOpen={isImportModalOpen}
-        onClose={() => setIsImportModalOpen(false)}
-        workingYear={workingYear}
-        initialFlavor="ELC"
-        onSuccess={() => {
-          refresh();
-        }}
-      />
-    </div>
-  );
-
-  if (embedded) return content;
+  }, [orgsData?.organizations, selectedOrgId]);
 
   return (
-    <AppLayout container={false} noScroll className="bg-slate-100/30">
-      {content}
-    </AppLayout>
+    <RcmMatrixPage
+      descriptor={elcMatrixDescriptor}
+      embedded={embedded}
+      workingYearOverride={workingYearOverride}
+      transformItems={transformItems}
+    />
   );
 }
-

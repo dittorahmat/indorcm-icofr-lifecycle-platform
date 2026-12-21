@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { BpmService } from '../../worker/services/bpm-service';
+import * as diagramStore from '../../worker/services/bpm/bpm-diagrams';
 import { bpmProcesses, bpmDiagrams, rcms, bpmNodeRcms, controls, csaRecords, bpmProcessGlCodes } from '../../worker/db/schema';
 
 describe('BpmService - Cascade Deletion & Foreign Key Decoupling', () => {
@@ -30,7 +31,10 @@ describe('BpmService - Cascade Deletion & Foreign Key Decoupling', () => {
       const deleteWhere = vi.fn().mockResolvedValue([]);
       mockDb.delete.mockReturnValue({ where: deleteWhere });
 
-      const result = await bpmService.deleteDiagram('org-1', 'diag-1');
+      const result = await diagramStore.withDiagramTx(mockDb, async (ctx) => {
+        await diagramStore.cascadeDeleteDiagram(ctx, 'org-1', 'diag-1');
+        return { success: true };
+      });
 
       expect(result).toEqual({ success: true });
       expect(mockDb.update).toHaveBeenCalledWith(rcms);

@@ -11,7 +11,7 @@ export function NodeRiskControlBadge({ data }: NodeRiskControlBadgeProps) {
   if (pairs.length === 0) return null;
 
   const riskCount = new Set(pairs.map((p) => p.riskId).filter(Boolean)).size;
-  const controlCount = new Set(pairs.map((p) => p.controlId).filter((c) => c && !c.startsWith('C-TBD'))).size;
+  const controlCount = new Set(pairs.map((p) => p.controlId).filter((c): c is string => typeof c === 'string' && c.length > 0 && !c.startsWith('C-TBD'))).size;
 
   return (
     <div className="flex items-center justify-center gap-1.5 mt-1 pt-1 border-t border-blue-200/70 text-xs font-semibold">

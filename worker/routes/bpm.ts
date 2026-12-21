@@ -3,6 +3,7 @@ import type { HonoEnv } from '../app';
 import { ok, bad, notFound, AppError } from '../lib/utils';
 import { getDb } from '../db';
 import { BpmService } from "../services/bpm-service";
+import * as diagramStore from "../services/bpm/bpm-diagrams";
 import { runWorkflowTransition } from "../services/workflow/workflow-drizzle-adapter";
 import { rbac } from "../lib/guard";
 import type { WorkflowAction } from "@shared/types";
@@ -20,11 +21,10 @@ const bpm = new Hono<HonoEnv>();
 
 bpm.get('/bpm-diagrams', async (c) => {
   const db = getDb(c.env.DATABASE_URL);
-  const bpmService = new BpmService(db);
   const orgId = c.get('organizationId')!;
   const year = c.req.query('year');
 
-  const items = await bpmService.getAllDiagrams(orgId, year ? parseInt(year) : undefined);
+  const items = await diagramStore.getAllDiagrams(db, orgId, year ? parseInt(year) : undefined);
   return ok(c, { items });
 });
 
@@ -34,21 +34,19 @@ bpm.get('/bpm-diagrams', async (c) => {
 // falling back to a default tenant.
 bpm.post('/bpm-diagrams/cleanup-flow-prefix', rbac(['Admin']), async (c) => {
   const db = getDb(c.env.DATABASE_URL);
-  const bpmService = new BpmService(db);
   const orgId = c.get('organizationId');
   if (!orgId) return bad(c, 'ORG_CONTEXT_REQUIRED', 400, 'Missing organization context');
-  const result = await bpmService.cleanupFlowPrefixes(orgId);
+  const result = await diagramStore.cleanupFlowPrefixes(db, orgId);
   return ok(c, result);
 });
 
 bpm.get('/bpm-diagrams/:id', async (c) => {
   const db = getDb(c.env.DATABASE_URL);
-  const bpmService = new BpmService(db);
   const id = c.req.param('id');
   const orgId = c.get('organizationId')!;
   const noGL = c.req.query('noGL');
   
-  const diagram = await bpmService.getDiagramById(orgId, id!, noGL);
+  const diagram = await diagramStore.getDiagramById(diagramStore.makeDiagramContext(db), orgId, id!, noGL);
   if (!diagram) return notFound(c);
   
   return ok(c, diagram);
@@ -56,38 +54,35 @@ bpm.get('/bpm-diagrams/:id', async (c) => {
 
 bpm.post('/bpm-diagrams', rbac(['Line 1', 'Admin']), async (c) => {
   const db = getDb(c.env.DATABASE_URL);
-  const bpmService = new BpmService(db);
   const body = await c.req.json<any>();
-  const newItem = await bpmService.createDiagram(c.get('organizationId')!, c.get('userId')!, body);
+  const newItem = await diagramStore.createDiagram(diagramStore.makeDiagramContext(db), c.get('organizationId')!, c.get('userId')!, body);
   return ok(c, newItem);
 });
 
 bpm.put('/bpm-diagrams/:id', rbac(['Line 1', 'Admin']), async (c) => {
   const db = getDb(c.env.DATABASE_URL);
-  const bpmService = new BpmService(db);
   const id = c.req.param('id');
   const body = await c.req.json<any>();
 
-  const result = await bpmService.updateDiagram(c.get('organizationId')!, c.get('userId')!, id!, body);
+  const result = await diagramStore.withDiagramTx(db, (ctx) => diagramStore.updateDiagram(ctx, c.get('organizationId')!, c.get('userId')!, id!, body));
   if (!result) return notFound(c, 'Diagram not found');
   return ok(c, result);
 });
 
 bpm.delete('/bpm-diagrams/:id', rbac(['Line 1', 'Admin']), async (c) => {
   const db = getDb(c.env.DATABASE_URL);
-  const bpmService = new BpmService(db);
   const id = c.req.param('id');
-  const result = await bpmService.deleteDiagram(c.get('organizationId')!, id!);
+  const orgId = c.get('organizationId')!;
+  const result = await diagramStore.withDiagramTx(db, async (ctx) => { await diagramStore.cascadeDeleteDiagram(ctx, orgId, id!); return { success: true }; });
   return ok(c, result);
 });
 
 bpm.get('/bpm-diagrams/by-control/:controlId', async (c) => {
   const db = getDb(c.env.DATABASE_URL);
-  const bpmService = new BpmService(db);
   const controlId = c.req.param('controlId');
   const orgId = c.get('organizationId')!;
 
-  const result = await bpmService.getDiagramByControlId(orgId, controlId);
+  const result = await diagramStore.getDiagramByControlId(db, orgId, controlId);
   if (!result) return notFound(c, 'Diagram not found for this control');
   
   return ok(c, result);
@@ -95,12 +90,11 @@ bpm.get('/bpm-diagrams/by-control/:controlId', async (c) => {
 
 bpm.get('/bpm-diagrams/by-gl/:noGL', async (c) => {
   const db = getDb(c.env.DATABASE_URL);
-  const bpmService = new BpmService(db);
   const noGL = c.req.param('noGL');
   const subProcessName = c.req.query('subProcess');
   const orgId = c.get('organizationId')!;
 
-  const diagram = await bpmService.getDiagramByGL(orgId, noGL, subProcessName);
+  const diagram = await diagramStore.getDiagramByGL(diagramStore.makeDiagramContext(db), orgId, noGL, subProcessName);
   if (!diagram) return notFound(c, 'Diagram not found');
 
   return ok(c, diagram);
@@ -264,8 +258,7 @@ bpm.delete('/bpm-processes/:id', rbac(['Line 1', 'Admin']), async (c) => {
 bpm.get('/legacy/bpm-summary', async (c) => {
   const db = getDb(c.env.DATABASE_URL);
   const orgId = c.get('organizationId')!;
-  const bpmService = new BpmService(db);
-  const items = await bpmService.getAllDiagrams(orgId);
+  const items = await diagramStore.getAllDiagrams(db, orgId);
   return ok(c, { items });
 });
 

@@ -10,7 +10,7 @@ import { RISK_RATING_TONE_CLASS, riskRatingTone } from '@/lib/badge-tone';
 import { Control } from '@shared/types';
 import { useNavigate } from 'react-router-dom';
 import { DataTablePagination } from '@/components/common/DataTablePagination';
-import { useClientPagination } from '@/hooks/useClientPagination';
+import { useTabularList } from '@/hooks/useTabularList';
 
 import { useTranslation } from 'react-i18next';
 
@@ -39,10 +39,7 @@ export function TLCTabContent({
     pagedItems: pagedTlc,
     setPage,
     setPageSize,
-  } = useClientPagination(filteredTlc, {
-    initialPageSize: 10,
-    resetDeps: [searchTerm],
-  });
+  } = useTabularList(filteredTlc, { searchTerm, initialPageSize: 10 });
 
   return (
     <motion.div 

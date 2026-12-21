@@ -28,6 +28,8 @@ import {
   type VerificationMatrixItem,
 } from './verification-design-columns';
 import { generateVerificationDesignPdf } from '@/lib/pdf/verification-pdf-export';
+import { DataTablePagination } from '@/components/common/DataTablePagination';
+import { useClientPagination } from '@/hooks/useClientPagination';
 
 export interface VerificationDesignPageProps {
   embedded?: boolean;
@@ -82,6 +84,8 @@ export function VerificationDesignPage({ embedded, filterBpmId, workingYear, noG
       item.controlDescription?.toLowerCase().includes(search)
     );
   }, [items, searchTerm]);
+
+  const pagination = useClientPagination(filteredItems, { initialPageSize: 10, resetDeps: [searchTerm, filteredItems.length] });
 
   const columnGroups = React.useMemo(
     () => buildVerificationDesignColumns({ t, canEdit, onEdit: (item) => setEditingItem(item) }),
@@ -225,12 +229,19 @@ export function VerificationDesignPage({ embedded, filterBpmId, workingYear, noG
         </RCMPageHeader>
       )}
 
-      <RCMTable 
+      <RCMTable
         groups={columnGroups}
-        data={filteredItems}
+        data={pagination.pagedItems}
         isLoading={isLoading}
         minWidth="4200px"
+        disablePagination
       />
+      {pagination.totalItems > 0 && (
+        <div data-testid="verification-pagination" className="border-t border-border">
+          <DataTablePagination page={pagination.page} pageSize={pagination.pageSize}
+            totalItems={pagination.totalItems} onPageChange={pagination.setPage} onPageSizeChange={pagination.setPageSize} />
+        </div>
+      )}
 
       {editingItem && (
         <VerificationEditDialog 

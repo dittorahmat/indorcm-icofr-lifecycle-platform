@@ -23,7 +23,6 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Calendar } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useTheme } from '@/hooks/use-theme';
 import { useUnsavedChangesContext } from '@/context/UnsavedChangesContext';
 import { useConfirm } from '@/hooks/use-confirm';
 
@@ -32,7 +31,6 @@ export function FiscalYearSelector() {
   const { isDirty } = useUnsavedChangesContext();
   const confirm = useConfirm();
   const { t: translate } = useTranslation(['common', 'bpm']);
-  const { isDark } = useTheme();
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [newYearInput, setNewYearInput] = useState('');
@@ -146,13 +144,11 @@ export function FiscalYearSelector() {
           aria-label={translate('common:placeholders.year', { defaultValue: 'Year' })}
           className={cn(
             "h-10 sm:h-9 min-h-[44px] sm:min-h-0 w-auto min-w-[64px] max-w-[90px] sm:max-w-none sm:min-w-[100px] px-2 sm:px-3 rounded-lg font-bold text-base sm:text-xs shadow-sm transition-all flex items-center justify-center shrink-0 truncate",
-            isDark 
-              ? "bg-slate-800 text-slate-100 hover:bg-slate-700 border border-slate-700" 
-              : "bg-white/80 hover:bg-white text-slate-950 border border-white/90 shadow-xs"
+"bg-background/80 hover:bg-background text-foreground border-border shadow-xs dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 dark:border-slate-700"
           )}
         >
           <div className="flex items-center gap-1 sm:gap-2">
-            <Calendar className={cn("h-3.5 w-3.5 shrink-0 hidden sm:inline-block", isDark ? "text-slate-400" : "text-slate-700")} aria-hidden="true" />
+            <Calendar className={cn("h-3.5 w-3.5 shrink-0 hidden sm:inline-block", "text-muted-foreground")} aria-hidden="true" />
             <span className="inline sm:hidden font-mono tracking-tight font-semibold">{workingYear ? `FY ${workingYear.slice(-2)}` : 'FY'}</span>
             <span className="hidden sm:inline">
               <SelectValue placeholder="Year" />
