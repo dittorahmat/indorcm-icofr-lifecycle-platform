@@ -36,8 +36,19 @@ if (-not $Path) {
     }
 }
 
-Write-Host "Creating git worktree at $Path on branch $Branch from $Base..." -ForegroundColor Cyan
-git worktree add -b $Branch $Path $Base
+$branchExists = $false
+git show-ref --verify --quiet "refs/heads/$Branch"
+if ($LASTEXITCODE -eq 0) {
+    $branchExists = $true
+}
+
+if ($branchExists) {
+    Write-Host "Creating git worktree at $Path on existing branch $Branch..." -ForegroundColor Cyan
+    git worktree add $Path $Branch
+} else {
+    Write-Host "Creating git worktree at $Path on branch $Branch from $Base..." -ForegroundColor Cyan
+    git worktree add -b $Branch $Path $Base
+}
 
 $rootNodeModules = Join-Path (Get-Location) "node_modules"
 $targetNodeModules = Join-Path $Path "node_modules"

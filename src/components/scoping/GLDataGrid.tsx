@@ -196,17 +196,31 @@ export const GLDataGrid = React.memo(function GLDataGrid({
   };
 
   const tableRows = table.getRowModel().rows;
+  const parentRowGroups = React.useMemo(() => {
+    const groups: (typeof tableRows)[] = [];
+    for (const row of tableRows) {
+      if (row.depth === 0 || groups.length === 0) {
+        groups.push([row]);
+      } else {
+        groups[groups.length - 1].push(row);
+      }
+    }
+    return groups;
+  }, [tableRows]);
+
   const {
     page,
     pageSize,
     totalItems,
-    pagedItems: pagedRows,
+    pagedItems: pagedRowGroups,
     setPage,
     setPageSize,
-  } = useClientPagination(tableRows, {
+  } = useClientPagination(parentRowGroups, {
     initialPageSize: 10,
     resetDeps: [table.getState().columnFilters, table.getState().globalFilter],
   });
+
+  const pagedRows = React.useMemo(() => pagedRowGroups.flat(), [pagedRowGroups]);
 
   return (
     <div className="flex flex-col flex-1 min-h-0 min-w-0 space-y-4">
@@ -265,7 +279,12 @@ export const GLDataGrid = React.memo(function GLDataGrid({
       </div>
 
       <div className={`rounded-md border bg-white shadow-sm overflow-hidden flex-1 min-h-0 flex-col w-full max-w-full ${showFullTable ? 'flex' : 'hidden'} md:flex`}>
-        <div className="overflow-auto overflow-x-auto overscroll-x-contain touch-pan-x max-w-full flex-1 min-h-0 w-full table-scroll-hint">
+        <div
+          role="region"
+          tabIndex={0}
+          aria-label={t('grid.tableRegionLabel', { defaultValue: 'GL scoping worksheet table' })}
+          className="@container overflow-auto overscroll-x-contain touch-pan-x max-w-full max-h-[65vh] flex-1 min-h-0 w-full table-scroll-hint focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
+        >
           <Table noWrapper className="relative w-full min-w-[880px]">
             <TableHeader sticky>
               {table.getHeaderGroups().map(headerGroup => (
