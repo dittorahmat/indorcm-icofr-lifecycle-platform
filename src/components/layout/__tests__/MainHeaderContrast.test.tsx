@@ -139,22 +139,23 @@ describe('MainHeader components contrast calibration (#157)', () => {
   });
 
   describe('MainHeader Container & Accent Border', () => {
-    it('locks authentic Manchester City blue patterned background on light theme', () => {
+    it('locks soft pastel gradient background on light theme', () => {
       const Wrapper = createWrapper();
       render(<MainHeader />, { wrapper: Wrapper });
 
       const header = screen.getByRole('banner');
-      expect(header.className).toContain('bg-background');
+      expect(header.className).toContain('bg-outlook-pastel');
       expect(header.className).toContain('border-b');
       expect(header.className).toContain('border-border');
       expect(header.className).toContain('text-foreground');
     });
 
-    it('locks symmetric 2px border and dark styling on dark theme', () => {
+    it('locks dark:bg-none and dark styling on dark theme', () => {
       const Wrapper = createWrapper();
       render(<MainHeader />, { wrapper: Wrapper });
 
       const header = screen.getByRole('banner');
+      expect(header.className).toContain('dark:bg-none');
       expect(header.className).toContain('dark:bg-slate-950');
       expect(header.className).toContain('dark:border-slate-800');
       expect(header.className).toContain('dark:text-slate-50');

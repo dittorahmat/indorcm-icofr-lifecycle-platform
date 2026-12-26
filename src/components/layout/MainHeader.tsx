@@ -6,7 +6,6 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 
 import { cn } from '@/lib/utils';
-import { UserRole } from '@shared/types';
 import { toast } from 'sonner';
 import { NotificationBell } from './NotificationBell';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -32,7 +31,7 @@ export function MainHeader() {
   return (
     <header className={cn(
       "sticky top-0 z-[100] w-full border-b transition-colors duration-300 shadow-sm print:hidden",
-"bg-background border-border text-foreground dark:bg-slate-950 dark:border-slate-800 dark:text-slate-50"
+      "bg-outlook-pastel border-border text-foreground dark:bg-none dark:bg-slate-950 dark:border-slate-800 dark:text-slate-50"
     )}>
       <div className="flex flex-wrap items-center justify-between px-2 sm:px-4 gap-1.5 sm:gap-2 py-1.5 sm:py-1 min-w-0 max-w-full">
         <div className="flex items-center gap-1.5 sm:gap-4 md:gap-6 min-w-0">
