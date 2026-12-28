@@ -5,25 +5,25 @@ import { DoDSignOff } from '../dod/DoDSignOff';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: strictT('reports'),
+    t: strictT,
   }),
 }));
 
 describe('DoDSignOff', () => {
   it('hides BSrE passphrase input when provider is none', () => {
     render(<DoDSignOff provider="none" />);
-    expect(screen.queryByLabelText(/passphrase/i)).toBeNull();
-    expect(screen.queryByRole('button', { name: /sign document/i })).toBeNull();
+    expect(screen.queryByLabelText('esignature.passphraseLabel')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'esignature.signButton' })).toBeNull();
   });
 
   it('shows ephemeral passphrase input and submits in bsre mode', async () => {
     const onSign = vi.fn().mockResolvedValue(undefined);
     render(<DoDSignOff provider="bsre" onSign={onSign} />);
 
-    const input = screen.getByLabelText(/passphrase/i) as HTMLInputElement;
+    const input = screen.getByLabelText('esignature.passphraseLabel') as HTMLInputElement;
     fireEvent.change(input, { target: { value: 'ephemeral-pass' } });
 
-    const button = screen.getByRole('button', { name: /sign document/i });
+    const button = screen.getByRole('button', { name: 'esignature.signButton' });
     fireEvent.click(button);
 
     await waitFor(() => {
@@ -43,6 +43,6 @@ describe('DoDSignOff', () => {
     );
 
     expect(screen.getByRole('alert')).toHaveTextContent('BSrE timeout');
-    expect(screen.getByRole('button', { name: /retry signing/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'esignature.retryButton' })).toBeInTheDocument();
   });
 });
