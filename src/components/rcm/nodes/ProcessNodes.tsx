@@ -109,11 +109,25 @@ export const DecisionNode = ({ data, selected, type }: NodeProps) => {
             Corners are omitted (sidesOnly): they would float outside the diamond.
             Legacy decision aliases no/yes are kept for stored-edge compat. */}
         <EightConnectionHandles isLocked={data.isLocked} selected={selected} sidesOnly />
-        <div className={cn(
-          "absolute inset-0 border-2 rotate-45 transform shadow-md flex items-center justify-center bg-white",
-          selected ? "border-primary ring-4 ring-primary/20 bg-primary/5" : "border-slate-800"
-        )}>
-          <div className={cn("-rotate-45 text-center px-2 font-bold leading-tight uppercase text-slate-700 whitespace-pre-wrap break-words max-w-[85%]", fontClass)}>{data.label}</div>
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 110 110"
+          className="absolute inset-0 drop-shadow-md pointer-events-none"
+          aria-hidden="true"
+        >
+          <polygon
+            points="55,2 108,55 55,108 2,55"
+            className={cn(
+              selected ? "fill-primary/5 stroke-primary" : "fill-card stroke-foreground"
+            )}
+            strokeWidth={selected ? 2.5 : 2}
+            strokeLinejoin="miter"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+        <div className={cn("relative z-10 text-center px-3 font-bold leading-tight uppercase text-foreground whitespace-pre-wrap break-words max-w-[80%] pointer-events-none", fontClass)}>
+          {data.label}
         </div>
         <Handle type="source" position={Position.Left} id="no" className="z-10" />
         <Handle type="source" position={Position.Right} id="yes" className="z-10" />

@@ -38,3 +38,7 @@ For diagrams parsed or imported via OCR:
 - `MIN_NODE_CLEARANCE_Y = 52`
 - `MIN_NODE_CLEARANCE_X = 60`
 - Defined/used in `ocr-layout-rows.ts` and `ocr-layout-rank.ts`.
+
+## 5. Node Shape Geometry & Semantic Tokens
+- Non-square node shapes (e.g. diamond `DecisionNode`) MUST render via an `<svg>` `<polygon>`/`<path>` inscribed inside its `viewBox` (with `vectorEffect="non-scaling-stroke"`). Never use CSS `rotate-45` on a full-size box, because the diagonal overhangs by √2 and pushes arrowheads behind the node surface.
+- Node shapes and labels touched during edits must use semantic tokens (`fill-card`, `stroke-foreground`, `text-foreground`) instead of hardcoded `fill-white` / `stroke-slate-*`.

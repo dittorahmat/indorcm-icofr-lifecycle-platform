@@ -61,6 +61,29 @@ describe('node connection handles (canonical DOM coverage)', () => {
     }
   });
 
+  it('decision renders an SVG polygon inscribed in its viewBox (no rotate-45 overhang)', () => {
+    const { container } = renderNode(
+      <DecisionNode id="d" type="decision" data={decisionData} selected={false} {...wrapperProps} />,
+    );
+    const svg = container.querySelector('svg');
+    const polygon = svg?.querySelector('polygon');
+    expect(svg).not.toBeNull();
+    expect(polygon).not.toBeNull();
+    expect(container.querySelector('.rotate-45')).toBeNull();
+    const [, , vbW, vbH] = (svg?.getAttribute('viewBox') ?? '').split(/\s+/).map(Number);
+    const pts = (polygon?.getAttribute('points') ?? '')
+      .trim()
+      .split(/\s+/)
+      .map((p) => p.split(',').map(Number));
+    expect(pts.length).toBe(4);
+    for (const [x, y] of pts) {
+      expect(x).toBeGreaterThanOrEqual(0);
+      expect(x).toBeLessThanOrEqual(vbW);
+      expect(y).toBeGreaterThanOrEqual(0);
+      expect(y).toBeLessThanOrEqual(vbH);
+    }
+  });
+
   it('start/end expose the canonical single id matching their direction', () => {
     const start = renderNode(
       <StartEndNode id="s" type="start" data={{ label: 'Mulai', type: 'start' }} selected={false} {...wrapperProps} />,
