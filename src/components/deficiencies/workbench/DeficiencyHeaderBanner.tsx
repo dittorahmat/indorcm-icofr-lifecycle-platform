@@ -21,13 +21,13 @@ export function DeficiencyHeaderBanner({
 
   return (
     <div className={SOVEREIGN_CARD_CONTAINER}>
-      <div className="relative z-10 flex flex-col gap-3">
+      <div className="relative z-10 flex flex-col gap-2">
         {/* Top meta tags */}
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-          <div className="flex flex-col gap-1.5 max-w-3xl min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-bold uppercase bg-destructive text-destructive-foreground tracking-wide">
-                <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+          <div className="flex flex-col gap-1 max-w-3xl min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase bg-destructive text-destructive-foreground tracking-wide">
+                <ShieldAlert className="h-3 w-3 shrink-0" aria-hidden="true" />
                 {t('banner.badgeRegulation', { defaultValue: 'Mandat Lampiran 10 SK-5' })}
               </span>
               <span className="text-muted-foreground text-xs font-semibold">
@@ -37,15 +37,15 @@ export function DeficiencyHeaderBanner({
                 •
               </span>
               <span className="inline-flex items-center gap-1 text-foreground text-xs font-semibold">
-                <Sparkles className="h-3.5 w-3.5 text-secondary shrink-0" aria-hidden="true" />
+                <Sparkles className="h-3 w-3 text-secondary shrink-0" aria-hidden="true" />
                 {t('banner.auditOversight', { defaultValue: 'Pengawasan Komite Audit & BPKP' })}
               </span>
             </div>
 
-            <h1 className="font-display text-lg sm:text-xl font-bold text-foreground tracking-tight leading-snug">
+            <h1 className="font-display text-base sm:text-lg font-bold text-foreground tracking-tight leading-snug">
               {t('banner.title', { defaultValue: 'Manajemen Temuan & Remediasi Defisiensi Pengendalian' })}
             </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground font-normal leading-relaxed">
+            <p className="text-xs text-muted-foreground font-normal leading-normal">
               {t('banner.subtitle', {
                 defaultValue:
                   'Kompilasi defisiensi pengendalian internal laporan keuangan terverifikasi Tiga Lini, model Degree of Deficiency (DoD Lampiran 10), pelacakan Corrective Action Plan (CAP), dan re-testing oleh SPI.',
@@ -54,13 +54,13 @@ export function DeficiencyHeaderBanner({
           </div>
 
           {/* Quick metric pill */}
-          <div className="flex items-center gap-4 bg-slate-50 dark:bg-slate-900/40 px-4 py-3 rounded-xl border border-border/60 shrink-0 self-start xl:self-auto">
+          <div className="flex items-center gap-3 bg-muted/50 px-3 py-2 rounded-lg border border-border/60 shrink-0 self-start xl:self-auto">
             <div className="flex flex-col">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 {t('banner.totalFindings', { defaultValue: 'Total Temuan' })}
               </span>
-              <div className="flex items-baseline gap-2 mt-0.5">
-                <span className="font-display text-2xl font-bold text-foreground tracking-tight">
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-display text-xl font-bold text-foreground tracking-tight">
                   {totalDeficiencies}
                 </span>
                 <span className="text-xs text-muted-foreground">
@@ -68,12 +68,12 @@ export function DeficiencyHeaderBanner({
                 </span>
               </div>
             </div>
-            <div className="w-px h-10 bg-border/60" aria-hidden="true" />
+            <div className="w-px h-8 bg-border/60" aria-hidden="true" />
             <div className="flex flex-col items-end">
-              <span className="text-xs font-bold px-2 py-0.5 rounded bg-destructive text-destructive-foreground">
+              <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-destructive text-destructive-foreground">
                 {materialWeaknessCount} MW
               </span>
-              <span className="text-xs text-muted-foreground mt-1">
+              <span className="text-xs text-muted-foreground mt-0.5">
                 {significantDeficiencyCount} SD • {controlDeficiencyCount} CD
               </span>
             </div>
@@ -81,15 +81,15 @@ export function DeficiencyHeaderBanner({
         </div>
 
         {/* Protocol notes */}
-        <div className="pt-2 border-t border-border/40 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-          <div className="flex items-center gap-1.5 font-semibold text-foreground">
-            <Layers className="h-3.5 w-3.5 text-secondary shrink-0" aria-hidden="true" />
+        <div className="pt-1.5 border-t border-border/40 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <div className="flex items-center gap-1 font-semibold text-foreground">
+            <Layers className="h-3 w-3 text-secondary shrink-0" aria-hidden="true" />
             <span>{t('banner.protocolLabel', { defaultValue: 'Protokol Pelaporan:' })}</span>
           </div>
-          <span className="px-2 py-0.5 rounded bg-muted/60 text-foreground text-xs font-medium">
+          <span className="px-1.5 py-0.5 rounded bg-muted/60 text-foreground text-xs font-medium">
             {t('banner.protocolMW', { defaultValue: 'Material Weakness -> Dewan Komisaris & Komite Audit' })}
           </span>
-          <span className="px-2 py-0.5 rounded bg-muted/60 text-foreground text-xs font-medium">
+          <span className="px-1.5 py-0.5 rounded bg-muted/60 text-foreground text-xs font-medium">
             {t('banner.protocolCAP', { defaultValue: 'CAP Remediasi Mandatori 30 Hari' })}
           </span>
         </div>

@@ -38,9 +38,13 @@ export function DeficiencyBoard() {
     setSeverityFilter((prev) => (prev === sev ? undefined : sev));
   };
 
+  const matrixToggleLabel = isMatrixOpen
+    ? t('deficiency:matrixCards.hideSummary', { defaultValue: 'Hide Severity Summary' })
+    : t('deficiency:matrixCards.showSummary', { defaultValue: 'Show Severity Summary' });
+
   return (
-    <AppLayout container>
-      <motion.div initial="hidden" animate="visible" variants={containerVariants} className="flex flex-col h-full space-y-4 pb-10">
+    <AppLayout container contentClassName="py-3 sm:py-4 px-3 sm:px-5 lg:px-6">
+      <motion.div initial="hidden" animate="visible" variants={containerVariants} className="flex flex-col h-full space-y-4 pb-8">
         {/* 1. Sovereign Governance Header Banner */}
         <motion.div variants={itemVariants}>
           <DeficiencyHeaderBanner
@@ -52,58 +56,55 @@ export function DeficiencyBoard() {
           />
         </motion.div>
 
-        {/* 2. Main Split: Collapsible Severity Matrix Sidebar + Toolbar & Kanban/Table */}
-        <div className="flex flex-col md:flex-row gap-4 items-start min-w-0">
-          {isMatrixOpen && (
-            <motion.aside variants={itemVariants} className="w-full md:w-[260px] shrink-0">
-              <SeverityMatrixCards
-                layout="sidebar"
-                totalDeficiencies={board.filteredDeficiencies.length}
-                materialWeaknessCount={mwCount}
-                significantDeficiencyCount={sdCount}
-                controlDeficiencyCount={cdCount}
-                remediationInProgressCount={remediationInProgress}
-                activeSeverityFilter={severityFilter}
-                onSelectSeverity={handleToggleSeverityFilter}
-              />
-            </motion.aside>
-          )}
+        {/* 2. Collapsible Compact Severity Matrix Strip */}
+        {isMatrixOpen && (
+          <motion.div variants={itemVariants}>
+            <SeverityMatrixCards
+              layout="grid"
+              totalDeficiencies={board.filteredDeficiencies.length}
+              materialWeaknessCount={mwCount}
+              significantDeficiencyCount={sdCount}
+              controlDeficiencyCount={cdCount}
+              remediationInProgressCount={remediationInProgress}
+              activeSeverityFilter={severityFilter}
+              onSelectSeverity={handleToggleSeverityFilter}
+            />
+          </motion.div>
+        )}
 
-          <div className="flex-1 min-w-0 w-full space-y-4">
-            {/* 3. Toolbar: Sidebar Toggle + Source Filter, View Mode, Export, Aggregate Mode */}
-            <motion.div variants={itemVariants} className="flex items-start gap-2 min-w-0">
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                onClick={() => setIsMatrixOpen((prev) => !prev)}
-                aria-expanded={isMatrixOpen}
-                aria-label={
-                  isMatrixOpen
-                    ? t('deficiency:matrixCards.hideSummary', { defaultValue: 'Hide Severity Summary' })
-                    : t('deficiency:matrixCards.showSummary', { defaultValue: 'Show Severity Summary' })
-                }
-                className="h-9 w-9 shrink-0 bg-card border-border text-muted-foreground hover:text-foreground"
-              >
-                {isMatrixOpen ? <PanelLeftClose className="h-4 w-4" /> : <PanelLeftOpen className="h-4 w-4" />}
-              </Button>
-              <div className="flex-1 min-w-0">
-                <BoardToolbar
-                  sourceFilter={board.sourceFilter}
-                  isAggregateMode={board.isAggregateMode}
-                  selectedCount={board.selectedDeficiencies.length}
-                  isExportingExcel={board.isExportingExcel}
-                  canExport={board.filteredDeficiencies.length > 0}
-                  viewMode={viewMode}
-                  onViewModeChange={setViewMode}
-                  onSourceFilter={board.setSourceFilter}
-                  onExport={() => void board.handleExportExcel()}
-                  onEnterAggregateMode={() => board.setAggregateMode(true)}
-                  onCancelAggregateMode={board.cancelAggregateMode}
-                  onEvaluateGroup={board.handleStartAggregate}
-                />
-              </div>
-            </motion.div>
+        {/* 3. Main Content: Full-width Toolbar + Kanban/Table */}
+        <div className="flex-1 min-w-0 w-full space-y-3">
+          {/* Toolbar: Summary Toggle + Source Filter, View Mode, Export, Aggregate Mode */}
+          <motion.div variants={itemVariants} className="flex items-start gap-2 min-w-0">
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() => setIsMatrixOpen((prev) => !prev)}
+              aria-expanded={isMatrixOpen}
+              title={matrixToggleLabel}
+              aria-label={matrixToggleLabel}
+              className="h-11 w-11 min-h-[44px] min-w-[44px] sm:h-8 sm:w-8 sm:min-h-0 sm:min-w-0 shrink-0 bg-card border-border text-muted-foreground hover:text-foreground mt-1"
+            >
+              {isMatrixOpen ? <PanelLeftClose className="h-3.5 w-3.5" /> : <PanelLeftOpen className="h-3.5 w-3.5" />}
+            </Button>
+            <div className="flex-1 min-w-0">
+              <BoardToolbar
+                sourceFilter={board.sourceFilter}
+                isAggregateMode={board.isAggregateMode}
+                selectedCount={board.selectedDeficiencies.length}
+                isExportingExcel={board.isExportingExcel}
+                canExport={board.filteredDeficiencies.length > 0}
+                viewMode={viewMode}
+                onViewModeChange={setViewMode}
+                onSourceFilter={board.setSourceFilter}
+                onExport={() => void board.handleExportExcel()}
+                onEnterAggregateMode={() => board.setAggregateMode(true)}
+                onCancelAggregateMode={board.cancelAggregateMode}
+                onEvaluateGroup={board.handleStartAggregate}
+              />
+            </div>
+          </motion.div>
 
             {/* 4. Main Content: Kanban Board or CAP Tracking Table */}
             {viewMode === 'kanban' ? (
@@ -137,7 +138,6 @@ export function DeficiencyBoard() {
               />
             )}
           </div>
-        </div>
       </motion.div>
 
       <DoDWorksheetDialog

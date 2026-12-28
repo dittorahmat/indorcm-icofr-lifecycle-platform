@@ -72,7 +72,7 @@ export function BoardColumn({
     <div
       className={cn(
         'flex flex-col h-full group/column snap-start',
-        fullWidth ? 'w-full' : 'w-80 max-w-[85vw] sm:max-w-none flex-shrink-0',
+        fullWidth ? 'w-full' : 'w-64 lg:w-72 max-w-[85vw] sm:max-w-none flex-shrink-0',
       )}
     >
       <div className="flex flex-col min-[380px]:flex-row min-[380px]:items-center min-[380px]:justify-between mb-2.5 px-2 flex-wrap gap-2">

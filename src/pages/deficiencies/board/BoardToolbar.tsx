@@ -37,14 +37,14 @@ export function BoardToolbar({
   const { t } = useTranslation(['deficiency', 'workflow', 'common', 'reports']);
 
   return (
-    <div className="flex flex-col gap-3 p-3 sm:p-3.5 bg-white rounded-xl border border-slate-200 shadow-xs">
-      <div className="flex min-w-0 max-w-full flex-col gap-2.5 sm:gap-3 w-full lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-2 p-2 sm:p-2.5 bg-card rounded-xl border border-border shadow-xs">
+      <div className="flex min-w-0 max-w-full flex-col gap-2 w-full lg:flex-row lg:items-center lg:justify-between">
         {/* Source Filters Bar */}
-        <div className="flex flex-col gap-1.5 min-w-0 max-w-full">
-          <span className="text-xs font-bold uppercase text-slate-500 tracking-wider ml-1">
+        <div className="flex flex-col gap-1 min-w-0 max-w-full">
+          <span className="text-xs font-bold uppercase text-muted-foreground tracking-wider ml-1">
             {t('sources.label', { defaultValue: 'Sumber Temuan Defisiensi' })}
           </span>
-          <div className="flex gap-1 overflow-x-auto max-w-full touch-pan-x overscroll-x-contain bg-slate-100/80 p-1 rounded-lg border border-slate-200">
+          <div className="flex flex-wrap gap-1 max-w-full bg-muted/80 p-0.5 rounded-lg border border-border">
             {SOURCE_FILTERS.map((s) => (
               <Button
                 key={s.id}
@@ -52,10 +52,10 @@ export function BoardToolbar({
                 size="sm"
                 aria-pressed={sourceFilter === s.id}
                 className={cn(
-                  'h-11 sm:h-8 min-h-[44px] sm:min-h-0 shrink-0 text-xs font-bold uppercase tracking-wider px-3 rounded-md transition-all',
+                  'h-11 sm:h-7 min-h-[44px] sm:min-h-0 shrink-0 text-xs font-bold uppercase tracking-wider px-2.5 rounded-md transition-all',
                   sourceFilter === s.id
-                    ? 'bg-white text-primary shadow-xs border border-slate-200 hover:bg-white'
-                    : 'text-slate-500 hover:text-slate-700',
+                    ? 'bg-card text-primary shadow-xs border border-border hover:bg-card'
+                    : 'text-muted-foreground hover:text-foreground',
                 )}
                 onClick={() => onSourceFilter(s.id)}
               >
@@ -66,19 +66,19 @@ export function BoardToolbar({
         </div>
 
         {/* View Mode & Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 self-stretch lg:self-end">
+        <div className="flex flex-wrap items-center gap-2 self-stretch lg:self-end shrink-0">
           {/* Kanban vs Table Toggle */}
-          <div className="flex items-center gap-1 bg-slate-100/80 p-1 rounded-lg border border-slate-200">
+          <div className="flex items-center gap-0.5 bg-muted/80 p-0.5 rounded-lg border border-border">
             <Button
               type="button"
               variant={viewMode === 'kanban' ? 'default' : 'ghost'}
               size="sm"
               onClick={() => onViewModeChange('kanban')}
               className={cn(
-                'h-11 sm:h-8 min-h-[44px] sm:min-h-0 text-xs font-bold gap-1.5 rounded-md transition-all',
+                'h-11 sm:h-7 min-h-[44px] sm:min-h-0 text-xs font-bold gap-1 px-2.5 rounded-md transition-all',
                 viewMode === 'kanban'
-                  ? 'bg-white text-primary shadow-xs border border-slate-200'
-                  : 'text-slate-500 hover:text-slate-700'
+                  ? 'bg-card text-primary shadow-xs border border-border'
+                  : 'text-muted-foreground hover:text-foreground'
               )}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -90,10 +90,10 @@ export function BoardToolbar({
               size="sm"
               onClick={() => onViewModeChange('table')}
               className={cn(
-                'h-11 sm:h-8 min-h-[44px] sm:min-h-0 text-xs font-bold gap-1.5 rounded-md transition-all',
+                'h-11 sm:h-7 min-h-[44px] sm:min-h-0 text-xs font-bold gap-1 px-2.5 rounded-md transition-all',
                 viewMode === 'table'
-                  ? 'bg-white text-primary shadow-xs border border-slate-200'
-                  : 'text-slate-500 hover:text-slate-700'
+                  ? 'bg-card text-primary shadow-xs border border-border'
+                  : 'text-muted-foreground hover:text-foreground'
               )}
             >
               <TableIcon className="h-3.5 w-3.5" />
@@ -101,19 +101,19 @@ export function BoardToolbar({
             </Button>
           </div>
 
-          <div className="h-6 w-px bg-slate-200 hidden min-[480px]:block" />
+          <div className="h-5 w-px bg-border hidden min-[480px]:block" />
 
           {/* Export Button */}
           <Button
             variant="outline"
             onClick={onExport}
             disabled={isExportingExcel || !canExport}
-            className="h-11 sm:h-9 min-h-[44px] sm:min-h-0 w-full sm:w-auto justify-center gap-2 border-slate-200 bg-white hover:bg-slate-50 transition-all font-bold text-xs uppercase tracking-wider px-4 rounded-lg shadow-xs"
+            className="h-11 sm:h-7 min-h-[44px] sm:min-h-0 w-full sm:w-auto justify-center gap-1.5 border-border bg-card hover:bg-muted/50 transition-all font-bold text-xs uppercase tracking-wider px-3 rounded-lg shadow-xs"
           >
             {isExportingExcel ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <Download className="h-4 w-4 text-secondary" />
+              <Download className="h-3.5 w-3.5 text-secondary" />
             )}
             {t('reports:findings.exportExcel', { defaultValue: 'Ekspor Excel' })}
           </Button>

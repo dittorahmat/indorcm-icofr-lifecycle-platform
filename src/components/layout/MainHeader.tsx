@@ -19,6 +19,7 @@ export function MainHeader() {
   const navigate = useNavigate();
 
   const { t } = useTranslation('common');
+  const toggleSidebarLabel = t('navigation.toggleSidebar', { defaultValue: 'Toggle navigation menu' });
 
   const handleLogout = () => {
     localStorage.removeItem('authToken');
@@ -35,11 +36,12 @@ export function MainHeader() {
     )}>
       <div className="flex flex-wrap items-center justify-between px-2 sm:px-4 gap-1.5 sm:gap-2 py-1.5 sm:py-1 min-w-0 max-w-full">
         <div className="flex items-center gap-1.5 sm:gap-4 md:gap-6 min-w-0">
-          {/* Mobile Global Sidebar Trigger */}
+          {/* Global Sidebar Trigger (Mobile + Desktop) */}
           <SidebarTrigger 
-            aria-label={t('navigation.toggleSidebar', { defaultValue: 'Toggle navigation menu' })}
+            aria-label={toggleSidebarLabel}
+            title={toggleSidebarLabel}
             className={cn(
-              "md:hidden h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 rounded-md transition-colors flex items-center justify-center",
+              "h-11 w-11 min-h-[44px] min-w-[44px] md:h-8 md:w-8 md:min-h-0 md:min-w-0 shrink-0 rounded-md transition-colors flex items-center justify-center",
 "text-foreground hover:bg-accent active:bg-accent/80 border border-border shadow-sm dark:text-slate-100 dark:hover:bg-slate-800 dark:border-slate-700"
             )} 
           />

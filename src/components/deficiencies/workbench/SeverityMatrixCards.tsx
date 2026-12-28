@@ -30,15 +30,15 @@ export function SeverityMatrixCards({
     <div
       className={
         layout === 'sidebar'
-          ? 'flex flex-col gap-2.5'
-          : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5'
+          ? 'flex flex-col gap-2'
+          : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5'
       }
     >
       {/* 1. Material Weakness (MW) */}
       <div 
         onClick={() => onSelectSeverity?.('Material Weakness')}
         className={cn(
-          "bg-surface-container-lowest p-3 sm:p-3.5 rounded-xl border border-rose-200 shadow-xs flex flex-col justify-between relative overflow-hidden cursor-pointer transition-all hover:shadow-md",
+          "bg-surface-container-lowest p-2.5 sm:p-3 rounded-xl border border-rose-200 shadow-xs flex flex-col justify-between relative overflow-hidden cursor-pointer transition-all hover:shadow-md",
           activeSeverityFilter === 'Material Weakness' ? "ring-2 ring-rose-500 bg-rose-50/20" : ""
         )}
       >
@@ -68,7 +68,7 @@ export function SeverityMatrixCards({
       <div 
         onClick={() => onSelectSeverity?.('Significant Deficiency')}
         className={cn(
-          "bg-surface-container-lowest p-3 sm:p-3.5 rounded-xl border border-amber-200 shadow-xs flex flex-col justify-between relative overflow-hidden cursor-pointer transition-all hover:shadow-md",
+          "bg-surface-container-lowest p-2.5 sm:p-3 rounded-xl border border-amber-200 shadow-xs flex flex-col justify-between relative overflow-hidden cursor-pointer transition-all hover:shadow-md",
           activeSeverityFilter === 'Significant Deficiency' ? "ring-2 ring-amber-500 bg-amber-50/20" : ""
         )}
       >
@@ -98,7 +98,7 @@ export function SeverityMatrixCards({
       <div 
         onClick={() => onSelectSeverity?.('Control Deficiency')}
         className={cn(
-          "bg-surface-container-lowest p-3 sm:p-3.5 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between relative overflow-hidden cursor-pointer transition-all hover:shadow-md",
+          "bg-surface-container-lowest p-2.5 sm:p-3 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between relative overflow-hidden cursor-pointer transition-all hover:shadow-md",
           activeSeverityFilter === 'Control Deficiency' ? "ring-2 ring-secondary bg-secondary/5" : ""
         )}
       >
@@ -125,7 +125,7 @@ export function SeverityMatrixCards({
       </div>
 
       {/* 4. Active Remediation In Progress (CAP) */}
-      <div className="bg-surface-container-lowest p-3 sm:p-3.5 rounded-xl border border-secondary/30 shadow-xs flex flex-col justify-between relative overflow-hidden">
+      <div className="bg-surface-container-lowest p-2.5 sm:p-3 rounded-xl border border-secondary/30 shadow-xs flex flex-col justify-between relative overflow-hidden">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold uppercase tracking-wider text-secondary">
             {t('matrixCards.capActive', { defaultValue: 'Remediasi Berjalan (CAP)' })}
