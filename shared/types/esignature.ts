@@ -1,4 +1,6 @@
-export type ESignatureProviderType = 'none' | 'bsre';
+export type ESignatureProviderType = 'none' | 'mock' | 'bsre';
+
+export const DEFAULT_ESIGNATURE_PROVIDER: ESignatureProviderType = 'mock';
 
 export type ESignatureVisualMode = 'visible' | 'invisible';
 

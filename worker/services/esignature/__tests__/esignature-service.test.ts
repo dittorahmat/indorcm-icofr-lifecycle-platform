@@ -6,7 +6,12 @@ import type {
   SignedDocumentSnapshotMeta,
 } from '../../../../shared/types/esignature';
 import { maskNik } from '../crypto';
-import { BsreESignatureProvider, NoneESignatureProvider } from '../provider';
+import {
+  BsreESignatureProvider,
+  createESignatureProvider,
+  MockESignatureProvider,
+  NoneESignatureProvider,
+} from '../provider';
 import {
   ESignatureService,
   type ESignatureAuditEvent,
@@ -137,6 +142,20 @@ describe('ESignatureService & Providers', () => {
   it('masks Indonesian NIK preserving only first and last 4 digits', () => {
     expect(maskNik('3175012345670001')).toBe('3175********0001');
     expect(maskNik('12345')).toBe('****');
+  });
+
+  it('creates MockESignatureProvider for mock mode and emits mock- providerRefId', async () => {
+    const provider = createESignatureProvider({ provider: 'mock' });
+    expect(provider).toBeInstanceOf(MockESignatureProvider);
+    const input = new Uint8Array([7, 8, 9]);
+    const result = await provider.sign({
+      pdfBytes: input,
+      nik: '3175012345670001',
+      passphrase: 'demo-passphrase',
+      visualMode: 'visible',
+    });
+    expect(result.signedPdfBytes).toEqual(input);
+    expect(result.providerRefId).toMatch(/^mock-\d+$/);
   });
 
   it('defaults to none mode and completes internal approval without modifying bytes', async () => {
