@@ -1,5 +1,20 @@
 {
   "forensicVerified": "Verified by BALE GRC Forensic Engine",
+  "esignature": {
+    "title": "Electronic Signature (BSrE / Be-Sign)",
+    "providerNone": "Internal Approval Mode (E-Signature disabled)",
+    "providerBsre": "BSSN Be-Sign Serial Signing Chain",
+    "passphraseLabel": "Passphrase (never stored)",
+    "passphrasePlaceholder": "Enter your BSrE passphrase",
+    "signButton": "Sign Document",
+    "retryButton": "Retry Signing",
+    "signing": "Signing...",
+    "downloadLatest": "Download Signed PDF",
+    "statusCompleted": "Completed",
+    "statusPending": "Pending",
+    "statusFailed": "Failed — prior snapshot preserved",
+    "approveInternal": "Internal Approval Recorded"
+  },
   "fieldLocationNote": "Field location recorded (GPS phase 1, not forensic-verified)",
   "footerText": "© 2026 GRC Integra - Internal Control Over Financial Reporting Lifecycle Platform",
   "title": "Reports & Exports",

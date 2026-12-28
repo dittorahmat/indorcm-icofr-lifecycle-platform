@@ -1,5 +1,20 @@
 {
   "forensicVerified": "Verified by BALE GRC Forensic Engine",
+  "esignature": {
+    "title": "Tanda Tangan Elektronik (BSrE / Be-Sign)",
+    "providerNone": "Mode Persetujuan Internal (E-Signature nonaktif)",
+    "providerBsre": "Rantai Tanda Tangan Serial BSSN Be-Sign",
+    "passphraseLabel": "Passphrase (tidak disimpan)",
+    "passphrasePlaceholder": "Masukkan passphrase BSrE Anda",
+    "signButton": "Tandatangani Dokumen",
+    "retryButton": "Coba Lagi",
+    "signing": "Menandatangani...",
+    "downloadLatest": "Unduh PDF Tertandatangani",
+    "statusCompleted": "Selesai",
+    "statusPending": "Menunggu",
+    "statusFailed": "Gagal — snapshot sebelumnya tetap aman",
+    "approveInternal": "Persetujuan Internal Tercatat"
+  },
   "fieldLocationNote": "Lokasi lapangan tercatat (GPS fase 1, bukan verifikasi forensik)",
   "footerText": "© 2026 GRC Integra - Internal Control Over Financial Reporting Lifecycle Platform",
   "title": "Laporan & Ekspor",
