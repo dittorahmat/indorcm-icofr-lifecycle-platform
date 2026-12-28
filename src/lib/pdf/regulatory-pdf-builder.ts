@@ -1,4 +1,7 @@
 import { jsPDF } from 'jspdf';
+import type { SignatureBlockCoordinate } from '../../../shared/types/esignature';
+
+export type { SignatureBlockCoordinate };
 
 export interface RegulatoryPdfOptions {
   orientation?: 'portrait' | 'landscape';
@@ -36,6 +39,42 @@ export interface SignoffItem {
 export interface SignoffOptions {
   startY: number;
   signoffs: SignoffItem[];
+}
+
+export function computeSignoffCoordinates(
+  builder: RegulatoryPdfBuilder,
+  opts: SignoffOptions
+): { y: number; page: number; coordinates: SignatureBlockCoordinate[] } {
+  const { doc, margin, contentWidth, pageHeight } = builder;
+  const count = opts.signoffs.length;
+  if (count === 0) {
+    return { y: opts.startY, page: doc.getNumberOfPages(), coordinates: [] };
+  }
+
+  let y = opts.startY;
+  let page = doc.getNumberOfPages();
+  const boxHeight = 28;
+  const gap = 4;
+  const boxWidth = (contentWidth - (count - 1) * gap) / count;
+
+  if (y + boxHeight > pageHeight - margin - 15) {
+    page += 1;
+    y = margin + 10;
+  }
+
+  const headerOffset = 4;
+  const boxY = y + headerOffset;
+  const coordinates: SignatureBlockCoordinate[] = opts.signoffs.map((sign, idx) => ({
+    slotIndex: idx,
+    roleTitle: sign.roleTitle,
+    page,
+    x: margin + idx * (boxWidth + gap),
+    y: boxY,
+    width: boxWidth,
+    height: boxHeight,
+  }));
+
+  return { y: boxY + boxHeight + 6, page, coordinates };
 }
 
 export interface TableColumn {
@@ -157,27 +196,24 @@ export function drawControlledCopyWatermark(builder: RegulatoryPdfBuilder) {
 }
 
 export function drawSignoffBlock(builder: RegulatoryPdfBuilder, opts: SignoffOptions): number {
-  const { doc, margin, contentWidth, pageHeight } = builder;
-  const count = opts.signoffs.length;
-  if (count === 0) return opts.startY;
+  const { doc, margin } = builder;
+  if (opts.signoffs.length === 0) return opts.startY;
 
-  let y = opts.startY;
-  const boxHeight = 28;
-  const boxWidth = (contentWidth - (count - 1) * 4) / count;
-
-  if (y + boxHeight > pageHeight - margin - 15) {
+  const initialPage = doc.getNumberOfPages();
+  const layout = computeSignoffCoordinates(builder, opts);
+  if (layout.page > initialPage) {
     doc.addPage();
-    y = margin + 10;
   }
 
+  const headerY = layout.coordinates[0].y - 4;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(15, 23, 42);
-  doc.text('LEMBAR PENGESAHAN DAN OTORISASI SIKLUS ICOFR', margin, y);
-  y += 4;
+  doc.text('LEMBAR PENGESAHAN DAN OTORISASI SIKLUS ICOFR', margin, headerY);
 
   opts.signoffs.forEach((sign, idx) => {
-    const x = margin + idx * (boxWidth + 4);
+    const coord = layout.coordinates[idx];
+    const { x, y, width: boxWidth, height: boxHeight } = coord;
 
     // Box border
     doc.setDrawColor(203, 213, 225);
@@ -209,7 +245,7 @@ export function drawSignoffBlock(builder: RegulatoryPdfBuilder, opts: SignoffOpt
     doc.text(dateStr, x + 3, y + 25, { maxWidth: boxWidth - 6 });
   });
 
-  return y + boxHeight + 6;
+  return layout.y;
 }
 
 export function drawRegulatoryTable(builder: RegulatoryPdfBuilder, opts: TableOptions): number {
