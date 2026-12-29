@@ -17,6 +17,19 @@
     "mockBadge": "SIMULATION / MOCK",
     "mockNotice": "Demo mode: simulated digital signature (not certified by BSSN/BSrE)."
   },
+  "approvalMode": {
+    "title": "Workflow Approval Mode",
+    "defaultLabel": "Organization Default",
+    "builtIn": "Built-in Approval (App)",
+    "builtInDesc": "Standard internal approval without cryptographic PDF signing.",
+    "eSignature": "E-Signature",
+    "eSignatureDesc": "Cryptographic or simulated PDF signing with serial signing chain.",
+    "providerLabel": "E-Signature Provider",
+    "providerMock": "Mock / Demo (Simulation)",
+    "providerBsre": "BSSN Be-Sign / BSrE",
+    "overrideLabel": "DoD Appendix 10 Override",
+    "overrideInherit": "Follow organization default"
+  },
   "fieldLocationNote": "Field location recorded (GPS phase 1, not forensic-verified)",
   "footerText": "© 2026 GRC Integra - Internal Control Over Financial Reporting Lifecycle Platform",
   "title": "Reports & Exports",
