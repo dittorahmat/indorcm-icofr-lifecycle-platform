@@ -276,7 +276,7 @@ describe('parseOcrResponse', () => {
   });
 
   it('forbids extracting arrow/edge labels as reference circle nodes (#291)', () => {
-    const prompt = buildOcrPrompt('data:image/jpeg;base64,abc');
+    const prompt = buildOcrPrompt({ image: 'data:image/jpeg;base64,abc' });
     expect(prompt.systemInstruction).toMatch(/LABEL PANAH/i);
     expect(prompt.systemInstruction).toMatch(/edge\.label|properti "label" pada edge/i);
     expect(prompt.systemInstruction).toMatch(/reference/i);
