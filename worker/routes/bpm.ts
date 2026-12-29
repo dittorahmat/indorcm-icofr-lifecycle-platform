@@ -116,7 +116,7 @@ bpm.post('/bpm-diagrams/ocr', rbac(['Line 1', 'Admin']), async (c) => {
     apiKey: apiKey,
     baseUrl: c.env.AI_BASE_URL,
     embeddingModel: c.env.AI_EMBEDDING_MODEL,
-    chatModel: c.env.AI_CHAT_MODEL,
+    chatModel: c.env.AI_OCR_MODEL || c.env.AI_CHAT_MODEL,
   });
 
   const { systemInstruction, messages, temperature } = buildOcrPrompt({ image: body.image });

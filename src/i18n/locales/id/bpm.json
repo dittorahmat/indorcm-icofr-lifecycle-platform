@@ -531,6 +531,8 @@
     "reviewTitle": "Tinjau & Sesuaikan Alur Proses Bisnis",
     "originalImage": "Gambar Asli",
     "shapeDetection": "Deteksi Bentuk (SK-5)",
+    "copyDebugJson": "Salin JSON OCR",
+    "debugJsonCopied": "JSON debug OCR berhasil disalin",
     "pageLabel": "Halaman PDF:",
     "pageNumber": "Halaman {{page}}",
     "sourceAlt": "Diagram sumber",

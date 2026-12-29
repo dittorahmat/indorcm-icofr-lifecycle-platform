@@ -1,12 +1,22 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import React from 'react';
 import { OcrReviewView } from '../OcrReviewView';
 import { strictT } from '@/test/mock-i18n';
 
 // Mock ReactFlow to keep the test lightweight and avoid WebGL/Canvas rendering requirements
 vi.mock('reactflow', () => ({
-  default: ({ children }: { children: React.ReactNode }) => <div data-testid="mock-react-flow">{children}</div>,
+  default: ({
+    children,
+    minZoom,
+  }: {
+    children: React.ReactNode;
+    minZoom?: number;
+  }) => (
+    <div data-testid="mock-react-flow" data-min-zoom={minZoom}>
+      {children}
+    </div>
+  ),
   Background: () => <div data-testid="mock-bg" />,
   BackgroundVariant: { Dots: 'dots' },
   Controls: () => <div data-testid="mock-controls" />,
@@ -84,5 +94,35 @@ describe('OcrReviewView visual comparison & split-view reference', () => {
     const canvas = screen.getByTestId('mock-react-flow').closest('div[class*="h-[320px]"]');
     expect(canvas).not.toBeNull();
     expect(canvas?.className).toContain('lg:h-[420px]');
+    expect(screen.getByTestId('mock-react-flow')).toHaveAttribute('data-min-zoom', '0.15');
+  });
+
+  it('copies OCR debug JSON payload when the DEV-only button is clicked (#288)', () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+
+    render(
+      <OcrReviewView {...dummyProps}>
+        <div>Content</div>
+      </OcrReviewView>
+    );
+
+    const copyButton = screen.getByRole('button', { name: 'bpm:ocr.copyDebugJson' });
+    fireEvent.click(copyButton);
+
+    expect(writeText).toHaveBeenCalledTimes(1);
+    const parsed = JSON.parse(writeText.mock.calls[0][0] as string) as {
+      nodes: unknown[];
+      edges: unknown[];
+      warnings: unknown[];
+      exportedAt: string;
+    };
+    expect(parsed.nodes).toHaveLength(1);
+    expect(parsed.edges).toEqual([]);
+    expect(parsed.warnings).toEqual([]);
+    expect(typeof parsed.exportedAt).toBe('string');
   });
 });

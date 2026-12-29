@@ -531,6 +531,8 @@
     "reviewTitle": "Review & Adjust Business Process Flow",
     "originalImage": "Original Image",
     "shapeDetection": "Shape Detection (SK-5)",
+    "copyDebugJson": "Copy OCR JSON",
+    "debugJsonCopied": "OCR debug JSON copied to clipboard",
     "pageLabel": "PDF pages:",
     "pageNumber": "Page {{page}}",
     "sourceAlt": "Source diagram",

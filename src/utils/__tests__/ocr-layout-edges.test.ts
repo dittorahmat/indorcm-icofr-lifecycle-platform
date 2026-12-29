@@ -71,4 +71,20 @@ describe('resolveEdgeHandles', () => {
     expect(edge.sourceHandle).toBe('left-src');
     expect(edge.targetHandle).toBe('right-tgt');
   });
+
+  it('replaces unknown model-supplied handle IDs with geometry-picked canonical handles (#293)', () => {
+    const edges: OcrRawEdge[] = [
+      { id: 'e1', source: 'a', target: 'b', sourceHandle: 'unknown-src', targetHandle: 'bogus-tgt' },
+    ];
+    const [edge] = resolveEdgeHandles(
+      edges,
+      centers({
+        a: { x: 100, y: 100 },
+        b: { x: 400, y: 100 },
+      }),
+    );
+
+    expect(edge.sourceHandle).toBe('right');
+    expect(edge.targetHandle).toBe('left');
+  });
 });

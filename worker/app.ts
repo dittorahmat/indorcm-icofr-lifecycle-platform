@@ -59,6 +59,7 @@ export interface HonoEnv {
     AI_BASE_URL?: string;
     AI_EMBEDDING_MODEL?: string;
     AI_CHAT_MODEL?: string;
+    AI_OCR_MODEL?: string;
     AI_CACHE_TTL_SUGGEST_MS?: string;
     AI_CACHE_TTL_CHAT_MS?: string;
     AI_CACHE_TTL_RETRIEVAL_MS?: string;

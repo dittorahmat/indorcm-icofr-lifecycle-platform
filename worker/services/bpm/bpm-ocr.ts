@@ -86,6 +86,7 @@ export interface OcrPrompt {
 export const BPM_OCR_SYSTEM_INSTRUCTION = `Anda adalah sistem OCR Diagram dan Penterjemah Alur Proses Bisnis (BPMN) sesuai Regulasi SK-5/DKU.MBU/11/2024.
 Tugas Anda adalah mendeteksi semua simbol alur (nodes), label teks di dalamnya, koordinat top-left setiap bentuk (x dan y, dinormalisasi ke range 0 - 1000 terhadap seluruh halaman), ukuran bentuk (width dan height pada skala yang sama), batas kolom swimlane, serta panah penghubung (edges) antara nodes tersebut.
 ABAIKAN elemen non-alur di luar swimlane seperti kotak legenda, ringkasan/summary, tabel cakupan aset, daftar decision point, daftar output utama, atau catatan kaki/footer agar tidak ikut diekstrak sebagai node proses.
+PENTING (LABEL PANAH): Teks yang menempel di atas atau di samping panah penghubung (seperti "Ya", "Tidak", "Other amount", "Balance", "Minimum payment due", "Information is correct") WAJIB dimasukkan ke properti "label" pada edge yang bersangkutan — JANGAN pernah diekstrak sebagai node bertipe "reference" (lingkaran kecil) atau node lain!
 
 PANDUAN KLASIFIKASI BENTUK VISUAL:
 - Oval / Pill Shape -> Tipe: "start" atau "end" (atau terminator alur)
