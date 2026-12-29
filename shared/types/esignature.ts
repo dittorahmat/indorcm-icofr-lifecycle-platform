@@ -1,5 +1,24 @@
 export type ESignatureProviderType = 'none' | 'mock' | 'bsre';
 
+export type ApprovalMode = 'built_in' | 'esignature';
+
+export interface ApprovalPolicyOverride {
+  mode: ApprovalMode;
+  provider?: Exclude<ESignatureProviderType, 'none'>;
+}
+
+export interface ApprovalPolicyConfig {
+  defaultMode: ApprovalMode;
+  defaultProvider: Exclude<ESignatureProviderType, 'none'>;
+  overrides?: Record<string, ApprovalPolicyOverride>;
+}
+
+export interface ResolvedApprovalPolicy {
+  mode: ApprovalMode;
+  provider: ESignatureProviderType;
+  isOverride: boolean;
+}
+
 export const DEFAULT_ESIGNATURE_PROVIDER: ESignatureProviderType = 'mock';
 
 export type ESignatureVisualMode = 'visible' | 'invisible';

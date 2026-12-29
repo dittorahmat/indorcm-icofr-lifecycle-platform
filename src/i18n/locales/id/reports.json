@@ -17,6 +17,19 @@
     "mockBadge": "SIMULASI / MOCK",
     "mockNotice": "Mode demo: tanda tangan digital simulasi (bukan sertifikat BSSN/BSrE)."
   },
+  "approvalMode": {
+    "title": "Mode Persetujuan Alur Kerja",
+    "defaultLabel": "Default Organisasi",
+    "builtIn": "Built-in Approval (Aplikasi)",
+    "builtInDesc": "Persetujuan internal standar tanpa tanda tangan kriptografis PDF.",
+    "eSignature": "E-Signature",
+    "eSignatureDesc": "Tanda tangan PDF kriptografis atau simulasi dengan rantai serial.",
+    "providerLabel": "Provider E-Signature",
+    "providerMock": "Mock / Demo (Simulasi)",
+    "providerBsre": "BSSN Be-Sign / BSrE",
+    "overrideLabel": "Override DoD Lampiran 10",
+    "overrideInherit": "Ikuti default organisasi"
+  },
   "fieldLocationNote": "Lokasi lapangan tercatat (GPS fase 1, bukan verifikasi forensik)",
   "footerText": "© 2026 GRC Integra - Internal Control Over Financial Reporting Lifecycle Platform",
   "title": "Laporan & Ekspor",
