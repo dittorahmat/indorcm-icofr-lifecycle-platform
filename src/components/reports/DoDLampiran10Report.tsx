@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '@/components/ui/card';
 import type { SignatureRequestView } from '../../../shared/types/esignature';
+import { createMockSignatureRequest } from './dod/mock-signature';
 import { DoDReportHeader } from './dod/DoDReportHeader';
 import { DoDSummaryCards } from './dod/DoDSummaryCards';
 import { DoDFilterBar } from './dod/DoDFilterBar';
@@ -37,31 +38,7 @@ export function DoDLampiran10Report({
   } = useDoDReport({ deficiencies, controls, fiscalYear, t });
 
   const handleMockSign = () => {
-    const now = new Date().toISOString();
-    setMockRequest({
-      id: `mock-req-${fiscalYear}`,
-      sourceDocType: 'dod_lampiran_10',
-      sourceDocId: `dod-${fiscalYear}`,
-      provider: 'mock',
-      visualMode: 'visible',
-      status: 'completed',
-      currentStepIndex: 0,
-      steps: [
-        {
-          id: `mock-step-${fiscalYear}`,
-          stepIndex: 0,
-          signerUserId: 'demo-user',
-          signerRole: 'Preparer',
-          status: 'signed',
-          providerRefId: `mock-${Date.now()}`,
-          failureReason: null,
-          signedAt: now,
-        },
-      ],
-      snapshots: [],
-      createdAt: now,
-      updatedAt: now,
-    });
+    setMockRequest(createMockSignatureRequest('dod_lampiran_10', `dod-${fiscalYear}`));
   };
 
   return (
