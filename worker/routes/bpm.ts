@@ -17,6 +17,7 @@ import {
 import { getStorageBucket } from "../lib/storage";
 import {
   MAX_OVERLAY_IMAGE_BYTES,
+  OVERLAY_IMAGE_ERRORS,
   resolveOverlayImageExtension,
 } from "@shared/bpm-overlay";
 
@@ -53,15 +54,15 @@ bpm.post('/bpm-diagrams/overlay-image', rbac(['Line 1', 'Admin']), async (c) => 
   const formData = await c.req.formData();
   const file = formData.get('file');
   if (!file || typeof file === 'string') {
-    return bad(c, 'OVERLAY_IMAGE_REQUIRED', 400, 'Image file is required');
+    return bad(c, OVERLAY_IMAGE_ERRORS.REQUIRED, 400, 'Image file is required');
   }
 
   const ext = resolveOverlayImageExtension(file.type, file.name);
   if (!ext) {
-    return bad(c, 'OVERLAY_IMAGE_INVALID_TYPE', 400, 'Only PNG, JPG, and WebP images are supported');
+    return bad(c, OVERLAY_IMAGE_ERRORS.INVALID_TYPE, 400, 'Only PNG, JPG, and WebP images are supported');
   }
   if (file.size > MAX_OVERLAY_IMAGE_BYTES) {
-    return bad(c, 'OVERLAY_IMAGE_TOO_LARGE', 400, 'Image exceeds 10 MB limit');
+    return bad(c, OVERLAY_IMAGE_ERRORS.TOO_LARGE, 400, 'Image exceeds 10 MB limit');
   }
 
   const contentType = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
@@ -86,12 +87,12 @@ bpm.get('/bpm-diagrams/overlay-image', async (c) => {
   const key = c.req.query('key');
   const expectedPrefix = `bpm-overlay/${orgId}/`;
   if (!key || !key.startsWith(expectedPrefix) || key.includes('..')) {
-    return bad(c, 'OVERLAY_IMAGE_INVALID_KEY', 400, 'Invalid image key');
+    return bad(c, OVERLAY_IMAGE_ERRORS.INVALID_KEY, 400, 'Invalid image key');
   }
 
   const bucket = getStorageBucket(c);
   const obj = await bucket.get(key);
-  if (!obj) return notFound(c, 'OVERLAY_IMAGE_NOT_FOUND');
+  if (!obj) return notFound(c, OVERLAY_IMAGE_ERRORS.NOT_FOUND);
 
   const headers = new Headers();
   obj.writeHttpMetadata(headers);

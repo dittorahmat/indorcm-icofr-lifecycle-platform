@@ -30,6 +30,14 @@ export type AllowedOverlayMime = keyof typeof ALLOWED_OVERLAY_IMAGE_TYPES;
 
 export const MAX_OVERLAY_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
 
+export const OVERLAY_IMAGE_ERRORS = {
+  REQUIRED: 'OVERLAY_IMAGE_REQUIRED',
+  INVALID_TYPE: 'OVERLAY_IMAGE_INVALID_TYPE',
+  TOO_LARGE: 'OVERLAY_IMAGE_TOO_LARGE',
+  INVALID_KEY: 'OVERLAY_IMAGE_INVALID_KEY',
+  NOT_FOUND: 'OVERLAY_IMAGE_NOT_FOUND',
+} as const;
+
 export function resolveOverlayImageExtension(mimeType: string | undefined | null, filename?: string): string | null {
   const normalized = (mimeType || '').toLowerCase().trim();
   if (normalized in ALLOWED_OVERLAY_IMAGE_TYPES) {

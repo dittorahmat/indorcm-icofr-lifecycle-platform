@@ -3,6 +3,14 @@ import { RefreshCw, MapPin, Image as ImageIcon, Workflow } from 'lucide-react';
 import 'reactflow/dist/style.css';
 import { cn } from '@/lib/utils';
 import { isOverlayNode } from '@shared/bpm-overlay';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { RegulatoryPropertySheet } from './properties/RegulatoryPropertySheet';
 import { BPMCanvasToolbar } from './editor/BPMCanvasToolbar';
 import { BPMDocumentView } from './editor/BPMDocumentView';
@@ -285,48 +293,42 @@ export function BPMEditor({ diagramId, subProcess, workingYear, currentGL, bpmPr
       />
 
       {/* --- Replace Background Image Confirmation --- */}
-      {overlay.pendingReplaceFile && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t('bpm:overlay.replaceConfirmTitle')}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
-        >
-          <div className="w-full max-w-md space-y-4 rounded-lg border border-border bg-card p-6 shadow-lg">
-            <div className="space-y-1.5">
-              <h2 className="text-base font-semibold text-foreground">
-                {t('bpm:overlay.replaceConfirmTitle')}
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                {t('bpm:overlay.replaceConfirmDescription')}
-              </p>
-            </div>
-            <div className="flex flex-wrap justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => overlay.setPendingReplaceFile(null)}
-                className="inline-flex min-h-[44px] items-center rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground hover:bg-muted sm:min-h-0 sm:h-8"
-              >
-                {t('common:actions.cancel')}
-              </button>
-              <button
-                type="button"
-                onClick={() => overlay.confirmReplaceImage(false)}
-                className="inline-flex min-h-[44px] items-center rounded-md border border-destructive/50 bg-card px-3 text-xs font-medium text-destructive hover:bg-destructive/10 sm:min-h-0 sm:h-8"
-              >
-                {t('bpm:overlay.resetPins')}
-              </button>
-              <button
-                type="button"
-                onClick={() => overlay.confirmReplaceImage(true)}
-                className="inline-flex min-h-[44px] items-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90 sm:min-h-0 sm:h-8"
-              >
-                {t('bpm:overlay.keepPins')}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <Dialog
+        open={Boolean(overlay.pendingReplaceFile)}
+        onOpenChange={(open) => {
+          if (!open) overlay.setPendingReplaceFile(null);
+        }}
+      >
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t('bpm:overlay.replaceConfirmTitle')}</DialogTitle>
+            <DialogDescription>{t('bpm:overlay.replaceConfirmDescription')}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="flex flex-wrap justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => overlay.setPendingReplaceFile(null)}
+              className="inline-flex min-h-[44px] items-center rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground hover:bg-muted sm:min-h-0 sm:h-8"
+            >
+              {t('common:actions.cancel')}
+            </button>
+            <button
+              type="button"
+              onClick={() => overlay.confirmReplaceImage(false)}
+              className="inline-flex min-h-[44px] items-center rounded-md border border-destructive/50 bg-card px-3 text-xs font-medium text-destructive hover:bg-destructive/10 sm:min-h-0 sm:h-8"
+            >
+              {t('bpm:overlay.resetPins')}
+            </button>
+            <button
+              type="button"
+              onClick={() => overlay.confirmReplaceImage(true)}
+              className="inline-flex min-h-[44px] items-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90 sm:min-h-0 sm:h-8"
+            >
+              {t('bpm:overlay.keepPins')}
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* --- OCR Diagram Import & Review Dialog --- */}
       <BPMOcrModal
