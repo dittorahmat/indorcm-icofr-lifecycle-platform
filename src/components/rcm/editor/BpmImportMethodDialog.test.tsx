@@ -20,7 +20,7 @@ describe('BpmImportMethodDialog', () => {
       />,
     );
 
-    fireEvent.click(screen.getByText('Auto-Convert (OCR)'));
+    fireEvent.click(screen.getByText('overlay.importDialog.ocrTitle'));
     expect(onOpenChange).toHaveBeenCalledWith(false);
     expect(onSelectOcr).toHaveBeenCalledTimes(1);
   });
@@ -37,7 +37,7 @@ describe('BpmImportMethodDialog', () => {
     );
 
     const file = new File(['png-bytes'], 'flow.png', { type: 'image/png' });
-    fireEvent.change(screen.getByLabelText('Upload As-Is flowchart image'), {
+    fireEvent.change(screen.getByLabelText('overlay.importDialog.fileInputLabel'), {
       target: { files: [file] },
     });
     expect(onSelectAsIsImage).toHaveBeenCalledWith(file);

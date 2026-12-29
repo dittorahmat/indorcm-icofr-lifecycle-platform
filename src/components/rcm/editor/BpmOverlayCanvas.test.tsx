@@ -18,7 +18,7 @@ const sampleImage = {
 describe('BpmOverlayCanvas', () => {
   it('renders empty state when no overlayImage is provided', () => {
     render(<BpmOverlayCanvas overlayImage={null} pins={[]} />);
-    expect(screen.getByText('No As-Is flowchart image uploaded yet.')).toBeInTheDocument();
+    expect(screen.getByText('overlay.emptyState')).toBeInTheDocument();
   });
 
   it('renders background image and Control Pins and handles pin clicks', () => {
@@ -33,7 +33,7 @@ describe('BpmOverlayCanvas', () => {
       />,
     );
 
-    expect(screen.getByAltText('As-Is Image')).toHaveAttribute('src', sampleImage.url);
+    expect(screen.getByAltText('overlay.modeOverlay')).toHaveAttribute('src', sampleImage.url);
     fireEvent.click(screen.getByRole('button', { name: 'Ref 1.1 Review PO (1)' }));
     expect(onPinClick).toHaveBeenCalledWith('pin-1');
   });
@@ -49,7 +49,7 @@ describe('BpmOverlayCanvas', () => {
       />,
     );
 
-    fireEvent.click(screen.getByAltText('As-Is Image'));
+    fireEvent.click(screen.getByAltText('overlay.modeOverlay'));
     expect(onPlacePin).toHaveBeenCalledTimes(1);
 
     rerender(
@@ -61,7 +61,7 @@ describe('BpmOverlayCanvas', () => {
         onPlacePin={onPlacePin}
       />,
     );
-    fireEvent.click(screen.getByAltText('As-Is Image'));
+    fireEvent.click(screen.getByAltText('overlay.modeOverlay'));
     expect(onPlacePin).toHaveBeenCalledTimes(1);
   });
 });
