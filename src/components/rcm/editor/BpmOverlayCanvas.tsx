@@ -76,7 +76,7 @@ export const BpmOverlayCanvas: React.FC<BpmOverlayCanvasProps> = ({
       role="region"
       tabIndex={0}
       aria-label={t('overlay.modeOverlay')}
-      className="h-full w-full overflow-auto rounded-lg border border-border bg-muted/20 p-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+      className="@container h-full w-full overflow-auto rounded-lg border border-border bg-muted/20 p-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
     >
       <div
         ref={containerRef}

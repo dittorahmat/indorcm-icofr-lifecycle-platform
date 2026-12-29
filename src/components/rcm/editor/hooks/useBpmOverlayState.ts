@@ -7,7 +7,6 @@ interface UseBpmOverlayStateArgs {
   diagramMetadata?: Record<string, unknown> | null;
   setNodes: React.Dispatch<React.SetStateAction<Node[]>>;
   setDirty: (dirty: boolean) => void;
-  onSaveMetadata?: (nextMeta: Record<string, unknown>) => void;
 }
 
 function measureImageDimensions(file: File): Promise<{ width: number; height: number }> {

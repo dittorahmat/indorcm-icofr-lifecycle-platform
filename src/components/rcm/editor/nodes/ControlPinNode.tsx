@@ -44,14 +44,14 @@ export const ControlPinNode: React.FC<ControlPinNodeProps> = memo(({ data, selec
         'inline-flex h-7 min-w-[44px] items-center justify-center gap-1 rounded-full border px-2 text-xs font-semibold shadow-sm transition-transform select-none',
         isLinked
           ? 'border-primary bg-primary text-primary-foreground'
-          : 'border-amber-500 bg-background text-foreground',
+          : 'border-border bg-muted text-foreground',
         selected && 'ring-2 ring-ring ring-offset-2 ring-offset-background scale-105',
       )}
     >
       {isLinked ? (
         <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       ) : (
-        <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+        <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
       )}
       <span className="leading-none">{badgeText}</span>
     </div>

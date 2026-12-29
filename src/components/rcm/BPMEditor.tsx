@@ -61,7 +61,7 @@ export function BPMEditor({ diagramId, subProcess, workingYear, currentGL, bpmPr
                   onClick={() => view.setDocumentView(false)}
                   className="inline-flex min-h-[44px] items-center rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground hover:bg-muted sm:min-h-0 sm:h-8"
                 >
-                  {t('common:close', 'Close')}
+                  {t('common:actions.close')}
                 </button>
               </div>
               <BpmOverlayCanvas
@@ -74,90 +74,28 @@ export function BPMEditor({ diagramId, subProcess, workingYear, currentGL, bpmPr
             </div>
           ) : (
             <BPMDocumentView
-            subProcess={subProcess}
-            workingYear={workingYear}
-            isDirty={state.isDirty}
-            fsliName={state.diagram?.fsliName || 'N/A'}
-            nodes={graph.nodes}
-            edges={graph.edges}
-            globalScale={state.globalScale}
-            signatures={state.signatures}
-            onChangeSignature={(key, val) => state.setSignatures((prev) => ({ ...prev, [key]: val }))}
-            isLocked={state.isLocked}
-            nodeTypes={bpmNodeTypes}
-            edgeTypes={bpmEdgeTypes}
-            onInit={(instance) => view.setRfInstance(instance)}
-            onClose={() => view.setDocumentView(false)}
-            onExportToImage={persistence.exportToImage}
-          />
+              subProcess={subProcess}
+              workingYear={workingYear}
+              isDirty={state.isDirty}
+              fsliName={state.diagram?.fsliName || 'N/A'}
+              nodes={graph.nodes}
+              edges={graph.edges}
+              globalScale={state.globalScale}
+              signatures={state.signatures}
+              onChangeSignature={(key, val) => state.setSignatures((prev) => ({ ...prev, [key]: val }))}
+              isLocked={state.isLocked}
+              nodeTypes={bpmNodeTypes}
+              edgeTypes={bpmEdgeTypes}
+              onInit={(instance) => view.setRfInstance(instance)}
+              onClose={() => view.setDocumentView(false)}
+              onExportToImage={persistence.exportToImage}
+            />
           )
         ) : (
           <div className="flex-1 flex flex-col h-full overflow-hidden">
             {/* Dedicated Top Canvas Toolbar (desktop only; hidden on mobile) */}
             <div className="hidden md:block">
-              {/* Dual-Mode Canvas Switcher: Interactive Diagram vs As-Is Overlay Canvas */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-card px-3 py-1.5">
-              <div className="inline-flex items-center rounded-md border border-border bg-muted/40 p-0.5">
-                <button
-                  type="button"
-                  onClick={() => overlay.setCanvasMode('diagram')}
-                  aria-pressed={overlay.canvasMode === 'diagram'}
-                  className={cn(
-                    'inline-flex min-h-[44px] items-center gap-1.5 rounded px-2.5 text-xs font-medium transition-colors sm:min-h-0 sm:h-7',
-                    overlay.canvasMode === 'diagram'
-                      ? 'bg-background text-foreground shadow-sm'
-                      : 'text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  <Workflow className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{t('bpm:overlay.modeDiagram')}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => overlay.setCanvasMode('overlay')}
-                  aria-pressed={overlay.canvasMode === 'overlay'}
-                  className={cn(
-                    'inline-flex min-h-[44px] items-center gap-1.5 rounded px-2.5 text-xs font-medium transition-colors sm:min-h-0 sm:h-7',
-                    overlay.canvasMode === 'overlay'
-                      ? 'bg-background text-foreground shadow-sm'
-                      : 'text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{t('bpm:overlay.modeOverlay')}</span>
-                </button>
-              </div>
-
-              {overlay.canvasMode === 'overlay' && !state.isLocked && (
-                <button
-                  type="button"
-                  onClick={() => overlay.setAddPinMode((v) => !v)}
-                  aria-pressed={overlay.addPinMode}
-                  className={cn(
-                    'inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors sm:min-h-0 sm:h-7',
-                    overlay.addPinMode
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border bg-card text-foreground hover:bg-muted',
-                  )}
-                >
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{overlay.addPinMode ? t('bpm:overlay.addPinActive') : t('bpm:overlay.addPin')}</span>
-                </button>
-              )}
-            </div>
-
-            {overlay.canvasMode === 'overlay' ? (
-              <BpmOverlayCanvas
-                overlayImage={overlay.overlayImage}
-                pins={overlayPins}
-                selectedPinId={selection.selectedNode?.id ?? null}
-                addPinMode={overlay.addPinMode}
-                readOnly={state.isLocked}
-                onPinClick={selection.openPropertiesForNode}
-                onPlacePin={overlay.handlePlacePin}
-              />
-            ) : (
-            <BPMCanvasToolbar
+              <BPMCanvasToolbar
                 subProcess={subProcess}
                 canUndo={graph.canUndo}
                 canRedo={graph.canRedo}
@@ -184,68 +122,6 @@ export function BPMEditor({ diagramId, subProcess, workingYear, currentGL, bpmPr
             </div>
 
             {/* Sheet Tabs Bar (Multi-Sheet Navigation) */}
-            {/* Dual-Mode Canvas Switcher: Interactive Diagram vs As-Is Overlay Canvas */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-card px-3 py-1.5">
-              <div className="inline-flex items-center rounded-md border border-border bg-muted/40 p-0.5">
-                <button
-                  type="button"
-                  onClick={() => overlay.setCanvasMode('diagram')}
-                  aria-pressed={overlay.canvasMode === 'diagram'}
-                  className={cn(
-                    'inline-flex min-h-[44px] items-center gap-1.5 rounded px-2.5 text-xs font-medium transition-colors sm:min-h-0 sm:h-7',
-                    overlay.canvasMode === 'diagram'
-                      ? 'bg-background text-foreground shadow-sm'
-                      : 'text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  <Workflow className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{t('bpm:overlay.modeDiagram')}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => overlay.setCanvasMode('overlay')}
-                  aria-pressed={overlay.canvasMode === 'overlay'}
-                  className={cn(
-                    'inline-flex min-h-[44px] items-center gap-1.5 rounded px-2.5 text-xs font-medium transition-colors sm:min-h-0 sm:h-7',
-                    overlay.canvasMode === 'overlay'
-                      ? 'bg-background text-foreground shadow-sm'
-                      : 'text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{t('bpm:overlay.modeOverlay')}</span>
-                </button>
-              </div>
-
-              {overlay.canvasMode === 'overlay' && !state.isLocked && (
-                <button
-                  type="button"
-                  onClick={() => overlay.setAddPinMode((v) => !v)}
-                  aria-pressed={overlay.addPinMode}
-                  className={cn(
-                    'inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors sm:min-h-0 sm:h-7',
-                    overlay.addPinMode
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border bg-card text-foreground hover:bg-muted',
-                  )}
-                >
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{overlay.addPinMode ? t('bpm:overlay.addPinActive') : t('bpm:overlay.addPin')}</span>
-                </button>
-              )}
-            </div>
-
-            {overlay.canvasMode === 'overlay' ? (
-              <BpmOverlayCanvas
-                overlayImage={overlay.overlayImage}
-                pins={overlayPins}
-                selectedPinId={selection.selectedNode?.id ?? null}
-                addPinMode={overlay.addPinMode}
-                readOnly={state.isLocked}
-                onPinClick={selection.openPropertiesForNode}
-                onPlacePin={overlay.handlePlacePin}
-              />
-            ) : (
             <BPMCanvasSheetTabBar
               sheets={sheets.sheets}
               activeSheetId={sheets.activeSheetId}
