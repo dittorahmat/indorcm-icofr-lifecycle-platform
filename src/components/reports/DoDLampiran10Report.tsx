@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '@/components/ui/card';
+import type { SignatureRequestView } from '../../../shared/types/esignature';
 import { DoDReportHeader } from './dod/DoDReportHeader';
 import { DoDSummaryCards } from './dod/DoDSummaryCards';
 import { DoDFilterBar } from './dod/DoDFilterBar';
@@ -17,6 +19,7 @@ export function DoDLampiran10Report({
   fiscalYear = new Date().getFullYear(),
 }: DoDLampiran10ReportProps) {
   const { t } = useTranslation(['reports', 'common']);
+  const [mockRequest, setMockRequest] = useState<SignatureRequestView | null>(null);
   const {
     filteredRows,
     counters,
@@ -32,6 +35,34 @@ export function DoDLampiran10Report({
     handlePrint,
     handleExportExcel,
   } = useDoDReport({ deficiencies, controls, fiscalYear, t });
+
+  const handleMockSign = () => {
+    const now = new Date().toISOString();
+    setMockRequest({
+      id: `mock-req-${fiscalYear}`,
+      sourceDocType: 'dod_lampiran_10',
+      sourceDocId: `dod-${fiscalYear}`,
+      provider: 'mock',
+      visualMode: 'visible',
+      status: 'completed',
+      currentStepIndex: 0,
+      steps: [
+        {
+          id: `mock-step-${fiscalYear}`,
+          stepIndex: 0,
+          signerUserId: 'demo-user',
+          signerRole: 'Preparer',
+          status: 'signed',
+          providerRefId: `mock-${Date.now()}`,
+          failureReason: null,
+          signedAt: now,
+        },
+      ],
+      snapshots: [],
+      createdAt: now,
+      updatedAt: now,
+    });
+  };
 
   return (
     <Card className="border border-border shadow-sm rounded-lg bg-card">
@@ -71,7 +102,10 @@ export function DoDLampiran10Report({
 
         <DoDTable rows={filteredRows} showFullTable={showFullTable} />
 
-        <DoDSignOff />
+        <DoDSignOff
+          signatureRequest={mockRequest}
+          onSign={handleMockSign}
+        />
       </CardContent>
     </Card>
   );
