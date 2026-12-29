@@ -47,6 +47,21 @@ export class NoneESignatureProvider implements ESignatureProvider {
 }
 
 /**
+ * Mock/demo provider simulating a real signing flow without external BSrE calls.
+ * Always emits a `mock-` providerRefId so demo signatures are distinguishable in audits.
+ */
+export class MockESignatureProvider implements ESignatureProvider {
+  readonly type: ESignatureProviderType = 'mock';
+
+  async sign(input: ESignatureSignInput): Promise<ESignatureSignResult> {
+    return {
+      signedPdfBytes: input.pdfBytes,
+      providerRefId: `mock-${Date.now()}`,
+    };
+  }
+}
+
+/**
  * BSSN BSrE / Be-Sign REST API adapter.
  * Passphrase is strictly pass-through in memory and MUST NOT be logged or persisted.
  */
@@ -118,5 +133,8 @@ export function createESignatureProvider(config: ESignatureProviderConfig): ESig
     }
     return new BsreESignatureProvider(config.baseUrl, config.credentials ?? null);
   }
-  return new NoneESignatureProvider();
+  if (config.provider === 'none') {
+    return new NoneESignatureProvider();
+  }
+  return new MockESignatureProvider();
 }

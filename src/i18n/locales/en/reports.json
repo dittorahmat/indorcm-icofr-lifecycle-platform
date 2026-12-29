@@ -13,7 +13,9 @@
     "statusCompleted": "Completed",
     "statusPending": "Pending",
     "statusFailed": "Failed — prior snapshot preserved",
-    "approveInternal": "Internal Approval Recorded"
+    "approveInternal": "Internal Approval Recorded",
+    "mockBadge": "SIMULATION / MOCK",
+    "mockNotice": "Demo mode: simulated digital signature (not certified by BSSN/BSrE)."
   },
   "fieldLocationNote": "Field location recorded (GPS phase 1, not forensic-verified)",
   "footerText": "© 2026 GRC Integra - Internal Control Over Financial Reporting Lifecycle Platform",

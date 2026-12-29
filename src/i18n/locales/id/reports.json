@@ -13,7 +13,9 @@
     "statusCompleted": "Selesai",
     "statusPending": "Menunggu",
     "statusFailed": "Gagal — snapshot sebelumnya tetap aman",
-    "approveInternal": "Persetujuan Internal Tercatat"
+    "approveInternal": "Persetujuan Internal Tercatat",
+    "mockBadge": "SIMULASI / MOCK",
+    "mockNotice": "Mode demo: tanda tangan digital simulasi (bukan sertifikat BSSN/BSrE)."
   },
   "fieldLocationNote": "Lokasi lapangan tercatat (GPS fase 1, bukan verifikasi forensik)",
   "footerText": "© 2026 GRC Integra - Internal Control Over Financial Reporting Lifecycle Platform",

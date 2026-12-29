@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { CheckCircle2, Download, KeyRound, Loader2, ShieldAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type {
-  ESignatureProviderType,
-  SignatureRequestView,
+import {
+  DEFAULT_ESIGNATURE_PROVIDER,
+  type ESignatureProviderType,
+  type SignatureRequestView,
 } from '../../../../shared/types/esignature';
 
 export interface DoDSignOffProps {
@@ -15,7 +16,7 @@ export interface DoDSignOffProps {
 }
 
 export function DoDSignOff({
-  provider = 'none',
+  provider = DEFAULT_ESIGNATURE_PROVIDER,
   signatureRequest = null,
   onSign,
   onDownloadLatest,
@@ -71,12 +72,17 @@ export function DoDSignOff({
         </div>
       </div>
 
-      {provider === 'bsre' && (
+      {(provider === 'bsre' || provider === 'mock') && (
         <div className="border border-border rounded-lg p-4 bg-card space-y-3 print:hidden">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
               <KeyRound className="h-4 w-4 text-primary" />
               {t('esignature.title')}
+              {provider === 'mock' && (
+                <span className="inline-flex items-center rounded border border-border bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+                  {t('esignature.mockBadge')}
+                </span>
+              )}
             </span>
             <span className="text-xs text-muted-foreground">
               {isCompleted
@@ -86,6 +92,10 @@ export function DoDSignOff({
                   : t('esignature.statusPending')}
             </span>
           </div>
+
+          {provider === 'mock' && (
+            <p className="text-xs text-muted-foreground">{t('esignature.mockNotice')}</p>
+          )}
 
           {hasFailed && (
             <div role="alert" className="flex items-center gap-2 text-xs text-destructive bg-destructive/10 border border-destructive/20 rounded-md px-3 py-2">

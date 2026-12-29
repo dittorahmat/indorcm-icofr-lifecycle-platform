@@ -10,6 +10,23 @@ vi.mock('react-i18next', () => ({
 }));
 
 describe('DoDSignOff', () => {
+  it('defaults to mock mode showing simulation badge and demo passphrase flow', async () => {
+    const onSign = vi.fn().mockResolvedValue(undefined);
+    render(<DoDSignOff onSign={onSign} />);
+
+    expect(screen.getByText('esignature.mockBadge')).toBeInTheDocument();
+    expect(screen.getByText('esignature.mockNotice')).toBeInTheDocument();
+
+    const input = screen.getByLabelText('esignature.passphraseLabel') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'demo-pass' } });
+    fireEvent.click(screen.getByRole('button', { name: 'esignature.signButton' }));
+
+    await waitFor(() => {
+      expect(onSign).toHaveBeenCalledWith('demo-pass');
+    });
+    expect(input.value).toBe('');
+  });
+
   it('hides BSrE passphrase input when provider is none', () => {
     render(<DoDSignOff provider="none" />);
     expect(screen.queryByLabelText('esignature.passphraseLabel')).toBeNull();
