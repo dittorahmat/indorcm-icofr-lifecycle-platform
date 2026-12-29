@@ -51,20 +51,15 @@ export function resolveEdgeHandles(edges: OcrRawEdge[], centers: Map<string, Edg
   return edges.map((edge) => {
     const source = centers.get(edge.source);
     const target = centers.get(edge.target);
+    const picked = source && target ? pickHandles(source, target) : undefined;
 
-    let sourceHandle = edge.sourceHandle;
-    let targetHandle = edge.targetHandle;
-
-    if ((!sourceHandle || !targetHandle) && source && target) {
-      const picked = pickHandles(source, target);
-      sourceHandle = sourceHandle || picked.sourceHandle;
-      targetHandle = targetHandle || picked.targetHandle;
-    }
+    const canonicalSource = canonicalizeHandleId(edge.sourceHandle, true);
+    const canonicalTarget = canonicalizeHandleId(edge.targetHandle, false);
 
     return {
       ...edge,
-      sourceHandle: canonicalizeHandleId(sourceHandle, true) ?? sourceHandle,
-      targetHandle: canonicalizeHandleId(targetHandle, false) ?? targetHandle,
+      sourceHandle: canonicalSource ?? picked?.sourceHandle ?? 'bottom',
+      targetHandle: canonicalTarget ?? picked?.targetHandle ?? 'top',
     };
   });
 }

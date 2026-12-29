@@ -15,11 +15,11 @@ import { nodeDimensionsOf, type NodeDimension } from '@shared/bpm-node-registry'
 const AVG_CHAR_PX = 6.6;
 const HORIZONTAL_PADDING_PX = 32;
 /** Extra height each additional wrapped line adds (registry height covers line 1). */
-const EXTRA_LINE_PX = 32;
-/** Rendered min-height for activity cards that include a role header (e.g. STAFF). */
-const ACTIVITY_CARD_MIN_HEIGHT_PX = 176;
+const EXTRA_LINE_PX = 18;
+/** Rendered min-height for compact activity cards (matches visual card height so handles stay attached). */
+const ACTIVITY_CARD_MIN_HEIGHT_PX = 84;
 /** Extra vertical buffer when a card wraps onto multiple lines. */
-const MULTI_LINE_BUFFER_PX = 20;
+const MULTI_LINE_BUFFER_PX = 8;
 const ACTIVITY_CARD_TYPES: ReadonlySet<string> = new Set([
   'activity',
   'external-process',
@@ -36,6 +36,7 @@ const WRAPPING_TEXT_BOX_TYPES: ReadonlySet<string> = new Set([
   'external-process',
   'automated-activity',
   'alternate-process',
+  'decision',
   'document',
   'multi-document',
   'data-media',

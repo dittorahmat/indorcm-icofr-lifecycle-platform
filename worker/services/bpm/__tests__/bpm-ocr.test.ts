@@ -274,4 +274,11 @@ describe('parseOcrResponse', () => {
     expect(BPM_OCR_AI_FAILED).toBe('BPM_OCR_AI_FAILED');
     expect(BPM_OCR_AI_FAILED).not.toBe(BPM_OCR_UNPARSEABLE);
   });
+
+  it('forbids extracting arrow/edge labels as reference circle nodes (#291)', () => {
+    const prompt = buildOcrPrompt({ image: 'data:image/jpeg;base64,abc' });
+    expect(prompt.systemInstruction).toMatch(/LABEL PANAH/i);
+    expect(prompt.systemInstruction).toMatch(/edge\.label|properti "label" pada edge/i);
+    expect(prompt.systemInstruction).toMatch(/reference/i);
+  });
 });

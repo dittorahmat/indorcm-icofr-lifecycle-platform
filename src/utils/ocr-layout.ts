@@ -15,7 +15,7 @@ import { hasUsableGeometry, layoutCoordinateLanes } from './ocr-layout-rows';
 import { layoutRankLanes } from './ocr-layout-rank';
 import { resolveEdgeHandles } from './ocr-layout-edges';
 import { estimateNodeBox } from './ocr-node-box';
-import { deoverlapLane } from './ocr-layout-deoverlap';
+import { deoverlapLane, MIN_NODE_CLEARANCE_X, MIN_NODE_CLEARANCE_Y } from './ocr-layout-deoverlap';
 import type { EngineResult, PlacedNode } from './ocr-layout-types';
 
 export type { OcrRawNode, OcrRawEdge, OcrLayoutWarning } from './ocr-validate';
@@ -42,6 +42,9 @@ export interface OcrLayoutResult {
 const GAP_X = DEFAULT_SWIMLANE_DIMENSIONS.gapX;
 const TOP_OFFSET = 60;
 const TOP_LEVEL_GAP = 80;
+/** Source-space bucket sizes (0–1000) used to estimate no-swimlane column/row counts. */
+const LOOSE_COL_BUCKET_X = 120;
+const LOOSE_ROW_BUCKET_Y = 80;
 const NON_FLOW_LEGEND_RE =
   /^(decision\s*point|cakupan\s*aset|output\s*utama|kontrol\s*penting|legenda|legend|keterangan)\b/i;
 
@@ -178,16 +181,43 @@ export function layoutOcrDiagram(raw: { nodes: OcrRawNode[]; edges: OcrRawEdge[]
     .sort((a, b) => a.position.y - b.position.y || a.position.x - b.position.x);
   const looseSourceMinX = topLevel.length > 0 ? Math.min(...topLevel.map((node) => node.position.x)) : 0;
   const looseSourceMinY = topLevel.length > 0 ? Math.min(...topLevel.map((node) => node.position.y)) : 0;
-  // Source spacing is in drawing units, rendered boxes are in pixels, so the
-  // loose block still needs the deterministic clearance sweep.
+  // Source coordinates arrive normalized (0–1000), while rendered boxes are in
+  // pixels. Scale the loose block proportionally from node box dimensions so
+  // multi-column, no-swimlane flowcharts keep their column/row geometry before
+  // the deterministic clearance sweep runs.
+  const looseBoxes = topLevel.map((node) => estimateNodeBox(node.type, node.label));
+  const avgLooseW =
+    looseBoxes.length > 0 ? looseBoxes.reduce((sum, b) => sum + b.width, 0) / looseBoxes.length : 0;
+  const avgLooseH =
+    looseBoxes.length > 0 ? looseBoxes.reduce((sum, b) => sum + b.height, 0) / looseBoxes.length : 0;
+  const looseSpanX =
+    topLevel.length > 1 ? Math.max(...topLevel.map((node) => node.position.x)) - looseSourceMinX : 0;
+  const looseSpanY =
+    topLevel.length > 1 ? Math.max(...topLevel.map((node) => node.position.y)) - looseSourceMinY : 0;
+
+  // Estimate column/row count from distinct source buckets in 0–1000 space.
+  const estCols = Math.max(1, new Set(topLevel.map((node) => Math.round(node.position.x / LOOSE_COL_BUCKET_X))).size);
+  const estRows = Math.max(1, new Set(topLevel.map((node) => Math.round(node.position.y / LOOSE_ROW_BUCKET_Y))).size);
+  const targetWidth = estCols > 1 ? (estCols - 1) * (avgLooseW + MIN_NODE_CLEARANCE_X) : 0;
+  const targetHeight = estRows > 1 ? (estRows - 1) * (avgLooseH + MIN_NODE_CLEARANCE_Y) : 0;
+  // Scale vertically just enough to avoid stacking collisions, and keep horizontal
+  // spread at least proportional to the source aspect ratio so tall activity cards
+  // do not turn a ~1:1 flowchart into a skinny vertical strip.
+  const looseScaleX = looseSpanX > 0 ? Math.max(1, targetWidth / looseSpanX) : 1;
+  const looseScaleY = looseSpanY > 0 ? Math.max(1, targetHeight / looseSpanY) : 1;
+  const looseScale = Math.max(looseScaleX, looseScaleY);
+  const sourceAspect = looseSpanX > 0 && looseSpanY > 0 ? looseSpanX / looseSpanY : 1;
+  const finalScaleY = looseScale;
+  const finalScaleX = Math.max(looseScale, looseSpanY > 0 ? (targetHeight * sourceAspect) / Math.max(1, looseSpanX) : looseScale);
+
   const loose = deoverlapLane(
-    topLevel.map((node) => {
-      const box = estimateNodeBox(node.type, node.label);
+    topLevel.map((node, idx) => {
+      const box = looseBoxes[idx] ?? estimateNodeBox(node.type, node.label);
       return {
         id: node.id,
         node,
-        x: Math.round(node.position.x - looseSourceMinX),
-        y: Math.round(node.position.y - looseSourceMinY),
+        x: Math.round((node.position.x - looseSourceMinX) * finalScaleX),
+        y: Math.round((node.position.y - looseSourceMinY) * finalScaleY),
         width: box.width,
         height: box.height,
       };

@@ -419,3 +419,81 @@ describe('ocr-layout - flow chart with a sign-off table (no real swimlanes)', ()
     expect(akad?.parentId).toBe('lane_developer');
   });
 });
+
+describe('ocr-layout - no-swimlane multi-column flowchart scaling (#287)', () => {
+  it('scales normalized 0-1000 coordinates proportionally with zero overlaps and preserved column order', () => {
+    const nodes: OcrRawNode[] = [
+      { id: 'start', type: 'start', label: 'Start', position: { x: 60, y: 10 } },
+      { id: 'login', type: 'activity', label: 'Login Page:\nEnter username & password', position: { x: 60, y: 130 } },
+      { id: 'check_info', type: 'decision', label: 'Is the information correct?', position: { x: 260, y: 130 } },
+      { id: 'view_acct', type: 'activity', label: 'Viewing the details of the account', position: { x: 540, y: 130 } },
+      { id: 'pay_card', type: 'activity', label: 'Pay with credit card', position: { x: 710, y: 130 } },
+      { id: 'reset_pw', type: 'activity', label: 'Reset The Password', position: { x: 260, y: 290 } },
+      { id: 'check_amt', type: 'decision', label: 'What is the amount of payment?', position: { x: 710, y: 290 } },
+      { id: 'check_email_1', type: 'decision', label: 'Is the email matching?', position: { x: 260, y: 450 } },
+      { id: 'show_notice', type: 'activity', label: 'Show notice if less than minimum', position: { x: 540, y: 410 } },
+      { id: 'select_acct', type: 'activity', label: 'Select the account for payment', position: { x: 890, y: 410 } },
+      { id: 'send_reset', type: 'activity', label: 'Sending Reset Email', position: { x: 60, y: 600 } },
+      { id: 'reenter_email', type: 'activity', label: 'Reenter email again', position: { x: 260, y: 600 } },
+      { id: 'select_date', type: 'activity', label: 'Select payment post date', position: { x: 890, y: 530 } },
+      { id: 'enter_pw', type: 'activity', label: 'Enter a new password', position: { x: 60, y: 740 } },
+      { id: 'check_email_2', type: 'decision', label: 'Is the email matching?', position: { x: 260, y: 750 } },
+      { id: 'review_submit', type: 'activity', label: 'Review and then submit', position: { x: 890, y: 650 } },
+      { id: 'confirm_reset', type: 'activity', label: 'Confirmation', position: { x: 60, y: 880 } },
+      { id: 'reg_proc', type: 'predefined-process', label: 'Registration Process', position: { x: 260, y: 900 } },
+      { id: 'confirm_pay', type: 'activity', label: 'Confirmation', position: { x: 890, y: 780 } },
+      { id: 'finish', type: 'end', label: 'Finish', position: { x: 900, y: 900 } },
+    ];
+    const edges: OcrRawEdge[] = [
+      { id: 'e1', source: 'start', target: 'login' },
+      { id: 'e2', source: 'login', target: 'check_info' },
+      { id: 'e3', source: 'check_info', target: 'view_acct', label: 'Information is correct' },
+      { id: 'e4', source: 'view_acct', target: 'pay_card' },
+      { id: 'e5', source: 'pay_card', target: 'check_amt' },
+      { id: 'e6', source: 'check_info', target: 'reset_pw', label: 'Information is incorrect' },
+      { id: 'e7', source: 'reset_pw', target: 'check_email_1' },
+      { id: 'e8', source: 'check_email_1', target: 'send_reset' },
+      { id: 'e9', source: 'check_email_1', target: 'reenter_email' },
+      { id: 'e10', source: 'reenter_email', target: 'check_email_2' },
+      { id: 'e11', source: 'check_email_2', target: 'send_reset' },
+      { id: 'e12', source: 'check_email_2', target: 'reg_proc' },
+      { id: 'e13', source: 'send_reset', target: 'enter_pw' },
+      { id: 'e14', source: 'enter_pw', target: 'confirm_reset' },
+      { id: 'e15', source: 'confirm_reset', target: 'login' },
+      { id: 'e16', source: 'check_amt', target: 'show_notice' },
+      { id: 'e17', source: 'check_amt', target: 'select_acct' },
+      { id: 'e18', source: 'select_acct', target: 'select_date' },
+      { id: 'e19', source: 'select_date', target: 'review_submit' },
+      { id: 'e20', source: 'review_submit', target: 'confirm_pay' },
+      { id: 'e21', source: 'confirm_pay', target: 'finish' },
+    ];
+
+    const result = layoutOcrDiagram({ nodes, edges });
+    const placedBoxes = result.nodes.map((n) => ({
+      id: n.id,
+      x: n.position.x,
+      y: n.position.y,
+      width: n.width,
+      height: n.height,
+    }));
+
+    expect(countOverlaps(placedBoxes)).toBe(0);
+
+    const byId = new Map(result.nodes.map((n) => [n.id, n]));
+    // Column ordering preserved left-to-right across the main horizontal flow
+    expect(byId.get('login')!.position.x).toBeLessThan(byId.get('check_info')!.position.x);
+    expect(byId.get('check_info')!.position.x).toBeLessThan(byId.get('view_acct')!.position.x);
+    expect(byId.get('view_acct')!.position.x).toBeLessThan(byId.get('pay_card')!.position.x);
+    expect(byId.get('pay_card')!.position.x).toBeLessThan(byId.get('select_acct')!.position.x);
+    // Row ordering preserved top-to-bottom
+    expect(byId.get('start')!.position.y).toBeLessThan(byId.get('login')!.position.y);
+    expect(byId.get('select_acct')!.position.y).toBeLessThan(byId.get('finish')!.position.y);
+
+    // Uniform scale keeps the nearly-square source diagram proportional (no vertical stretching)
+    const spanX =
+      Math.max(...placedBoxes.map((b) => b.x + b.width)) - Math.min(...placedBoxes.map((b) => b.x));
+    const spanY =
+      Math.max(...placedBoxes.map((b) => b.y + b.height)) - Math.min(...placedBoxes.map((b) => b.y));
+    expect(spanY / spanX).toBeLessThan(1.5);
+  });
+});

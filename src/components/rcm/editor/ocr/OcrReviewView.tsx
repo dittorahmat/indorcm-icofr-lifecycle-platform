@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import ReactFlow, { Background, BackgroundVariant, Controls } from 'reactflow';
 import type { Connection, Edge, EdgeChange, EdgeTypes, Node, NodeChange, NodeTypes } from 'reactflow';
-import { AlertTriangle, X } from 'lucide-react';
+import { AlertTriangle, Copy, X } from 'lucide-react';
+import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import type { OcrLayoutWarning } from '@/utils/ocr-layout';
@@ -88,10 +89,38 @@ export function OcrReviewView({
           <div className="bg-muted px-4 py-2 border-b border-border flex justify-between items-center flex-wrap gap-2">
             <span className="text-xs font-black text-foreground uppercase tracking-wider">{t('bpm:ocr.shapeDetection')}</span>
 
-          <span className="text-xs text-muted-foreground font-mono">
-            {t('bpm:ocr.nodesCount', { count: stagingNodes.length })} • {t('bpm:ocr.edgesCount', { count: stagingEdges.length })}
-          </span>
-        </div>
+            <div className="flex items-center gap-2">
+              {import.meta.env.DEV && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  aria-label={t('bpm:ocr.copyDebugJson')}
+                  onClick={() => {
+                    const payload = JSON.stringify(
+                      {
+                        nodes: stagingNodes,
+                        edges: stagingEdges,
+                        warnings: stagingWarnings,
+                        exportedAt: new Date().toISOString(),
+                      },
+                      null,
+                      2,
+                    );
+                    void navigator.clipboard?.writeText(payload);
+                    toast.success(t('bpm:ocr.debugJsonCopied'));
+                  }}
+                  className="h-7 px-2 text-xs gap-1"
+                >
+                  <Copy className="h-3 w-3" />
+                  {t('bpm:ocr.copyDebugJson')}
+                </Button>
+              )}
+              <span className="text-xs text-muted-foreground font-mono">
+                {t('bpm:ocr.nodesCount', { count: stagingNodes.length })} • {t('bpm:ocr.edgesCount', { count: stagingEdges.length })}
+              </span>
+            </div>
+          </div>
 
         {stagingWarnings.length > 0 && !warningsDismissed && (
           <div className="mx-3 mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900">
@@ -123,8 +152,9 @@ export function OcrReviewView({
             onConnect={onConnect}
             nodeTypes={nodeTypes}
             edgeTypes={edgeTypes}
+            minZoom={0.15}
             fitView
-            fitViewOptions={{ minZoom: 0.5 }}
+            fitViewOptions={{ minZoom: 0.15, padding: 0.12 }}
             onInit={onInitCanvas}
             className="bg-white"
           >
