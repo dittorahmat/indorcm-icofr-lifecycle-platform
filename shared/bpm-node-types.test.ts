@@ -89,6 +89,7 @@ const EXPECTED_NODE_TYPES = [
   'erd-attribute',
   'erd-relationship',
   'erd-table',
+  'controlPin',
 ] as const satisfies readonly BpmNodeType[];
 
 describe('BPM_NODE_TYPES', () => {
@@ -96,9 +97,9 @@ describe('BPM_NODE_TYPES', () => {
     expect([...BPM_NODE_TYPES]).toEqual([...EXPECTED_NODE_TYPES]);
   });
 
-  it('has 75 unique members', () => {
-    expect(BPM_NODE_TYPES).toHaveLength(75);
-    expect(new Set<string>(BPM_NODE_TYPES).size).toBe(75);
+  it('has 76 unique members', () => {
+    expect(BPM_NODE_TYPES).toHaveLength(76);
+    expect(new Set<string>(BPM_NODE_TYPES).size).toBe(76);
   });
 
   it('reports compile-time exhaustiveness as true', () => {

@@ -14,6 +14,12 @@ import {
   buildOcrPrompt,
   parseOcrResponse,
 } from "../services/bpm/bpm-ocr";
+import { getStorageBucket } from "../lib/storage";
+import {
+  MAX_OVERLAY_IMAGE_BYTES,
+  OVERLAY_IMAGE_ERRORS,
+  resolveOverlayImageExtension,
+} from "@shared/bpm-overlay";
 
 const bpm = new Hono<HonoEnv>();
 
@@ -38,6 +44,60 @@ bpm.post('/bpm-diagrams/cleanup-flow-prefix', rbac(['Admin']), async (c) => {
   if (!orgId) return bad(c, 'ORG_CONTEXT_REQUIRED', 400, 'Missing organization context');
   const result = await diagramStore.cleanupFlowPrefixes(db, orgId);
   return ok(c, result);
+});
+
+// Upload As-Is Overlay Canvas reference image to R2 (Worker) or local disk (on-prem)
+bpm.post('/bpm-diagrams/overlay-image', rbac(['Line 1', 'Admin']), async (c) => {
+  const orgId = c.get('organizationId');
+  if (!orgId) return bad(c, 'ORG_CONTEXT_REQUIRED', 400, 'Missing organization context');
+
+  const formData = await c.req.formData();
+  const file = formData.get('file');
+  if (!file || typeof file === 'string') {
+    return bad(c, OVERLAY_IMAGE_ERRORS.REQUIRED, 400, 'Image file is required');
+  }
+
+  const ext = resolveOverlayImageExtension(file.type, file.name);
+  if (!ext) {
+    return bad(c, OVERLAY_IMAGE_ERRORS.INVALID_TYPE, 400, 'Only PNG, JPG, and WebP images are supported');
+  }
+  if (file.size > MAX_OVERLAY_IMAGE_BYTES) {
+    return bad(c, OVERLAY_IMAGE_ERRORS.TOO_LARGE, 400, 'Image exceeds 10 MB limit');
+  }
+
+  const contentType = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+  const key = `bpm-overlay/${orgId}/${crypto.randomUUID()}.${ext}`;
+  const buffer = await file.arrayBuffer();
+  const bucket = getStorageBucket(c);
+  await bucket.put(key, buffer, { httpMetadata: { contentType } });
+
+  return ok(c, {
+    key,
+    url: `/api/bpm-diagrams/overlay-image?key=${encodeURIComponent(key)}`,
+    contentType,
+    size: file.size,
+  });
+});
+
+// Serve As-Is Overlay Canvas reference image scoped to the caller's organization
+bpm.get('/bpm-diagrams/overlay-image', async (c) => {
+  const orgId = c.get('organizationId');
+  if (!orgId) return bad(c, 'ORG_CONTEXT_REQUIRED', 400, 'Missing organization context');
+
+  const key = c.req.query('key');
+  const expectedPrefix = `bpm-overlay/${orgId}/`;
+  if (!key || !key.startsWith(expectedPrefix) || key.includes('..')) {
+    return bad(c, OVERLAY_IMAGE_ERRORS.INVALID_KEY, 400, 'Invalid image key');
+  }
+
+  const bucket = getStorageBucket(c);
+  const obj = await bucket.get(key);
+  if (!obj) return notFound(c, OVERLAY_IMAGE_ERRORS.NOT_FOUND);
+
+  const headers = new Headers();
+  obj.writeHttpMetadata(headers);
+  headers.set('Cache-Control', 'private, max-age=3600');
+  return new Response(obj.body, { status: 200, headers });
 });
 
 bpm.get('/bpm-diagrams/:id', async (c) => {

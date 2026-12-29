@@ -86,6 +86,7 @@ const EXPECTED_OCR_ENUM = [
   'erd-attribute',
   'erd-relationship',
   'erd-table',
+  'controlPin',
 ];
 
 const EXPECTED_EXCLUSIONS = [
