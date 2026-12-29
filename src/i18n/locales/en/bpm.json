@@ -341,6 +341,7 @@
       "decision": "Decision?",
       "reference": "Reference",
       "swimlane": "Swimlane / Division",
+      "controlPin": "Control Pin",
       "manualInput": "Manual Input",
       "externalProcess": "External Process",
       "offPageRef": "Off-page Reference",
@@ -452,6 +453,7 @@
     "selectionHud": {
       "selected": "Selected",
       "swimlane": "Swimlane",
+      "controlPin": "Control Pin",
       "node": "Node",
       "edge": "Connection",
       "delete": "Delete",
@@ -676,6 +678,27 @@
       "refBefore": "Ref Before (ix)",
       "refAfter": "Ref After (x)",
       "effectiveDate": "Effective Date (xi)"
+    }
+  },
+  "overlay": {
+    "modeDiagram": "Interactive Diagram",
+    "modeOverlay": "As-Is Image",
+    "addPin": "Add Pin",
+    "addPinActive": "Click on image to place pin",
+    "replaceImage": "Replace Image",
+    "resetPins": "Reset Pins",
+    "replaceConfirmTitle": "Replace background image?",
+    "replaceConfirmDescription": "Existing Control Pins will keep their positions on the canvas. You can also reset all pins if needed.",
+    "keepPins": "Keep Pins",
+    "emptyState": "No As-Is flowchart image uploaded yet.",
+    "importDialog": {
+      "title": "Choose Import Method",
+      "description": "Import a flowchart image as an interactive diagram or keep it as-is with Control Pin overlays.",
+      "ocrTitle": "Auto-Convert (OCR)",
+      "ocrDescription": "Extract shapes and arrows into an editable interactive diagram (existing method).",
+      "asIsTitle": "Import Image As-Is",
+      "asIsDescription": "Keep the original image layout intact and place Control Pins on top for RCM linkage.",
+      "fileInputLabel": "Upload As-Is flowchart image"
     }
   }
 }

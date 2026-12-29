@@ -341,6 +341,7 @@
       "decision": "Keputusan?",
       "reference": "Referensi",
       "swimlane": "Swimlane / Divisi",
+      "controlPin": "Pin Kontrol",
       "manualInput": "Input Manual",
       "externalProcess": "Proses Eksternal",
       "offPageRef": "Referensi Antar Halaman",
@@ -452,6 +453,7 @@
     "selectionHud": {
       "selected": "Terpilih",
       "swimlane": "Swimlane",
+      "controlPin": "Pin Kontrol",
       "node": "Node",
       "edge": "Koneksi",
       "delete": "Hapus",
@@ -676,6 +678,27 @@
       "refBefore": "Ref Sebelum (ix)",
       "refAfter": "Ref Setelah (x)",
       "effectiveDate": "Tgl Efektif (xi)"
+    }
+  },
+  "overlay": {
+    "modeDiagram": "Diagram Interaktif",
+    "modeOverlay": "Gambar As-Is",
+    "addPin": "Tambah Pin",
+    "addPinActive": "Klik di atas gambar untuk menaruh pin",
+    "replaceImage": "Ganti Gambar",
+    "resetPins": "Reset Pin",
+    "replaceConfirmTitle": "Ganti gambar latar?",
+    "replaceConfirmDescription": "Posisi Control Pin yang sudah ada akan tetap dipertahankan di kanvas. Anda juga dapat mereset semua pin bila diperlukan.",
+    "keepPins": "Pertahankan Pin",
+    "emptyState": "Belum ada gambar flowchart As-Is yang diunggah.",
+    "importDialog": {
+      "title": "Pilih Metode Impor",
+      "description": "Impor gambar flowchart sebagai diagram interaktif atau pertahankan as-is dengan overlay Control Pin.",
+      "ocrTitle": "Konversi Otomatis (OCR)",
+      "ocrDescription": "Ekstrak bentuk dan panah menjadi diagram interaktif yang dapat diedit (metode lama).",
+      "asIsTitle": "Impor Gambar As-Is",
+      "asIsDescription": "Pertahankan tampilan gambar asli 100% rapi dan letakkan Control Pin di atasnya untuk tautan RCM.",
+      "fileInputLabel": "Unggah gambar flowchart As-Is"
     }
   }
 }

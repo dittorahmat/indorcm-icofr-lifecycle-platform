@@ -115,6 +115,7 @@ export const BPM_NODE_REGISTRY: Record<BpmNodeType, BpmNodeTypeEntry> = {
   'docked-risk': { dimensions: BOX, labelKey: 'bpm:editor.nodes.dockedRisk' },
   'docked-control': { dimensions: BOX, labelKey: 'bpm:editor.nodes.dockedControl' },
   swimlane: { dimensions: BOX, labelKey: 'bpm:editor.nodes.swimlane' },
+  controlPin: { dimensions: { width: 44, height: 28 }, labelKey: 'bpm:editor.nodes.controlPin' },
 };
 
 const FALLBACK_DIMENSIONS: NodeDimension = { width: BOX.width, height: BOX.height };

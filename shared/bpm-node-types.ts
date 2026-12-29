@@ -88,6 +88,7 @@ export const BPM_NODE_TYPES = [
   'erd-attribute',
   'erd-relationship',
   'erd-table',
+  'controlPin',
 ] as const satisfies readonly BpmNodeType[];
 
 /**

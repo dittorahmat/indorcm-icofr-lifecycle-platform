@@ -1,5 +1,6 @@
 import type { NodeTypes } from 'reactflow';
 import type { BpmNodeType } from '@shared/bpm-node-types';
+import { ControlPinNode } from './nodes/ControlPinNode';
 import {
   ActivityNode,
   AlternateProcessNode,
@@ -113,6 +114,7 @@ const BPM_NODE_RENDERERS = {
   'docked-risk': RiskControlBadge,
   'docked-control': RiskControlBadge,
   swimlane: SwimlaneNode,
+  controlPin: ControlPinNode,
   // General, Misc & Advanced shapes
   rectangle: GenericShapeNode,
   'rounded-rect': GenericShapeNode,
