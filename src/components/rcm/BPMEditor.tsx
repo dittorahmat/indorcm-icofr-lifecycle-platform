@@ -166,20 +166,30 @@ export function BPMEditor({ diagramId, subProcess, workingYear, currentGL, bpmPr
               </div>
 
               {overlay.canvasMode === 'overlay' && !state.isLocked && (
-                <button
-                  type="button"
-                  onClick={() => overlay.setAddPinMode((v) => !v)}
-                  aria-pressed={overlay.addPinMode}
-                  className={cn(
-                    'inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors sm:min-h-0 sm:h-7',
-                    overlay.addPinMode
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border bg-card text-foreground hover:bg-muted',
-                  )}
-                >
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{overlay.addPinMode ? t('bpm:overlay.addPinActive') : t('bpm:overlay.addPin')}</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => overlay.setAddPinMode((v) => !v)}
+                    aria-pressed={overlay.addPinMode}
+                    className={cn(
+                      'inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors sm:min-h-0 sm:h-7',
+                      overlay.addPinMode
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : 'border-border bg-card text-foreground hover:bg-muted',
+                    )}
+                  >
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{overlay.addPinMode ? t('bpm:overlay.addPinActive') : t('bpm:overlay.addPin')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => overlay.setIsImportDialogOpen(true)}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:min-h-0 sm:h-7"
+                  >
+                    <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{t('bpm:overlay.replaceImage')}</span>
+                  </button>
+                </div>
               )}
             </div>
 
@@ -192,6 +202,7 @@ export function BPMEditor({ diagramId, subProcess, workingYear, currentGL, bpmPr
                 readOnly={state.isLocked}
                 onPinClick={selection.openPropertiesForNode}
                 onPlacePin={overlay.handlePlacePin}
+                onDropUnmappedControl={overlay.handleDropUnmappedControl}
               />
             ) : (
             <BPMCanvas
@@ -269,9 +280,53 @@ export function BPMEditor({ diagramId, subProcess, workingYear, currentGL, bpmPr
         open={overlay.isImportDialogOpen}
         onOpenChange={overlay.setIsImportDialogOpen}
         onSelectOcr={() => view.setIsOcrDialogOpen(true)}
-        onSelectAsIsImage={overlay.handleUploadAsIsImage}
+        onSelectAsIsImage={(file) => overlay.handleUploadAsIsImage(file, overlayPins.length)}
         isUploading={overlay.isUploadingOverlay}
       />
+
+      {/* --- Replace Background Image Confirmation --- */}
+      {overlay.pendingReplaceFile && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('bpm:overlay.replaceConfirmTitle')}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-md space-y-4 rounded-lg border border-border bg-card p-6 shadow-lg">
+            <div className="space-y-1.5">
+              <h2 className="text-base font-semibold text-foreground">
+                {t('bpm:overlay.replaceConfirmTitle')}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {t('bpm:overlay.replaceConfirmDescription')}
+              </p>
+            </div>
+            <div className="flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => overlay.setPendingReplaceFile(null)}
+                className="inline-flex min-h-[44px] items-center rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground hover:bg-muted sm:min-h-0 sm:h-8"
+              >
+                {t('common:actions.cancel')}
+              </button>
+              <button
+                type="button"
+                onClick={() => overlay.confirmReplaceImage(false)}
+                className="inline-flex min-h-[44px] items-center rounded-md border border-destructive/50 bg-card px-3 text-xs font-medium text-destructive hover:bg-destructive/10 sm:min-h-0 sm:h-8"
+              >
+                {t('bpm:overlay.resetPins')}
+              </button>
+              <button
+                type="button"
+                onClick={() => overlay.confirmReplaceImage(true)}
+                className="inline-flex min-h-[44px] items-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90 sm:min-h-0 sm:h-8"
+              >
+                {t('bpm:overlay.keepPins')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* --- OCR Diagram Import & Review Dialog --- */}
       <BPMOcrModal

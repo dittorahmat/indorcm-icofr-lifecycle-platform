@@ -39,8 +39,9 @@ export function useBpmOverlayState({
   const [isImportDialogOpen, setIsImportDialogOpen] = useState(false);
   const [isUploadingOverlay, setIsUploadingOverlay] = useState(false);
   const [addPinMode, setAddPinMode] = useState(false);
+  const [pendingReplaceFile, setPendingReplaceFile] = useState<File | null>(null);
 
-  const handleUploadAsIsImage = useCallback(
+  const uploadImageFile = useCallback(
     async (file: File) => {
       setIsUploadingOverlay(true);
       try {
@@ -77,6 +78,35 @@ export function useBpmOverlayState({
     [setDirty],
   );
 
+  const handleUploadAsIsImage = useCallback(
+    async (file: File, existingPinCount = 0) => {
+      if (overlayImage && existingPinCount > 0) {
+        setPendingReplaceFile(file);
+        return;
+      }
+      await uploadImageFile(file);
+    },
+    [overlayImage, uploadImageFile],
+  );
+
+  const handleResetPins = useCallback(() => {
+    setNodes((prev) => prev.filter((n) => n.type !== 'controlPin'));
+    setDirty(true);
+  }, [setNodes, setDirty]);
+
+  const confirmReplaceImage = useCallback(
+    async (keepPins: boolean) => {
+      const file = pendingReplaceFile;
+      setPendingReplaceFile(null);
+      if (!file) return;
+      if (!keepPins) {
+        handleResetPins();
+      }
+      await uploadImageFile(file);
+    },
+    [pendingReplaceFile, handleResetPins, uploadImageFile],
+  );
+
   const handlePlacePin = useCallback(
     (position: { x: number; y: number }) => {
       const id = `pin-${Date.now()}`;
@@ -99,6 +129,50 @@ export function useBpmOverlayState({
     [setNodes, setDirty],
   );
 
+  const handleDropUnmappedControl = useCallback(
+    (position: { x: number; y: number }, payload: string) => {
+      let label = payload;
+      let stepRef = '';
+      let controlId: string | undefined;
+      try {
+        const parsed = JSON.parse(payload) as {
+          id?: string;
+          controlId?: string;
+          label?: string;
+          controlName?: string;
+          controlDescription?: string;
+          stepRef?: string;
+        };
+        controlId = parsed.controlId || parsed.id;
+        label = parsed.label || parsed.controlName || parsed.controlDescription || payload;
+        stepRef = parsed.stepRef || '';
+      } catch {
+        // Plain text drop payload
+      }
+      const id = `pin-${Date.now()}`;
+      setNodes((prev) => [
+        ...prev,
+        {
+          id,
+          type: 'controlPin',
+          position,
+          data: {
+            label,
+            stepRef,
+            regulatoryPairs: [
+              {
+                controlId,
+                controlDescription: label,
+              },
+            ],
+          },
+        },
+      ]);
+      setDirty(true);
+    },
+    [setNodes, setDirty],
+  );
+
   return {
     canvasMode,
     setCanvasMode,
@@ -108,7 +182,12 @@ export function useBpmOverlayState({
     isUploadingOverlay,
     addPinMode,
     setAddPinMode,
+    pendingReplaceFile,
+    setPendingReplaceFile,
+    confirmReplaceImage,
+    handleResetPins,
     handleUploadAsIsImage,
     handlePlacePin,
+    handleDropUnmappedControl,
   };
 }
