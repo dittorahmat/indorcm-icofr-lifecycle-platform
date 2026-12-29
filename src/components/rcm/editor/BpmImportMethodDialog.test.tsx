@@ -4,7 +4,7 @@ import { strictT } from '@/test/mock-i18n';
 import { BpmImportMethodDialog } from './BpmImportMethodDialog';
 
 vi.mock('react-i18next', () => ({
-  useTranslation: (ns?: string) => ({ t: strictT(ns) }),
+  useTranslation: () => ({ t: strictT }),
 }));
 
 describe('BpmImportMethodDialog', () => {
